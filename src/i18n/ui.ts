@@ -4,6 +4,7 @@
  */
 export const ui = {
   homepage: { en: 'Homepage', zh: '主页' },
+  contact: { en: "Contact me", zh: "联系我" },
   archive: { en: 'All posts', zh: '全部文章' },
   langButton: { en: '中文', zh: 'EN' },
   comingSoon: { en: 'Coming soon', zh: '即将推出' },

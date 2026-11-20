@@ -79,6 +79,7 @@ main > .wrap > h2.sec:first-of-type { margin-top: 8px; }
   background: color-mix(in srgb, var(--warm) 7%, var(--card)); font-size: 14.5px; line-height: 1.6;
 }
 .notice svg { flex: none; color: var(--warm); margin-top: 1.5px; }
+.notice a { color: var(--warm); font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 .notice + h2.sec { margin-top: 0; }
 .sec-empty { border: 1px dashed var(--rule); border-radius: 14px; padding: 28px; color: var(--hint); font-size: 14px; text-align: center; }
 
