@@ -14,7 +14,7 @@ export const site = {
     zh: "这是我自己收集整理的一些技术报告、论文解读和其他资源。为了方便，多数为大模型流水线解读。仅供参考。如果对任何系列感兴趣（我们有相同的 topic），请联系我，我将给出最新更新。",
   },
   /** 提示条末尾"联系我"链接指向的地址（与主页上的邮箱一致）。留空则不显示链接。 */
-  contact: "mailto:adairmillersh@gmail.com",
+  contact: "mailto:AspoSweet@gmail.com",
   author: { en: 'Sun Hui', zh: '孙辉' },
   /**
    * 首页的并列栏目，按这里的顺序从上到下显示，顶栏也会自动出现对应入口。
