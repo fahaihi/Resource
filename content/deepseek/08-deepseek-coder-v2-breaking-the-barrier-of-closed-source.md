@@ -2,6 +2,7 @@
 title: "DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence"
 type: report
 order: 8
+summary: Coder-V2 的价值不在新方法，而在一条可复制的配方：拿一个通用 MoE 基座的中间 checkpoint…
 date: 2026-10-18
 lang: zh
 tags:

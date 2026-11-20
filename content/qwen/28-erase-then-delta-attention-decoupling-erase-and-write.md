@@ -2,6 +2,7 @@
 title: "Erase-then-Delta Attention: Decoupling Erase and Write Addresses in Delta-Rule Linear Attention"
 type: report
 order: 28
+summary: EDA 是一个干净、容易理解的改动：把 delta 规则里“在哪里删”和“在哪里写”分开，代价是每步多一个秩 1 操作。
 date: 2026-10-21
 lang: zh
 tags:

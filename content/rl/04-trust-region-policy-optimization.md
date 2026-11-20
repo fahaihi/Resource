@@ -2,6 +2,7 @@
 title: Trust Region Policy Optimization
 type: paper
 order: 4
+summary: 策略梯度只告诉你“往哪个方向调参数”，没告诉你“调多少”。
 date: 2026-10-20
 lang: zh
 tags:

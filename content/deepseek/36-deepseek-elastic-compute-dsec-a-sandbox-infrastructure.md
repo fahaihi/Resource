@@ -2,6 +2,7 @@
 title: "DeepSeek Elastic Compute (DSec): A Sandbox Infrastructure for Effective Agentic Training at Scale"
 type: report
 order: 36
+summary: 这是一篇扎实的生产系统论文：负载刻画（突发、长寿、低 CPU 利用、镜像只读少量数据）把每个设计都讲出了来由，四个机制的消融清楚；对做代码智能体 RL 的人…
 date: 2026-10-19
 lang: zh
 tags:

@@ -2,6 +2,7 @@
 title: "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
 type: report
 order: 31
+summary: 本文最可信的部分是“智能体负载下存储带宽才是瓶颈、把解码节点的存储网卡也用上就能提速”，因为“总存储带宽相同的配置性能相同”这一组对照直接支持它；最需要打折的部分是具体倍数…
 date: 2026-10-19
 lang: zh
 tags:

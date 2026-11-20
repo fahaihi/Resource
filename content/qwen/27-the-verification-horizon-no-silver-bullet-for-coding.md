@@ -2,6 +2,7 @@
 title: "The Verification Horizon: No Silver Bullet for Coding Agent Rewards"
 type: report
 order: 27
+summary: 这篇报告最有价值的是把四种奖励各自的失效方式摆了出来：SWE 测试与题意不符、模型找捷径（翻 git 历史、改测试）、静态评审被长度骗、用户反馈只是弱标签。
 date: 2026-10-21
 lang: zh
 tags:

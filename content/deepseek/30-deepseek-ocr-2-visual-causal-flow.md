@@ -2,6 +2,7 @@
 title: "DeepSeek-OCR 2: Visual Causal Flow"
 type: report
 order: 30
+summary: 本文最可信的部分是“同等 token 预算下，换一个语言模型做编码器、用前缀双向加查询因果的掩码，文档解析整体明显变好”；最需要打折的部分是“提升来自编码器学会了按阅读逻辑重排”…
 date: 2026-10-19
 lang: zh
 tags:

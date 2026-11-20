@@ -2,6 +2,7 @@
 title: Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning
 type: paper
 order: 1
+summary: 一个会“随机做决定”的神经网络，只能拿到一个好坏分数（奖励），没有标准答案，也不知道奖励是怎么从它的输出里算出来的。
 date: 2026-10-20
 lang: zh
 tags:

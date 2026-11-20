@@ -2,6 +2,7 @@
 title: "ID Balancing: Stable Training of Extremely Sparse MoE via PID-Based Load Control"
 type: report
 order: 33
+summary: 用“误差多大修多少”的积分偏置替代符号步进，确实能把极稀疏混合专家训练早期的失衡尖峰压下来，但论文的大部分优势来自更大的有效步长与早期极值指标…
 date: 2026-10-22
 lang: zh
 tags:

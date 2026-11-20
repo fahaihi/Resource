@@ -2,6 +2,7 @@
 title: "VAPO: Efficient and Reliable Reinforcement Learning for Advanced Reasoning Tasks"
 type: paper
 order: 28
+summary: 本文最有价值的结论是：带价值网络的近端策略优化在长思维链上崩溃，主要原因是价值网络的估计不可靠，而奖励信号经过 λ=0.95 的指数衰减后几乎传不到长回答的前部…
 date: 2026-10-20
 lang: zh
 tags:

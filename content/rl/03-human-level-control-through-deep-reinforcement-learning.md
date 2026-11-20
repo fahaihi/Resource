@@ -2,6 +2,7 @@
 title: Human-Level Control through Deep Reinforcement Learning
 type: paper
 order: 3
+summary: Q-learning 的思路很简单：学一张“在每个画面下按每个键能拿多少分”的表（动作价值 Q），然后总按分数最高的键。
 date: 2026-10-20
 lang: zh
 tags:

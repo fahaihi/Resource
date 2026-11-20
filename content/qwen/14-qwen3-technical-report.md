@@ -2,6 +2,7 @@
 title: Qwen3 Technical Report
 type: report
 order: 14
+summary: Qwen3 的核心贡献在后训练而不在架构：它给出了一条可复现的“一个模型两种模式”的流水线——少量精选数据冷启动、几千道难题做推理强化学习、再用续训把不思考的回答融进去…
 date: 2026-10-21
 lang: zh
 tags:

@@ -2,6 +2,7 @@
 title: "Terminal-Universe: Turning Agent Trajectories into Scalable Terminal Environments"
 type: report
 order: 31
+summary: 这篇论文最值得记住的是一个视角转换：轨迹不只是示范，也是环境的快照，可以拿来反推工作区再重复使用。
 date: 2026-10-21
 lang: zh
 tags:

@@ -2,6 +2,7 @@
 title: Group Sequence Policy Optimization
 type: paper
 order: 33
+summary: 本文真正改动的是两件事。
 date: 2026-10-20
 lang: zh
 tags:

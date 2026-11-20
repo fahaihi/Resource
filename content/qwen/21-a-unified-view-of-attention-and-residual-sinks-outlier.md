@@ -2,6 +2,7 @@
 title: "A Unified View of Attention and Residual Sinks: Outlier-Driven Rescaling is Essential for Transformer Training"
 type: report
 order: 21
+summary: 这篇论文的价值在于一个好记的统一视角：注意力汇聚和残差汇聚都是模型借“一个大分量撑大分母”来调小其余分量，所以简单地截掉离群值会伤害训练，正确做法是给模型一个显式的缩放通道。
 date: 2026-10-21
 lang: zh
 tags:

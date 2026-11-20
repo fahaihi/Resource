@@ -2,6 +2,7 @@
 title: "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism"
 type: report
 order: 1
+summary: 开源 LLM 到 2023 年底主要沿用 LLaMA 的配方，但 scaling law 的结论在 OpenAI（Kaplan）和 Chinchilla 之间并不一致…
 date: 2026-10-17
 lang: zh
 tags:

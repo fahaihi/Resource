@@ -2,6 +2,7 @@
 title: Deep Reinforcement Learning from Human Preferences
 type: paper
 order: 7
+summary: 这篇论文定下了今天 RLHF 的骨架：成对比较代替打分，用 Bradley-Terry 交叉熵训练奖励模型，再用策略梯度去优化它。
 date: 2026-10-20
 lang: zh
 tags:

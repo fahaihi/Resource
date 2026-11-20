@@ -2,6 +2,7 @@
 title: "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free"
 type: report
 order: 13
+summary: 在注意力加权求和后、输出投影前，给每个头乘一个由当前词元决定的 sigmoid 门，是一个几乎零成本（墙钟时间增加不到 2%）、在混合专家和稠密模型上都稳定有效的结构改动。
 date: 2026-10-21
 lang: zh
 tags:

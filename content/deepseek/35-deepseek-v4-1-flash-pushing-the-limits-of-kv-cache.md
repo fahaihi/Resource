@@ -2,6 +2,7 @@
 title: "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression"
 type: report
 order: 35
+summary: 这篇报告把"KV 缓存压缩"一路推到极致：用 CED 架构让解码阶段只有一半层产出全局 KV、CSA2 在层间复用 KV 与稀疏索引、再用 FP4 量化 KV…
 date: 2026-10-17
 lang: zh
 tags:

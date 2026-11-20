@@ -2,6 +2,7 @@
 title: Fine-Tuning Language Models from Human Preferences
 type: paper
 order: 11
+summary: 这是第一篇把“人类偏好 → 奖励模型 → PPO + 参考 KL”完整用在预训练语言模型上的工作。
 date: 2026-10-20
 lang: zh
 tags:

@@ -2,6 +2,7 @@
 title: LLMs Can Learn to Reason Via Off-Policy RL
 type: paper
 order: 38
+summary: 本文最值得记住的是一个视角转换：与其把推理引擎的概率当成需要修正的“误差”，不如把它当成 KL 正则的参照物，这样训推差异和策略落后就都被写进了目标的定义里，不再需要重要性权重。
 date: 2026-10-21
 lang: zh
 tags:

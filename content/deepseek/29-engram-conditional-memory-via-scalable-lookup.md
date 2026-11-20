@@ -2,6 +2,7 @@
 title: "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models"
 type: report
 order: 29
+summary: 本文最有说服力的是两张图：U 形分配曲线说明“记忆”与“专家”确实是两种可以互补的稀疏性；去掉记忆后的保留率图说明记忆主要承担事实知识，而阅读理解几乎不依赖它。
 date: 2026-10-19
 lang: zh
 tags:

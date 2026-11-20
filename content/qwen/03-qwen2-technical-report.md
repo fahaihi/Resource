@@ -2,6 +2,7 @@
 title: Qwen2 Technical Report
 type: report
 order: 3
+summary: Qwen2 是 Qwen 从“做出一个中文好的 LLaMA 变体”转向“与 Llama-3 正面竞争的完整开源家族”的一代。
 date: 2026-10-21
 lang: zh
 tags:

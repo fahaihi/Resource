@@ -2,6 +2,7 @@
 title: "Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs"
 type: paper
 order: 22
+summary: 对从强初始化出发、奖励只在句末给出的对齐任务，本文用消融说明近端策略优化的价值网络、低 λ 和裁剪主要在引入偏差或几乎不起作用；直接对整句用策略梯度…
 date: 2026-10-20
 lang: zh
 tags:

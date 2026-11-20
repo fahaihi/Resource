@@ -2,6 +2,7 @@
 title: Open-Endedness is Essential for Artificial Superhuman Intelligence
 type: paper
 order: 7
+summary: 论文把 open-endedness 定义为"观察者眼中产物序列同时满足 novelty（固定历史下越往后越难预测）与 learnability（历史越长越好预测）"…
 date: 2026-11-17
 lang: zh
 tags: []

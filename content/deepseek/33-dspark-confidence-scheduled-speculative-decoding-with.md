@@ -2,6 +2,7 @@
 title: "DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation"
 type: report
 order: 33
+summary: 本文最扎实的是机制层面：一个小小的低秩转移项就能大幅缓解并行起草的后位衰减，置信度校准后误差约 1%，调度器的无损条件也给出了明确的反例与论证；最需要打折的是线上加速倍数…
 date: 2026-10-19
 lang: zh
 tags:

@@ -2,6 +2,7 @@
 title: "A Comprehensive Survey of Self-Evolving AI Agents: A New Paradigm Bridging Foundation Models and Lifelong Agentic Systems"
 type: paper
 order: 6
+summary: 本文把“自进化智能体”定义为在环境反馈驱动下持续优化自身组件的系统，并用“优化器在搜索空间里最大化目标”这一闭环抽象统一了提示词、记忆、工具、工作流与模型参数的优化文献。
 date: 2026-11-17
 lang: zh
 tags: []

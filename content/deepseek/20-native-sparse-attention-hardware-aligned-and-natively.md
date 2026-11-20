@@ -2,6 +2,7 @@
 title: "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention"
 type: report
 order: 20
+summary: NSA 证明了“从预训练开始就稀疏”的注意力可以在中等规模上不掉点，并且让训练和推理都真正变快；关键设计是让选块的依据来自一条可训练的压缩分支，并让选块粒度与 GPU 的块读取…
 date: 2026-10-19
 lang: zh
 tags:

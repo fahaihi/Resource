@@ -2,6 +2,7 @@
 title: "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor"
 type: paper
 order: 9
+summary: SAC 把“熵”从一个探索技巧变成了目标的一部分：最优策略不再是“选 Q 最大的动作”，而是“按 exp(Q/α) 的比例选动作”。
 date: 2026-10-20
 lang: zh
 tags:

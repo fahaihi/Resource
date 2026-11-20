@@ -2,6 +2,7 @@
 title: "Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement"
 type: report
 order: 4
+summary: 这份报告最有价值的不是排行榜分数，而是一套可以照搬的数学强化学习配方：用 8 次采样只保留“答对 2–5 次”的题（66K 题）；奖励写成“验证器决定对错的档位…
 date: 2026-10-21
 lang: zh
 tags:

@@ -2,6 +2,7 @@
 title: "Fire-Flyer AI-HPC: A Cost-Effective Software-Hardware Co-Design for Deep Learning"
 type: report
 order: 11
+summary: 这篇论文是 DeepSeek 前十篇模型论文的"底座说明书"：DeepSeek 在 PCIe A100 + 单网卡的廉价硬件上…
 date: 2026-10-18
 lang: zh
 tags:

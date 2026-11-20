@@ -2,6 +2,7 @@
 title: "CodeI/O: Condensing Reasoning Patterns via Code Input-Output Prediction"
 type: report
 order: 19
+summary: 把代码执行变成"用自然语言推出输入或输出"的可验证任务，是一种比原始代码更容易迁移到通用推理的中期训练数据；它的收益主要来自任务形式（可执行判对的题目、自然语言思维链作答）…
 date: 2026-10-19
 lang: zh
 tags:

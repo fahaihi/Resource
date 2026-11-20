@@ -2,6 +2,7 @@
 title: Training language models to follow instructions with human feedback
 type: paper
 order: 14
+summary: 这篇论文把“示范微调 → 奖励模型 → 带 KL 的 PPO”定成了大模型后训练的标准流程，并给出了它最有说服力的证据：花不到预训练 2% 的算力…
 date: 2026-10-20
 lang: zh
 tags:

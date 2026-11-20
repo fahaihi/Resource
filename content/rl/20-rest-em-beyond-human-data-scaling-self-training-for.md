@@ -2,6 +2,7 @@
 title: "Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models"
 type: paper
 order: 20
+summary: 这篇论文说明，在有自动判分器的任务上，“采样 → 只留对的 → 微调”这个简单循环就是一种强化学习，而且是稳定、容易扩展的那种：采样和优化分开做，优化阶段只是普通的监督微调。
 date: 2026-10-20
 lang: zh
 tags:

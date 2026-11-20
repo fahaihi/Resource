@@ -2,6 +2,7 @@
 title: Scaling Laws for Reward Model Overoptimization
 type: paper
 order: 15
+summary: 这篇论文把“奖励模型会被钻空子”从经验之谈变成了可以预测的曲线：在固定的优化方式下，真实质量是“离初始模型的距离”的简单函数，峰值位置由代理奖励模型的大小和数据量决定。
 date: 2026-10-20
 lang: zh
 tags:

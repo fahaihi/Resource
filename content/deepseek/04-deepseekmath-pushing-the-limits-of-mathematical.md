@@ -2,6 +2,7 @@
 title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
 type: report
 order: 4
+summary: DeepSeekMath 给 DeepSeek 后来的推理线留下了两样东西：一条从网页里迭代挖领域语料的数据管线，和 GRPO（用"同题多采样的组内比较"代替价值模型）。
 date: 2026-10-18
 lang: zh
 tags:

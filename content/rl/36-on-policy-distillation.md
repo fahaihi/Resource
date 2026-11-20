@@ -2,6 +2,7 @@
 title: On-Policy Distillation
 type: paper
 order: 36
+summary: 在线蒸馏的核心思想很简单：学生自己写，教师逐字批改。
 date: 2026-10-21
 lang: zh
 tags:

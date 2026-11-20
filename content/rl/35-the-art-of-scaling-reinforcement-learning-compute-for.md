@@ -2,6 +2,7 @@
 title: The Art of Scaling Reinforcement Learning Compute for LLMs
 type: paper
 order: 35
+summary: 本文最有价值的不是 ScaleRL 这个配方本身，而是一种做强化学习实验的方式：不要只比某一步的分数，要拟合整条“分数对算力”的曲线，分开看上限和效率，并用半程拟合…
 date: 2026-10-20
 lang: zh
 tags:

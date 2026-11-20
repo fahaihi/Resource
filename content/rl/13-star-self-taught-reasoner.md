@@ -2,6 +2,7 @@
 title: "STaR: Self-Taught Reasoner — Bootstrapping Reasoning With Reasoning"
 type: paper
 order: 13
+summary: 这篇论文给出了此后“推理自训练”的标准配方：采样推理 → 用答案过滤 → 微调 → 重复。
 date: 2026-10-20
 lang: zh
 tags:

@@ -2,6 +2,7 @@
 title: "Let the Expert Stick to His Last: Expert-Specialized Fine-Tuning for Sparse Architectural Large Language Models"
 type: report
 order: 9
+summary: ESFT 证明了一件简单的事：细粒度 MoE 里，一个任务的路由集中在少数专家上，只微调这些专家，专项提升接近全参微调，通用能力几乎不掉，还省下约 90% 的存储。
 date: 2026-10-18
 lang: zh
 tags:

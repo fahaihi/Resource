@@ -2,6 +2,7 @@
 title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
 type: report
 order: 17
+summary: 在足够强的基座上，"只奖励最终答案是否正确"的强化学习就足以让模型自己学会长思维链和反思；冷启动和多阶段管线解决的是可读性和通用性问题，并不是推理能力的来源。
 date: 2026-10-18
 lang: zh
 tags:

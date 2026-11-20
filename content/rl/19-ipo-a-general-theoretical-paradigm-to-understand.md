@@ -2,6 +2,7 @@
 title: A General Theoretical Paradigm to Understand Learning from Human Preferences
 type: paper
 order: 19
+summary: 这篇论文指出，DPO 的过拟合不是工程问题，而是来自对数几率变换：偏好概率从 0.99 到 1 在对数几率上是从 4.6 到无穷大。
 date: 2026-10-20
 lang: zh
 tags:

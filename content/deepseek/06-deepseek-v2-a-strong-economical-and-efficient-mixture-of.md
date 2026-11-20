@@ -2,6 +2,7 @@
 title: "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model"
 type: report
 order: 6
+summary: DeepSeek-V2 的核心贡献是 MLA：用低秩潜向量代替完整的 K/V 缓存，用一个共享的小 RoPE key 绕开"RoPE 破坏矩阵吸收"的问题…
 date: 2026-10-18
 lang: zh
 tags:

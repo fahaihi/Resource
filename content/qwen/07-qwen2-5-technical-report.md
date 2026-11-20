@@ -2,6 +2,7 @@
 title: Qwen2.5 Technical Report
 type: report
 order: 7
+summary: Qwen2.5 是一份“数据与后训练工程”的报告：架构几乎不动，靠 18 万亿词元的精选数据、专项数据回灌和“监督微调 → 离线偏好优化 → 在线强化学习”三段式后训练…
 date: 2026-10-21
 lang: zh
 tags:

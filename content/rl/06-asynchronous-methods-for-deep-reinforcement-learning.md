@@ -2,6 +2,7 @@
 title: Asynchronous Methods for Deep Reinforcement Learning
 type: paper
 order: 6
+summary: A3C 的意义不在异步本身（后来的同步版 A2C 效果相当），而在于它证明了：只要让很多环境并行采样，同策略的 actor-critic 就能在深度网络上稳定训练。
 date: 2026-10-20
 lang: zh
 tags:

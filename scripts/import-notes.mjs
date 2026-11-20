@@ -12,6 +12,7 @@
  *   - [[双链]] 换成站内链接（指向没导入的笔记时只保留文字）
  *   - 图片转成 WebP 放到 content/<专题>/assets/
  *   - 去掉 DROP_SECTIONS 里列出的章节
+ *   - 从「一句话结论」提示框取第一句作为摘要
  *
  * Obsidian 是源头：重新运行会覆盖 content/<专题>/ 下带编号的文章和 assets/，
  * 所以修改内容请改 Obsidian 里的笔记再重新导入。不带编号的文件（如 topic.md）不会被动。
@@ -164,8 +165,40 @@ const formatAuthors = (authors) => {
   return list.length > 4 ? `${list.slice(0, 3).join(', ')} et al.` : list.join(', ');
 };
 
+/** 摘要最长字数（列表、搜索结果和分享卡片里显示） */
+const SUMMARY_MAX = 90;
+
+/**
+ * 从正文里取一句话摘要：优先用「一句话结论」提示框的第一句，
+ * 没有就用「快速导读」里「问题」那一段的第一句。都没有则不写摘要。
+ */
+const extractSummary = (body) => {
+  const callout = (title) => {
+    const m = body.match(new RegExp(`^> \\[![a-zA-Z]+\\][^\\n]*${title}[^\\n]*\\n((?:>.*\\n?)+)`, 'm'));
+    return m ? m[1].replace(/^> ?/gm, '') : '';
+  };
+  const firstSentence = (t) => (t.match(/^[^。！？]+[。！？]/) ?? [t])[0];
+  const problem = (callout('快速导读').match(/\*\*问题\*\*[：:]\s*([^\n]+)/) ?? [])[1] ?? '';
+  let text = callout('一句话结论').replace(/\s*\n\s*/g, '');
+  // 第一句里带公式的不适合当摘要，改用「问题」那一段
+  if (!text || /[$\\]/.test(firstSentence(text))) text = problem || text;
+  text = text
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')   // 链接只留文字
+    .replace(/\*\*|`|\$/g, '')
+    .replace(/\s*\n\s*/g, '')
+    .trim();
+  if (!text) return undefined;
+  const first = firstSentence(text);
+  if (/[\\]/.test(first)) return undefined;
+  if (first.length <= SUMMARY_MAX) return first;
+  // 太长就在最后一个逗号、分号处截断
+  const cut = first.slice(0, SUMMARY_MAX);
+  const at = Math.max(cut.lastIndexOf('，'), cut.lastIndexOf('；'), cut.lastIndexOf('、'));
+  return (at > SUMMARY_MAX * 0.5 ? cut.slice(0, at) : cut) + '…';
+};
+
 /** 笔记 frontmatter → 本站 frontmatter */
-const buildFrontmatter = (data, note, col) => {
+const buildFrontmatter = (data, note, col, body) => {
   const date = String(data.date_read ?? data.updated ?? '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`${note.file}: 缺少 date_read`);
   const fm = {};
@@ -179,6 +212,8 @@ const buildFrontmatter = (data, note, col) => {
     fm.type = col.type;
     fm.order = Number(note.num);
   }
+  const summary = extractSummary(body);
+  if (summary) fm.summary = summary;
   fm.date = date;
   if (data.updated && String(data.updated).slice(0, 10) !== date) fm.updated = String(data.updated).slice(0, 10);
   fm.lang = 'zh';
@@ -235,7 +270,7 @@ for (const { col, src, notes } of selected) {
       images.add(rel);
       return `${pre}${lt}./${rel.replace(/\.(png|jpe?g)$/i, '.webp')}${gt}`;
     });
-    const fm = buildFrontmatter(data, note, col);
+    const fm = buildFrontmatter(data, note, col, body);
     const out = `---\n${stringify(fm, { lineWidth: 0 })}---\n\n${sequenceNote(data)}${body.trimEnd()}\n`;
     fs.writeFileSync(path.join(dest, `${note.slug}.md`), out);
     totalNotes++;

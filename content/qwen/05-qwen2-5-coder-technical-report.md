@@ -2,6 +2,7 @@
 title: Qwen2.5-Coder Technical Report
 type: report
 order: 5
+summary: 这份报告最值得学的是代码模型“中期训练”的配方：在通用基座上继续训练 5.5T 词元，代码、文本、数学按 7:2:1 混合，先 8K 文件级、再 32K 仓库级…
 date: 2026-10-21
 lang: zh
 tags:

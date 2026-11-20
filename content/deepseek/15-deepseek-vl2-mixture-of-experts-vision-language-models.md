@@ -2,6 +2,7 @@
 title: "DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding"
 type: report
 order: 15
+summary: DeepSeek-VL2 是一份"配方型"技术报告：把 DeepSeek 当时的语言端架构（DeepSeekMoE + MLA…
 date: 2026-10-18
 lang: zh
 tags:

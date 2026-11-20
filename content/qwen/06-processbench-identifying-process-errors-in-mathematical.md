@@ -2,6 +2,7 @@
 title: "ProcessBench: Identifying Process Errors in Mathematical Reasoning"
 type: report
 order: 6
+summary: ProcessBench 把“判断推理过程对不对”化简成一个人人能用的任务：输出最早错误步骤的编号。
 date: 2026-10-21
 lang: zh
 tags:

@@ -2,6 +2,7 @@
 title: "SWE-Universe: Scale Real-World Verifiable Environments to Millions"
 type: report
 order: 22
+summary: 这篇论文最值得记住的是一条可复用的验收标准：一个自动构造的软件工程任务，只有当它的测试脚本在修复前失败、修复后通过，并且是真的在运行被测代码时，才算合格…
 date: 2026-10-21
 lang: zh
 tags:

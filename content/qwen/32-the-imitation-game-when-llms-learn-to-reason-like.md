@@ -2,6 +2,7 @@
 title: "The Imitation Game: When LLMs Learn to Reason Like Programs via Code-Centric Reasoning Data Synthesis"
 type: report
 order: 32
+summary: 这篇论文最值得记住的是一个分工原则：让语言模型负责表述逻辑，让确定性的程序执行负责保证每一步的数值；由此可以批量造出答案可验证、还带中间检查点的推理题。
 date: 2026-10-22
 lang: zh
 tags:

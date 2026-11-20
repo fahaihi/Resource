@@ -2,6 +2,7 @@
 title: "IMPALA: Scalable Distributed Deep-RL with Importance Weighted Actor-Learner Architectures"
 type: paper
 order: 10
+summary: IMPALA 证明了“很多采样者 + 一个学习者 + 轨迹队列”的解耦架构可以把深度 RL 的吞吐量提高一个数量级…
 date: 2026-10-20
 lang: zh
 tags:

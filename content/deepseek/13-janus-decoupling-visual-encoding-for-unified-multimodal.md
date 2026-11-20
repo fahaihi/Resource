@@ -2,6 +2,7 @@
 title: "Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation"
 type: report
 order: 13
+summary: Janus 用一个很简单的改动——理解和生成各用一个视觉编码器、共用一个 LLM——证明了统一模型的理解短板主要来自"共用视觉编码器"，而不是"共用 Transformer"。
 date: 2026-10-18
 lang: zh
 tags:

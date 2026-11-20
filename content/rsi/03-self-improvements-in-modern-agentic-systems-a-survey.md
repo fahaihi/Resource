@@ -2,6 +2,7 @@
 title: "Self-Improvements in Modern Agentic Systems: A Survey"
 type: paper
 order: 3
+summary: 基于大模型的智能体能否、以及通过什么途径用自己运行中产生的信号持续地改进自己？
 date: 2026-11-17
 lang: zh
 tags: []

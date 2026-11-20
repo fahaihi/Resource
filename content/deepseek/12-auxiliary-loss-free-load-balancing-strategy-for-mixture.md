@@ -2,6 +2,7 @@
 title: Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts
 type: report
 order: 12
+summary: 这篇论文把 MoE 的负载均衡从"损失里加一项"改成"路由前加一个按负载反馈调整的偏置"：均衡几乎完美（MaxVio 0.04），语言建模不再受干扰梯度影响…
 date: 2026-10-18
 lang: zh
 tags:

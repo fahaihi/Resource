@@ -2,6 +2,7 @@
 title: "Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures"
 type: report
 order: 23
+summary: 本文是理解 V3 “为什么这样设计”的最好入口：几乎每个架构选择（MLA、细粒度 MoE、FP8、节点受限路由、多 token 预测）都能追溯到一条具体的硬件约束。
 date: 2026-10-19
 lang: zh
 tags:

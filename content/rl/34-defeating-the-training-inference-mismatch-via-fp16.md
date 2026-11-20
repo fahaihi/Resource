@@ -2,6 +2,7 @@
 title: Defeating the Training-Inference Mismatch via FP16
 type: paper
 order: 34
+summary: 本文最有价值的地方，是把训推不一致的问题从“算法怎么补偿”拉回到“为什么会有误差”：BF16 每个数只有 8 位有效精度，两套引擎按不同顺序做同样的加法乘法，舍入结果就会不同…
 date: 2026-10-20
 lang: zh
 tags:

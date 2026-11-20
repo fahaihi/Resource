@@ -2,6 +2,7 @@
 title: "Trustworthy Recursive Self-Improvement in the Era of Large Models: Foundation, Risks, Evaluation and Open Challenges"
 type: paper
 order: 4
+summary: 当一个大模型系统不仅改自己的策略，还改"决定怎么改自己"的那套机制时，我们凭什么相信它真的变好了、没有变坏、并且人还能管得住？
 date: 2026-11-17
 lang: zh
 tags: []

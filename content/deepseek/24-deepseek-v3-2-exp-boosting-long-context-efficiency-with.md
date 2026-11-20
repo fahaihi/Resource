@@ -2,6 +2,7 @@
 title: "DeepSeek-V3.2-Exp: Boosting Long-Context Efficiency with DeepSeek Sparse Attention"
 type: report
 order: 24
+summary: 这是一份“改装式稀疏注意力”的配方说明：用 KL 蒸馏把一个便宜的打分器对齐到稠密注意力，再继续训练让主模型适应稀疏模式。
 date: 2026-10-19
 lang: zh
 tags:

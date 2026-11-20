@@ -2,6 +2,7 @@
 title: Scaling Agentic Verifier for Competitive Coding
 type: report
 order: 23
+summary: 这篇论文最值得记住的是一个把“验证”改写成“找反例”的思路：不去猜标准答案，而是训练一个会动手跑代码的智能体，专门寻找能让两份候选代码分道扬镳的输入，再让多数投票去裁决。
 date: 2026-10-21
 lang: zh
 tags:

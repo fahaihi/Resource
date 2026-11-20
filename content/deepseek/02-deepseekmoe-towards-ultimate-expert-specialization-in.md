@@ -2,6 +2,7 @@
 title: "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models"
 type: report
 order: 2
+summary: DeepSeekMoE 定下了 DeepSeek 此后所有 MoE 模型（V2、V3、V4）的基本形态：很多个小专家 + 少量常驻共享专家…
 date: 2026-10-17
 lang: zh
 tags:

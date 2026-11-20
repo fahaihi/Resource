@@ -2,6 +2,7 @@
 title: "CodeElo: Benchmarking Competition-level Code Generation of LLMs with Human-comparable Elo Ratings"
 type: report
 order: 8
+summary: CodeElo 的核心价值是评测方式：借 Codeforces 官方评测拿到“零假阳性、支持特殊评测、运行环境与人类一致”的判定，再把成绩换算成人类可比的等级分。
 date: 2026-10-21
 lang: zh
 tags:

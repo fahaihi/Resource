@@ -2,6 +2,7 @@
 title: "mHC: Manifold-Constrained Hyper-Connections"
 type: report
 order: 28
+summary: 本文的核心贡献是一个很干净的约束：把残差混合矩阵限制为双随机矩阵，用“每层只做加权平均”换来任意深度下的信号守恒。
 date: 2026-10-19
 lang: zh
 tags:

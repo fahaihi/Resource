@@ -2,6 +2,7 @@
 title: Qwen Technical Report
 type: report
 order: 1
+summary: 这篇报告的价值主要在“定下了 Qwen 的基本做法”，而不在某一项新方法：大词表（中文、代码压缩率高）、查询键值偏置、2K 训练加推理时外推、预训练混入指令数据…
 date: 2026-10-21
 lang: zh
 tags:

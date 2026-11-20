@@ -2,6 +2,7 @@
 title: "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models"
 type: paper
 order: 31
+summary: 本文最有价值的是两件事。
 date: 2026-10-20
 lang: zh
 tags:

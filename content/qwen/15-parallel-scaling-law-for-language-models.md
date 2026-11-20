@@ -2,6 +2,7 @@
 title: Parallel Scaling Law for Language Models
 type: report
 order: 15
+summary: 要让语言模型变强，主流有两条路。
 date: 2026-10-21
 lang: zh
 tags:

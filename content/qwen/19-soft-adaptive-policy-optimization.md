@@ -2,6 +2,7 @@
 title: Soft Adaptive Policy Optimization
 type: report
 order: 19
+summary: SAPO 的实质是：词元级策略梯度、几乎不裁剪，只对比值远离 1 的少数离群词元做平滑降权，再让负优势词元的降权稍快一点。
 date: 2026-10-21
 lang: zh
 tags:

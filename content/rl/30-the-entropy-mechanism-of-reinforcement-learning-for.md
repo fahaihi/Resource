@@ -2,6 +2,7 @@
 title: The Entropy Mechanism of Reinforcement Learning for Reasoning Language Models
 type: paper
 order: 30
+summary: 本文最有价值的是两件事。
 date: 2026-10-20
 lang: zh
 tags:
