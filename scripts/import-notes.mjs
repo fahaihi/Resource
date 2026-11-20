@@ -32,6 +32,9 @@ const COLLECTIONS = [
     overviews: {            // 总览报告（编号 00、00b…）的英文标题
       '00': 'Qwen Series: Evolution and Timeline',
     },
+    overviewSummaries: {    // 总览报告的一句话摘要（单篇文章的摘要是自动提取的，总览要手写）
+      '00': 'Qwen 专项 33 篇的总览：按五类分组，逐篇记录核心贡献与继承关系的时间线，以及跨篇总结。',
+    },
   },
   {
     topic: 'deepseek',
@@ -41,18 +44,24 @@ const COLLECTIONS = [
       '00': 'DeepSeek Series: Evolution and Timeline',
       '00b': 'DeepSeek Series: Summary by Research Line',
     },
+    overviewSummaries: {
+      '00': 'DeepSeek 专项 36 篇的总览：时间线、全量清单与分类、各条技术线，以及只有代码没有论文的开源事件。',
+      '00b': '按监督微调、强化学习、中期训练、基础架构四条线重新梳理 DeepSeek 专项，并总结跨线的共同模式和可执行清单。',
+    },
   },
   {
     topic: 'rl',
     folder: 'RL基础算法专项',
     type: 'paper',
     overviews: { '00': 'RL Algorithms for LLMs: Evolution and Timeline' },
+    overviewSummaries: { '00': 'RL 基础算法专项 39 篇的总览：按八类分组，并按时间线串起从经典策略梯度到大模型推理强化学习的演进。' },
   },
   {
     topic: 'rsi',
     folder: '递归自我改进RSI综述',
     type: 'paper',
     overviews: { '00': 'RSI Surveys: Evolution and Comparison' },
+    overviewSummaries: { '00': '7 篇递归自我改进综述的横向比较：统一术语、演进时间线、对比矩阵、评测可比性审计，以及一致、冲突与证据缺口。' },
   },
 ];
 
@@ -212,7 +221,7 @@ const buildFrontmatter = (data, note, col, body) => {
     fm.type = col.type;
     fm.order = Number(note.num);
   }
-  const summary = extractSummary(body);
+  const summary = note.isOverview ? col.overviewSummaries?.[note.num] : extractSummary(body);
   if (summary) fm.summary = summary;
   fm.date = date;
   if (data.updated && String(data.updated).slice(0, 10) !== date) fm.updated = String(data.updated).slice(0, 10);

@@ -1,0 +1,69 @@
+---
+/**
+ * 文章正文的阅读小功能（都在浏览器里加上，不改 Markdown）：
+ *   - 图片点击放大，再点一下或按 Esc 关闭
+ *   - 二、三级标题旁的 # 链接，点一下把该小节的地址复制到剪贴板
+ *   - 代码块右上角的复制按钮
+ * 样式在 styles/post.css 末尾。
+ */
+---
+<dialog class="lightbox" id="lightbox" aria-label="Image"><img alt="" /></dialog>
+<script is:inline>
+  (function () {
+    var prose = document.querySelector('.prose');
+    if (!prose) return;
+    var zh = function () { return document.documentElement.dataset.lang === 'zh'; };
+    var legacyCopy = function (text) { // 剪贴板接口不可用或被拒绝时的退路
+      return new Promise(function (ok, fail) {
+        var t = document.createElement('textarea');
+        t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); }
+        t.remove();
+      });
+    };
+    var copy = function (text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+      return legacyCopy(text);
+    };
+    var flash = function (el, done) { // 复制成功后短暂显示"已复制"
+      var old = el.textContent;
+      el.textContent = done; el.classList.add('done');
+      setTimeout(function () { el.textContent = old; el.classList.remove('done'); }, 1400);
+    };
+
+    // 图片放大
+    var box = document.getElementById('lightbox'), big = box.querySelector('img');
+    prose.querySelectorAll('img').forEach(function (img) {
+      if (img.closest('a')) return;
+      img.classList.add('zoomable');
+      img.addEventListener('click', function () { big.src = img.currentSrc || img.src; big.alt = img.alt; box.showModal(); });
+    });
+    box.addEventListener('click', function () { box.close(); });
+
+    // 标题锚点
+    prose.querySelectorAll('h2[id], h3[id]').forEach(function (h) {
+      var a = document.createElement('a');
+      a.className = 'anchor'; a.href = '#' + h.id; a.textContent = '#';
+      a.setAttribute('aria-label', 'Link to this section');
+      a.addEventListener('click', function () {
+        copy(location.origin + location.pathname + '#' + h.id).then(function () { flash(a, zh() ? '已复制链接' : 'Link copied'); }, function () {});
+      });
+      h.appendChild(a);
+    });
+
+    // 代码块复制（mermaid 图会被替换成图形，不加）
+    prose.querySelectorAll('pre').forEach(function (pre) {
+      if (pre.dataset.language === 'mermaid') return;
+      var wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'copy-btn'; b.textContent = zh() ? '复制' : 'Copy';
+      b.addEventListener('click', function () {
+        copy((pre.querySelector('code') || pre).innerText).then(function () { flash(b, zh() ? '已复制' : 'Copied'); }, function () {});
+      });
+      wrap.appendChild(b);
+    });
+  })();
+</script>

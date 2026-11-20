@@ -3,6 +3,7 @@ title: "RSI Surveys: Evolution and Comparison"
 titleZh: 递归自我改进RSI综述：演进与对比报告
 type: survey
 order: -1
+summary: 7 篇递归自我改进综述的横向比较：统一术语、演进时间线、对比矩阵、评测可比性审计，以及一致、冲突与证据缺口。
 date: 2026-11-17
 lang: zh
 tags: []

@@ -104,7 +104,7 @@ npm run import -- <Obsidian 库>/paper-reading qwen rl  # 只导入指定专题
 - 重新导入会覆盖 `content/<专题>/` 下带编号的文章和 `assets/`，所以要改内容请改 Obsidian 里的笔记再导入；`topic.md`、`logo.png` 和不带编号的文章不会被动。
 - 笔记里的"与我的研究的连接""后续行动"两节默认不公开，进度清单也不导入。要调整，改 `scripts/import-notes.mjs` 开头的 `DROP_SECTIONS` 和 `SKIP_FILES`。
 - 新增一个合集：在脚本开头的 `COLLECTIONS` 里加一项，并先建好对应的 `content/<专题>/topic.md`。
-- 摘要自动取“一句话结论”提示框的第一句（带公式时改用“快速导读”里“问题”一段的第一句），显示在列表、搜索结果和分享卡片里。
+- 摘要自动取“一句话结论”提示框的第一句（带公式时改用“快速导读”里“问题”一段的第一句），显示在列表、搜索结果和分享卡片里。总览报告（编号 00）的摘要写在 `COLLECTIONS` 的 `overviewSummaries` 里。
 - 图片会转成 WebP 并限制最大宽度，双链会换成站内链接（指向未导入笔记的只保留文字）。
 
 ### 发布幻灯片或海报
@@ -126,6 +126,15 @@ pdf: <专题名>/talk.pdf
 
 - 顶栏的搜索按钮（或按 `/`、`Ctrl/⌘+K`）搜索所有文章的标题、标签、摘要和正文；多个词用空格隔开表示都要包含。网址加 `?q=关键词` 可以直接打开搜索结果。索引在构建时生成（`src/pages/search.json.ts`），不需要额外服务。
 - 专题页顶部的按钮按文章的 `tags` 筛选；“全部文章”页按类型筛选。
+
+### 阅读辅助
+
+文章页里：点图片放大（再点或按 Esc 关闭）；鼠标移到二、三级标题上会出现 `#`，点一下复制该小节的链接；代码块右上角有复制按钮。代码在 `src/components/ProseExtras.astro`。
+
+### 站点地图与分享图
+
+- `sitemap.xml` 在构建时自动生成（`src/pages/sitemap.xml.ts`），地址是 `huisun.top/Resource/sitemap.xml`。`robots.txt` 只在域名根目录生效，要放在主页仓库 `fahaihi.github.io` 里，可加一行 `Sitemap: https://huisun.top/Resource/sitemap.xml`。
+- 链接分享到社交平台时显示的图是 `public/og.png`。改了站名或配色后运行 `npm run og` 重新生成（`scripts/make-og-image.mjs`）。
 
 ### 改界面文字、配色
 
