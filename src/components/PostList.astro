@@ -3,7 +3,7 @@
  * 文章列表。filter="type" 时顶部出现按文章类型筛选的按钮，filter="tag" 时按分类标签筛选
  * （标签少于两种时自动退回按类型）；
  * topics 传入时每条显示所属专题名（用于"最新""全部文章"这类跨专题列表）；
- * cols=true 时宽屏下排成两列。
+ * cols=true 时宽屏下排成两列。英文界面下，中文文章会多一个「中文」标记。
  */
 import T from './T.astro';
 import { ui, typeLabels } from '../i18n/ui';
@@ -49,6 +49,7 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
               <div class="pi-meta">
                 <time class="date" datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
                 <span class="badge type"><T {...typeLabels[p.data.type]} /></span>
+                {p.data.lang === 'zh' && <span class="badge i-en" title="Written in Chinese">中文</span>}
                 {p.data.draft && <span class="badge draft">draft</span>}
                 {tn && <span class="pi-topic"><T en={tn.title} zh={tn.titleZh} /></span>}
               </div>

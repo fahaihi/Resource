@@ -10,11 +10,16 @@ export const site = {
   },
   /** 首页顶部的提示条（带警告标记）。留空字符串则不显示。 */
   notice: {
-    en: "These are technical reports, paper notes and other resources I have collected and organized myself. For convenience, most of the write-ups were produced by an LLM pipeline. For reference only. If you are interested in any of these series (we share the same topics), please contact me and I will send you the latest updates.",
+    en: "These are technical reports, paper notes and other resources I have collected and organized myself. For convenience, most of the write-ups were produced by an LLM pipeline. For reference only. Most notes are written in Chinese. If you are interested in any of these series (we share the same topics), please contact me and I will send you the latest updates.",
     zh: "这是我自己收集整理的一些技术报告、论文解读和其他资源。为了方便，多数为大模型流水线解读。仅供参考。如果对任何系列感兴趣（我们有相同的 topic），请联系我，我将给出最新更新。",
   },
   /** 提示条末尾"联系我"链接指向的地址（与主页上的邮箱一致）。留空则不显示链接。 */
   contact: "mailto:AspoSweet@gmail.com",
+  /** 页脚的版权说明，后面会自动跟一个"联系我"链接（指向上面的 contact）。留空字符串则不显示。 */
+  credits: {
+    en: 'Figures reproduced from papers belong to their authors, and logos belong to their respective owners; they are used here for commentary only. Removal requests:',
+    zh: '文中引用的论文图片版权归原作者所有，各公司标志归其所有者所有，仅用于解读说明。如需撤下：',
+  },
   author: { en: 'Sun Hui', zh: '孙辉' },
   /**
    * 首页的并列栏目，按这里的顺序从上到下显示，顶栏也会自动出现对应入口。

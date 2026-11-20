@@ -17,7 +17,7 @@ content/                 ← 所有内容都在这里，日常只动这个目录
 public/files/            ← 幻灯片、海报等 PDF 附件
 scripts/import-notes.mjs ← 从 Obsidian 导入精读合集
 src/
-  site.config.ts         ← 站点配置：留言、统计、主页地址
+  site.config.ts         ← 站点配置：留言、统计、主页地址、首页提示、页脚版权说明
   content.config.ts      ← 内容字段定义（frontmatter 能写哪些字段）
   i18n/ui.ts             ← 界面文案（中英）和文章类型名称
   styles/tokens.css      ← 配色、字体
@@ -87,7 +87,7 @@ paper:              # 可选：解读的原文信息，显示在文章顶部
 
 ### 原文 PDF 对照阅读
 
-文章 frontmatter 的 `paper.url` 是 arXiv 链接时，文章页会在右侧并排显示原文 PDF，左边是解读，中间的分隔条可以拖动（双击恢复一半一半）。只在宽屏上启用；读者关掉后浏览器会记住。
+文章 frontmatter 的 `paper.url` 是 arXiv 链接时，文章页可以在右侧并排显示原文 PDF，左边是解读，中间的分隔条可以拖动（双击恢复一半一半）。默认收起，屏幕右边缘有“对照原文”按钮，读者打开后浏览器会记住；想改成默认展开，把 `src/site.config.ts` 的 `pdfSplitDefault` 改成 `true`。只在宽屏上启用，对照时文章目录收进左下角的按钮里。
 
 - 非 arXiv 的原文：在 `paper.pdf` 里填 PDF 地址。多数网站禁止被内嵌，填了也可能显示不出来，这时把 PDF 放到 `public/files/` 再填本站地址。
 - 相关代码：`src/components/PdfSplit.astro`、`src/lib/url.ts` 里的 `paperPdfUrl`。
@@ -104,6 +104,7 @@ npm run import -- <Obsidian 库>/paper-reading qwen rl  # 只导入指定专题
 - 重新导入会覆盖 `content/<专题>/` 下带编号的文章和 `assets/`，所以要改内容请改 Obsidian 里的笔记再导入；`topic.md`、`logo.png` 和不带编号的文章不会被动。
 - 笔记里的"与我的研究的连接""后续行动"两节默认不公开，进度清单也不导入。要调整，改 `scripts/import-notes.mjs` 开头的 `DROP_SECTIONS` 和 `SKIP_FILES`。
 - 新增一个合集：在脚本开头的 `COLLECTIONS` 里加一项，并先建好对应的 `content/<专题>/topic.md`。
+- 摘要自动取“一句话结论”提示框的第一句（带公式时改用“快速导读”里“问题”一段的第一句），显示在列表、搜索结果和分享卡片里。
 - 图片会转成 WebP 并限制最大宽度，双链会换成站内链接（指向未导入笔记的只保留文字）。
 
 ### 发布幻灯片或海报
@@ -120,6 +121,11 @@ pdf: <专题名>/talk.pdf
 ### 首页栏目
 
 首页由并列的栏目组成（现在是"大厂技术报告"和"论文解读"），每栏下面是该栏的专题卡片。栏目在 `src/site.config.ts` 的 `sections` 里定义，增删改名都在那里；顶栏入口会跟着变。专题用 `topic.md` 里的 `section` 字段决定归到哪一栏。
+
+### 搜索与筛选
+
+- 顶栏的搜索按钮（或按 `/`、`Ctrl/⌘+K`）搜索所有文章的标题、标签、摘要和正文；多个词用空格隔开表示都要包含。网址加 `?q=关键词` 可以直接打开搜索结果。索引在构建时生成（`src/pages/search.json.ts`），不需要额外服务。
+- 专题页顶部的按钮按文章的 `tags` 筛选；“全部文章”页按类型筛选。
 
 ### 改界面文字、配色
 

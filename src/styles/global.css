@@ -204,6 +204,8 @@ footer.site .wrap { padding-top: 20px; padding-bottom: 28px; display: flex; gap:
 footer.site a { color: var(--muted); transition: color .15s; }
 footer.site a:hover { color: var(--accent); }
 footer.site .links { display: flex; gap: 18px; flex-wrap: wrap; }
+footer.site .credits { flex: 0 0 100%; margin-top: 6px; font-size: 12px; line-height: 1.6; }
+footer.site .credits a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── 屏幕适配 ── */
 @media (min-width: 1000px) {

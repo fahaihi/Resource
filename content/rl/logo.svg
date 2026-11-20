@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 90" fill="none">
+  <!-- 智能体（圆）与环境（方）之间的动作—奖励循环 -->
+  <g stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 30C38 10 68 10 80 28" stroke="#1e3a8a"/>
+    <path d="M69 26L81 30L83 17" stroke="#1e3a8a"/>
+    <path d="M80 60C68 80 38 80 26 62" stroke="#3b82f6"/>
+    <path d="M37 64L25 60L23 73" stroke="#3b82f6"/>
+  </g>
+  <circle cx="22" cy="45" r="9" fill="#1e3a8a"/>
+  <rect x="75" y="36" width="18" height="18" rx="3" fill="#3b82f6"/>
+  <text x="116" y="63" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="54" letter-spacing="1" fill="#1e3a8a">RL</text>
+</svg>

@@ -1,5 +1,5 @@
 ---
-/** 页脚：版权、总访问量、RSS 与源码链接。 */
+/** 页脚：版权、总访问量、RSS 与源码链接，以及图片和标志的版权说明（site.config.ts 的 credits）。 */
 import T from './T.astro';
 import ViewCount from './ViewCount.astro';
 import { site } from '../site.config';
@@ -15,5 +15,11 @@ const year = new Date().getFullYear();
       <a href={url('rss.xml')}>RSS</a>
       <a href={site.repo} target="_blank" rel="noopener"><T {...ui.source} /></a>
     </span>
+    {site.credits.en && (
+      <p class="credits">
+        <T {...site.credits} />
+        {site.contact && <> <a href={site.contact}><T {...ui.contact} /></a></>}
+      </p>
+    )}
   </div>
 </footer>
