@@ -1,0 +1,27 @@
+---
+/** 顶栏：品牌、导航、语言切换。导航项在下面的 nav 数组里增删。 */
+import T from './T.astro';
+import { site } from '../site.config';
+import { ui } from '../i18n/ui';
+import { url } from '../lib/url';
+
+const nav = [
+  { href: url('/'), label: ui.topics },
+  { href: url('archive/'), label: ui.archive },
+  { href: site.homepage, label: ui.homepage, external: true },
+];
+const here = Astro.url.pathname;
+---
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href={url('/')}>
+      <span class="me"><T {...site.author} /></span><span class="sep">/</span><span class="here"><T {...site.title} /></span>
+    </a>
+    <nav>
+      {nav.map((n) => (
+        <a href={n.href} aria-current={!n.external && n.href === here ? 'page' : undefined}><T {...n.label} />{n.external && ' ↗'}</a>
+      ))}
+    </nav>
+    <button class="lang" id="lang-btn" type="button" aria-label="Switch language"><T {...ui.langButton} /></button>
+  </div>
+</header>

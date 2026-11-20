@@ -1,0 +1,35 @@
+---
+/** giscus 留言区。在 site.config.ts 填了 giscus.repoId 和 categoryId 才会显示。 */
+import T from './T.astro';
+import { site } from '../site.config';
+import { ui } from '../i18n/ui';
+const g = site.giscus;
+const on = g.repoId && g.categoryId;
+---
+{on && (
+  <section class="comments">
+    <h2 class="sec"><T {...ui.comments} /></h2>
+    <div id="giscus-box"></div>
+    <script is:inline define:vars={{ g }}>
+      (function () {
+        var gl = function () { return document.documentElement.dataset.lang === 'zh' ? 'zh-CN' : 'en'; };
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        var attrs = {
+          repo: g.repo, 'repo-id': g.repoId, category: g.category, 'category-id': g.categoryId,
+          mapping: 'pathname', strict: '1', 'reactions-enabled': '1', 'emit-metadata': '0',
+          'input-position': 'top', theme: 'preferred_color_scheme', lang: gl(), loading: 'lazy',
+        };
+        Object.keys(attrs).forEach(function (k) { s.setAttribute('data-' + k, attrs[k]); });
+        document.getElementById('giscus-box').appendChild(s);
+        // 切换语言时同步留言区界面语言
+        document.addEventListener('langchange', function () {
+          var f = document.querySelector('iframe.giscus-frame');
+          if (f) f.contentWindow.postMessage({ giscus: { setConfig: { lang: gl() } } }, 'https://giscus.app');
+        });
+      })();
+    </script>
+  </section>
+)}

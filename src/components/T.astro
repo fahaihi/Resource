@@ -1,0 +1,6 @@
+---
+/** 双语文字。只给 en 时两种语言都显示它。用法：<T en="Latest" zh="最新" /> 或 <T {...ui.latest} /> */
+interface Props { en: string; zh?: string }
+const { en, zh } = Astro.props;
+---
+{zh && zh !== en ? <><span class="i-en">{en}</span><span class="i-zh">{zh}</span></> : en}

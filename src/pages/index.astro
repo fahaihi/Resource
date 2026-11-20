@@ -1,0 +1,32 @@
+---
+/** 首页：专题卡片 + 最新文章。 */
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import TopicCard from '../components/TopicCard.astro';
+import PostList from '../components/PostList.astro';
+import { site } from '../site.config';
+import { ui } from '../i18n/ui';
+import { getTopics, getPosts, topicOf, lastTouched } from '../lib/content';
+
+const topics = await getTopics();
+const posts = await getPosts();
+const stats = (id: string) => {
+  const mine = posts.filter((p) => topicOf(p) === id);
+  const latest = mine.map(lastTouched).sort((a, b) => b.valueOf() - a.valueOf())[0];
+  return { count: mine.length, latest };
+};
+---
+<Base>
+  <div class="hero">
+    <h1><T {...site.title} /></h1>
+    <p><T {...site.tagline} /></p>
+  </div>
+
+  <h2 class="sec"><T {...ui.topics} /></h2>
+  <div class="topic-grid">
+    {topics.map((t) => <TopicCard topic={t} {...stats(t.id)} />)}
+  </div>
+
+  <h2 class="sec"><T {...ui.latest} /></h2>
+  <PostList posts={posts.slice(0, 8)} topics={topics} />
+</Base>

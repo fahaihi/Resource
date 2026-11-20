@@ -1,0 +1,14 @@
+---
+/** 全部文章：跨专题的时间线，可按类型筛选。 */
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import PostList from '../components/PostList.astro';
+import { ui } from '../i18n/ui';
+import { getTopics, getPosts } from '../lib/content';
+const topics = await getTopics();
+const posts = await getPosts();
+---
+<Base title={ui.archive}>
+  <div class="hero"><h1><T {...ui.archive} /></h1></div>
+  <PostList posts={posts} topics={topics} filter />
+</Base>

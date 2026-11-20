@@ -1,0 +1,22 @@
+---
+/** GoatCounter 访问统计 + 阅读数回填。在 site.config.ts 填了 goatcounter.code 才会生效。 */
+import { site } from '../site.config';
+const { code, showViews } = site.goatcounter;
+const host = `https://${code}.goatcounter.com`;
+---
+{code && <script is:inline data-goatcounter={`${host}/count`} async src="https://gc.zgo.at/count.js"></script>}
+{code && showViews && (
+  <script is:inline define:vars={{ host }}>
+    document.querySelectorAll('[data-views]').forEach(function (el) {
+      var path = el.dataset.views || location.pathname;
+      fetch(host + '/counter/' + encodeURIComponent(path) + '.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.count) return;
+          el.querySelector('[data-n]').textContent = d.count;
+          el.hidden = false;
+        })
+        .catch(function () {});
+    });
+  </script>
+)}

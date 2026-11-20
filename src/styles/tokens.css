@@ -1,0 +1,31 @@
+/* 设计变量：与主页 huisun.top 保持一致。改配色、字体只动这个文件。 */
+:root {
+  --bg: #ffffff; --card: #ffffff; --chip: #f3f4f6;
+  --text: #1f2937; --muted: #4b5563; --hint: #9ca3af;
+  --rule: #e5e7eb; --rule-soft: #f0f1f3;
+  --accent: #1e40af; --accent-soft: #eff4ff; --warm: #c2410c;
+  --sans: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --page: 1080px;
+  --gutter: 32px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #111214; --card: #17181b; --chip: #23252a;
+    --text: #e5e7eb; --muted: #a1a7b3; --hint: #6b7280;
+    --rule: #2a2c31; --rule-soft: #202226;
+    --accent: #8fb0ff; --accent-soft: #1b2440; --warm: #fb923c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #111214; --card: #17181b; --chip: #23252a;
+  --text: #e5e7eb; --muted: #a1a7b3; --hint: #6b7280;
+  --rule: #2a2c31; --rule-soft: #202226;
+  --accent: #8fb0ff; --accent-soft: #1b2440; --warm: #fb923c;
+  color-scheme: dark;
+}
+@media (max-width: 860px) {
+  :root { --gutter: 16px; }
+}

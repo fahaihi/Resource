@@ -1,0 +1,64 @@
+---
+/**
+ * 文章列表。filter=true 时顶部出现按类型筛选的按钮；
+ * topics 传入时每条显示所属专题名（用于"最新""全部文章"这类跨专题列表）。
+ */
+import T from './T.astro';
+import { ui, typeLabels } from '../i18n/ui';
+import { postUrl, fmtDate } from '../lib/url';
+import { topicOf, type Post, type Topic } from '../lib/content';
+
+interface Props { posts: Post[]; filter?: boolean; topics?: Topic[]; numbered?: boolean }
+const { posts, filter = false, topics, numbered = false } = Astro.props;
+const types = [...new Set(posts.map((p) => p.data.type))];
+const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
+---
+{posts.length === 0 ? (
+  <p class="empty"><T {...ui.noPosts} /></p>
+) : (
+  <div class="post-list-wrap">
+    {filter && types.length > 1 && (
+      <div class="filters">
+        <button class="chip" type="button" data-type="" aria-pressed="true"><T {...ui.all} /><span class="n">{posts.length}</span></button>
+        {types.map((t) => (
+          <button class="chip" type="button" data-type={t} aria-pressed="false">
+            <T {...typeLabels[t]} /><span class="n">{posts.filter((p) => p.data.type === t).length}</span>
+          </button>
+        ))}
+      </div>
+    )}
+    <ul class="post-list">
+      {posts.map((p, i) => {
+        const tn = topicName(p);
+        return (
+          <li class="post-item" data-type={p.data.type}>
+            <a href={postUrl(p.id)}>
+              <div class="pi-meta">
+                <time class="date" datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+                <span class="badge type"><T {...typeLabels[p.data.type]} /></span>
+                {p.data.draft && <span class="badge draft">draft</span>}
+                {tn && <span class="pi-topic"><T en={tn.title} zh={tn.titleZh} /></span>}
+              </div>
+              <div class="pi-title">{numbered && p.data.order !== undefined && `${i + 1}. `}<T en={p.data.title} zh={p.data.titleZh} /></div>
+              {p.data.summary && <p class="pi-sum"><T en={p.data.summary} zh={p.data.summaryZh} /></p>}
+              {p.data.tags.length > 0 && <div class="pi-tags">{p.data.tags.map((t) => <span class="tag">{t}</span>)}</div>}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+)}
+{filter && (
+  <script is:inline>
+    document.querySelectorAll('.post-list-wrap').forEach(function (w) {
+      var chips = w.querySelectorAll('.chip'), items = w.querySelectorAll('.post-item');
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+          items.forEach(function (it) { it.hidden = !!c.dataset.type && it.dataset.type !== c.dataset.type; });
+        });
+      });
+    });
+  </script>
+)}

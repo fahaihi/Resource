@@ -1,0 +1,62 @@
+---
+/** 所有页面共用的外壳：<head>、顶栏、页脚、语言切换、统计脚本。 */
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import { site } from '../site.config';
+import { url } from '../lib/url';
+
+interface Props { title?: { en: string; zh?: string }; description?: string }
+const { title, description = site.tagline.en } = Astro.props;
+const suffix = { en: `${site.title.en} · ${site.author.en}`, zh: `${site.title.zh} · ${site.author.zh}` };
+const titleEn = title ? `${title.en} · ${suffix.en}` : suffix.en;
+const titleZh = title ? `${title.zh ?? title.en} · ${suffix.zh}` : suffix.zh;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en={titleEn} data-title-zh={titleZh}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titleEn}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={titleEn} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/x-icon" href={url('favicon.ico')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32x32.png')} />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="alternate" type="application/rss+xml" title={suffix.en} href={url('rss.xml')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- 语言：默认英文；?lang=zh 或之前的选择（与主页共用 localStorage 的 lang）可切到中文 -->
+    <script is:inline>
+      (function () {
+        var h = document.documentElement, l = new URLSearchParams(location.search).get('lang');
+        try { l = l || localStorage.getItem('lang'); } catch (e) {}
+        if (l === 'zh') { h.dataset.lang = 'zh'; h.lang = 'zh-CN'; document.title = h.dataset.titleZh; }
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <Header />
+    <main><div class="wrap"><slot /></div></main>
+    <Footer />
+    <script is:inline>
+      document.getElementById('lang-btn').addEventListener('click', function () {
+        var h = document.documentElement, l = h.dataset.lang === 'zh' ? 'en' : 'zh';
+        h.dataset.lang = l; h.lang = l === 'zh' ? 'zh-CN' : 'en';
+        document.title = l === 'zh' ? h.dataset.titleZh : h.dataset.titleEn;
+        try { localStorage.setItem('lang', l); } catch (e) {}
+        document.dispatchEvent(new Event('langchange'));
+      });
+    </script>
+    <Analytics />
+  </body>
+</html>

@@ -1,0 +1,27 @@
+---
+/** 首页的专题卡片。planned 状态的专题显示为虚线框、不可点击。 */
+import T from './T.astro';
+import { ui } from '../i18n/ui';
+import { topicUrl, fmtDate } from '../lib/url';
+import type { Topic } from '../lib/content';
+
+interface Props { topic: Topic; count: number; latest?: Date }
+const { topic, count, latest } = Astro.props;
+const d = topic.data;
+const planned = d.status === 'planned';
+const Tag = planned ? 'div' : 'a';
+---
+<Tag class:list={['topic-card', { planned }]} href={planned ? undefined : topicUrl(topic.id)}>
+  <div class="tc-top">
+    <span class="tc-mark">{d.mark ?? topic.id.toUpperCase()}</span>
+    {planned ? <span class="badge soon"><T {...ui.comingSoon} /></span> : <span class="tc-arrow" aria-hidden="true">→</span>}
+  </div>
+  <div class="tc-title"><T en={d.title} zh={d.titleZh} /></div>
+  <p class="tc-desc"><T en={d.description} zh={d.descriptionZh} /></p>
+  {!planned && (
+    <div class="tc-foot">
+      <span>{count} <T {...(count === 1 ? ui.post : ui.posts)} /></span>
+      {latest && <span><T {...ui.updated} /> {fmtDate(latest)}</span>}
+    </div>
+  )}
+</Tag>

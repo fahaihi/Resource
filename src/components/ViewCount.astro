@@ -1,0 +1,17 @@
+---
+/**
+ * 访问量数字。path 省略 = 当前页面；"TOTAL" = 全站。
+ * 数字由 Analytics.astro 里的脚本填入；未配置 GoatCounter 或取数失败时整块不显示。
+ */
+import T from './T.astro';
+import { site } from '../site.config';
+import { ui } from '../i18n/ui';
+interface Props { path?: string; label?: { en: string; zh: string }; lead?: string }
+const { path = '', label, lead = '' } = Astro.props;
+const on = site.goatcounter.code && site.goatcounter.showViews;
+---
+{on && (
+  <span class="views" data-views={path} hidden>{lead}{label
+    ? <><T {...label} /> <span data-n></span></>
+    : <><span data-n></span> <T {...ui.views} /></>}</span>
+)}

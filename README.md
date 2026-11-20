@@ -1,0 +1,121 @@
+# Resource
+
+公开资源站：调研、技术报告系列解读、论文解读、博客、幻灯片与海报。
+
+- 线上地址：<https://huisun.top/Resource/>
+- 界面默认英文，可切换中文（与主页 huisun.top 共用语言偏好）
+- push 到 `main` 后由 GitHub Actions 自动构建发布
+
+## 目录结构
+
+```
+content/                 ← 所有内容都在这里，日常只动这个目录
+  rsi/                   ← 一个文件夹 = 一个专题 = 首页一张卡片
+    topic.md             ← 卡片信息（标题、简介、排序）
+    survey-2026-11.md    ← 该专题下的一篇文章
+public/files/            ← 幻灯片、海报等 PDF 附件
+src/
+  site.config.ts         ← 站点配置：留言、统计、主页地址
+  content.config.ts      ← 内容字段定义（frontmatter 能写哪些字段）
+  i18n/ui.ts             ← 界面文案（中英）和文章类型名称
+  styles/tokens.css      ← 配色、字体
+  styles/global.css      ← 通用样式（顶栏、卡片、列表）
+  styles/post.css        ← 文章页样式
+  components/            ← 页面部件，一个文件一个部件
+  layouts/Base.astro     ← 所有页面共用的外壳
+  pages/                 ← 页面：首页、专题页、文章页、全部文章、RSS
+  lib/                   ← 读取内容、拼接链接等工具函数
+astro.config.mjs         ← 构建配置（发布地址、Markdown 插件）
+.github/workflows/deploy.yml  ← 自动发布流程
+```
+
+## 常见操作
+
+### 新增一个专题（首页多一张卡片）
+
+新建文件夹 `content/<专题名>/`，在里面放 `topic.md`：
+
+```md
+---
+title: Qwen Technical Reports          # 英文标题（默认显示）
+titleZh: Qwen 系列技术报告解读          # 中文标题
+description: A version-by-version walkthrough of the Qwen technical reports.
+descriptionZh: 逐版本解读 Qwen 系列技术报告。
+mark: QWEN                             # 卡片左上角的短标记
+order: 2                               # 首页排序，小的在前
+status: planned                        # planned = 只显示"即将推出"；有文章后删掉这行
+---
+
+这里可以写一段专题介绍，会显示在专题页顶部（可留空）。
+```
+
+文件夹名就是网址的一部分：`content/qwen/` → `huisun.top/Resource/qwen/`。
+
+### 新增一篇文章
+
+在对应专题文件夹里放一个 `.md` 文件，文件名用英文，它就是网址：
+
+```md
+---
+title: "Qwen2.5 Technical Report, Explained"   # 英文标题
+titleZh: "Qwen2.5 技术报告解读"                  # 中文标题（可选）
+summary: "One-line English summary."            # 可选
+summaryZh: "一句话中文摘要。"                     # 可选
+date: 2026-12-01
+type: report        # survey 调研 | report 技术报告解读 | paper 论文解读 | blog 博客 | slides 幻灯片 | poster 海报
+lang: zh            # 正文语言：zh 或 en
+tags: [Qwen, LLM]
+order: 2            # 系列第几篇（可选）；填了就按它排并显示序号，不填按日期
+draft: true         # 草稿不会发布，写完删掉这行
+paper:              # 可选：解读的原文信息，显示在文章顶部
+  title: "Qwen2.5 Technical Report"
+  authors: "Qwen Team"
+  venue: "arXiv 2024"
+  url: "https://arxiv.org/abs/2412.15115"
+  code: "https://github.com/QwenLM/Qwen2.5"
+---
+
+正文从这里开始，用标准 Markdown。
+```
+
+正文支持表格、代码高亮、公式（`$行内$` 和 `$$独立$$`）、图片。段落内的单个换行会保留，与 Obsidian 的显示一致。图片放在文章旁边，用相对路径引用：`![说明](./img/fig1.png)`。
+
+### 发布幻灯片或海报
+
+把 PDF 放到 `public/files/<专题名>/talk.pdf`，文章 frontmatter 里加：
+
+```yaml
+type: slides
+pdf: <专题名>/talk.pdf
+```
+
+页面会内嵌 PDF 预览并提供下载按钮，正文可以写几句说明。
+
+### 改界面文字、配色
+
+- 文字：`src/i18n/ui.ts`
+- 配色和字体：`src/styles/tokens.css`
+- 顶栏导航项：`src/components/Header.astro` 里的 `nav` 数组
+
+## 启用留言（giscus）
+
+1. 仓库 Settings → General → Features，勾选 **Discussions**。
+2. 安装 giscus 应用：<https://github.com/apps/giscus>，授权给本仓库。
+3. 打开 <https://giscus.app>，填入 `fahaihi/Resource`，分类选 `Announcements`，页面会生成 `data-repo-id` 和 `data-category-id`。
+4. 把这两个值填到 `src/site.config.ts` 的 `giscus.repoId` 和 `giscus.categoryId`，push。
+
+## 启用访问统计（GoatCounter）
+
+1. 在 <https://www.goatcounter.com> 注册，选一个子域名（如 `huisun`）。
+2. 把子域名填到 `src/site.config.ts` 的 `goatcounter.code`，push。
+3. 要在页面上显示阅读数：GoatCounter 后台 Settings 勾选 **Allow adding visitor counts on your website**。
+
+## 本地预览
+
+需要 Node.js 22 以上。
+
+```bash
+npm install
+npm run dev      # http://localhost:4321/Resource/ ，草稿也会显示
+npm run build    # 构建到 dist/，同时检查所有文章的字段
+```

@@ -1,0 +1,27 @@
+---
+/** 文章右侧目录（二、三级标题），滚动时高亮当前章节。 */
+import T from './T.astro';
+import { ui } from '../i18n/ui';
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<aside class="toc" aria-label="Table of contents">
+  <div class="toc-title"><T {...ui.onThisPage} /></div>
+  <ul>
+    {items.map((h) => <li><a class={`d${h.depth}`} href={`#${h.slug}`}>{h.text}</a></li>)}
+  </ul>
+</aside>
+<script is:inline>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+    if (!links.length) return;
+    var heads = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+    function spy() {
+      var cur = 0;
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 120) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    spy();
+  })();
+</script>

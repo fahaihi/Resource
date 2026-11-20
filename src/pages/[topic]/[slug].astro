@@ -1,0 +1,77 @@
+---
+/** 文章页。 */
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import '../../styles/post.css';
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import Toc from '../../components/Toc.astro';
+import PaperBox from '../../components/PaperBox.astro';
+import ViewCount from '../../components/ViewCount.astro';
+import Comments from '../../components/Comments.astro';
+import { ui, typeLabels } from '../../i18n/ui';
+import { url, topicUrl, postUrl, fileUrl, fmtDate } from '../../lib/url';
+import { getTopics, getPosts, getTopicPosts, topicOf, slugOf } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const topics = await getTopics();
+  const posts = await getPosts();
+  return Promise.all(
+    posts.map(async (post) => {
+      const topic = topics.find((t) => t.id === topicOf(post));
+      if (!topic) throw new Error(`content/${post.id}.md: 所在文件夹缺少 topic.md`);
+      const siblings = await getTopicPosts(topic.id);
+      const i = siblings.findIndex((p) => p.id === post.id);
+      return {
+        params: { topic: topic.id, slug: slugOf(post) },
+        props: { post, topic, prev: siblings[i - 1], next: siblings[i + 1] },
+      };
+    }),
+  );
+}
+const { post, topic, prev, next } = Astro.props;
+const d = post.data;
+const { Content, headings } = await render(post);
+const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 3;
+---
+<Base title={{ en: d.title, zh: d.titleZh }} description={d.summary}>
+  <div class:list={['post-layout', { 'no-toc': !hasToc }]}>
+    <article lang={d.lang === 'zh' ? 'zh-CN' : 'en'}>
+      <header class="post-head">
+        <div class="crumbs">
+          <a href={url('/')}><T {...ui.topics} /></a><span class="sep">/</span><a href={topicUrl(topic.id)}><T en={topic.data.title} zh={topic.data.titleZh} /></a>
+        </div>
+        <h1><T en={d.title} zh={d.titleZh} /></h1>
+        <div class="post-meta">
+          <time class="date" datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+          <span class="badge type"><T {...typeLabels[d.type]} /></span>
+          <span class="badge">{d.lang === 'zh' ? '中文' : 'English'}</span>
+          {d.draft && <span class="badge draft">draft</span>}
+          {d.updated && <span><T {...ui.updated} /> {fmtDate(d.updated)}</span>}
+          <ViewCount lead="· " />
+        </div>
+        {d.tags.length > 0 && <div class="post-tags">{d.tags.map((t) => <span class="tag">{t}</span>)}</div>}
+        {d.paper && <PaperBox paper={d.paper} />}
+      </header>
+
+      {d.pdf && (
+        <div class="pdf-view">
+          <iframe src={fileUrl(d.pdf)} title={d.title} loading="lazy"></iframe>
+          <a class="btn" href={fileUrl(d.pdf)} download><T {...ui.download} /></a>
+        </div>
+      )}
+
+      <div class="prose"><Content /></div>
+
+      {(prev || next) && (
+        <nav class="pager">
+          {prev && <a class="prev" href={postUrl(prev.id)}><div class="lbl">← <T {...ui.prev} /></div><div class="ttl"><T en={prev.data.title} zh={prev.data.titleZh} /></div></a>}
+          {next && <a class="next" href={postUrl(next.id)}><div class="lbl"><T {...ui.next} /> →</div><div class="ttl"><T en={next.data.title} zh={next.data.titleZh} /></div></a>}
+        </nav>
+      )}
+
+      <Comments />
+    </article>
+    {hasToc && <Toc headings={headings} />}
+  </div>
+</Base>

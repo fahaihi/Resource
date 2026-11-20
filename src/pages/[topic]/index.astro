@@ -1,0 +1,30 @@
+---
+/** 专题页：点开首页卡片后看到的页面。显示专题介绍（topic.md 正文）和该专题下的文章。 */
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import PostList from '../../components/PostList.astro';
+import '../../styles/post.css';
+import { ui } from '../../i18n/ui';
+import { url } from '../../lib/url';
+import { getTopics, getTopicPosts } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const topics = (await getTopics()).filter((t) => t.data.status === 'active');
+  return topics.map((topic) => ({ params: { topic: topic.id }, props: { topic } }));
+}
+const { topic } = Astro.props;
+const d = topic.data;
+const posts = await getTopicPosts(topic.id);
+const { Content } = await render(topic);
+const hasIntro = (topic.body ?? '').trim().length > 0;
+---
+<Base title={{ en: d.title, zh: d.titleZh }} description={d.description}>
+  <div class="crumbs"><a href={url('/')}><T {...ui.topics} /></a><span class="sep">/</span>{d.mark ?? topic.id}</div>
+  <div class="hero">
+    <h1><T en={d.title} zh={d.titleZh} /></h1>
+    <p><T en={d.description} zh={d.descriptionZh} /></p>
+  </div>
+  {hasIntro && <div class="prose" style="margin:0 0 36px;max-width:780px"><Content /></div>}
+  <PostList posts={posts} filter numbered />
+</Base>
