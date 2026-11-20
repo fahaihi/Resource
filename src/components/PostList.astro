@@ -1,6 +1,7 @@
 ---
 /**
- * 文章列表。filter=true 时顶部出现按类型筛选的按钮；
+ * 文章列表。filter="type" 时顶部出现按文章类型筛选的按钮，filter="tag" 时按分类标签筛选
+ * （标签少于两种时自动退回按类型）；
  * topics 传入时每条显示所属专题名（用于"最新""全部文章"这类跨专题列表）；
  * cols=true 时宽屏下排成两列。
  */
@@ -9,22 +10,33 @@ import { ui, typeLabels } from '../i18n/ui';
 import { postUrl, fmtDate } from '../lib/url';
 import { topicOf, type Post, type Topic } from '../lib/content';
 
-interface Props { posts: Post[]; filter?: boolean; topics?: Topic[]; numbered?: boolean; cols?: boolean }
-const { posts, filter = false, topics, numbered = false, cols = false } = Astro.props;
-const types = [...new Set(posts.map((p) => p.data.type))];
+interface Props { posts: Post[]; filter?: 'type' | 'tag'; topics?: Topic[]; numbered?: boolean; cols?: boolean }
+const { posts, filter, topics, numbered = false, cols = false } = Astro.props;
+const count = (keys: string[]) => {
+  const m = new Map<string, number>();
+  for (const k of keys) m.set(k, (m.get(k) ?? 0) + 1);
+  return [...m].map(([key, n]) => ({ key, n }));
+};
+const tags = count(posts.flatMap((p) => p.data.tags)).sort((a, b) => b.n - a.n);
+const byTag = filter === 'tag' && tags.length > 1;
+const types = count(posts.map((p) => p.data.type));
+/** 筛选按钮：key 是筛选值，label 是显示文字 */
+const chips = byTag
+  ? tags.map((t) => ({ ...t, label: { en: t.key } as { en: string; zh?: string } }))
+  : types.map((t) => ({ ...t, label: typeLabels[t.key as keyof typeof typeLabels] as { en: string; zh?: string } }));
+/** 每条文章身上的筛选值，用 | 包起来方便精确匹配 */
+const keysOf = (p: Post) => `|${(byTag ? p.data.tags : [p.data.type]).join('|')}|`;
 const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
 ---
 {posts.length === 0 ? (
   <p class="empty"><T {...ui.noPosts} /></p>
 ) : (
   <div class="post-list-wrap">
-    {filter && types.length > 1 && (
+    {filter && chips.length > 1 && (
       <div class="filters">
-        <button class="chip" type="button" data-type="" aria-pressed="true"><T {...ui.all} /><span class="n">{posts.length}</span></button>
-        {types.map((t) => (
-          <button class="chip" type="button" data-type={t} aria-pressed="false">
-            <T {...typeLabels[t]} /><span class="n">{posts.filter((p) => p.data.type === t).length}</span>
-          </button>
+        <button class="chip" type="button" data-key="" aria-pressed="true"><T {...ui.all} /><span class="n">{posts.length}</span></button>
+        {chips.map((c) => (
+          <button class="chip" type="button" data-key={c.key} aria-pressed="false"><T {...c.label} /><span class="n">{c.n}</span></button>
         ))}
       </div>
     )}
@@ -32,7 +44,7 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
       {posts.map((p, i) => {
         const tn = topicName(p);
         return (
-          <li class="post-item" data-type={p.data.type}>
+          <li class="post-item" data-keys={keysOf(p)}>
             <a href={postUrl(p.id)}>
               <div class="pi-meta">
                 <time class="date" datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
@@ -57,7 +69,7 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
       chips.forEach(function (c) {
         c.addEventListener('click', function () {
           chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
-          items.forEach(function (it) { it.hidden = !!c.dataset.type && it.dataset.type !== c.dataset.type; });
+          items.forEach(function (it) { it.hidden = !!c.dataset.key && it.dataset.keys.indexOf('|' + c.dataset.key + '|') < 0; });
         });
       });
     });

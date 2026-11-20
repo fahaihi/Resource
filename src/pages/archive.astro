@@ -10,5 +10,5 @@ const posts = await getPosts();
 ---
 <Base title={ui.archive}>
   <Hero slot="hero" title={ui.archive} />
-  <PostList posts={posts} topics={topics} filter cols />
+  <PostList posts={posts} topics={topics} filter="type" cols />
 </Base>

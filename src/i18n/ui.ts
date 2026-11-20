@@ -19,6 +19,8 @@ export const ui = {
   next: { en: 'Next', zh: '下一篇' },
   comments: { en: 'Discussion', zh: '留言讨论' },
   all: { en: 'All', zh: '全部' },
+  search: { en: 'Search', zh: '搜索' },
+  searchHint: { en: 'Search titles and full text', zh: '搜索标题和全文' },
   noPosts: { en: 'Nothing here yet.', zh: '暂无内容。' },
   paper: { en: 'Paper', zh: '论文' },
   code: { en: 'Code', zh: '代码' },

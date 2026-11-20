@@ -1,6 +1,7 @@
 ---
-/** 顶栏：品牌、导航、语言切换。栏目入口来自 site.config.ts 的 sections，其余导航项在下面的 nav 数组里增删。 */
+/** 顶栏：品牌、导航、搜索、语言切换。栏目入口来自 site.config.ts 的 sections，其余导航项在下面的 nav 数组里增删。 */
 import T from './T.astro';
+import Search from './Search.astro';
 import { site } from '../site.config';
 import { ui } from '../i18n/ui';
 import { url, sectionUrl } from '../lib/url';
@@ -22,6 +23,7 @@ const here = Astro.url.pathname;
         <a href={n.href} aria-current={!n.external && n.href === here ? 'page' : undefined}><T {...n.label} />{n.external && ' ↗'}</a>
       ))}
     </nav>
+    <Search />
     <button class="lang" id="lang-btn" type="button" aria-label="Switch language"><T {...ui.langButton} /></button>
   </div>
 </header>

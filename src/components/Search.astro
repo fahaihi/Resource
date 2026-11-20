@@ -1,0 +1,114 @@
+---
+/**
+ * 站内搜索：顶栏的搜索按钮 + 弹出的搜索框。按 / 或 Ctrl/⌘+K 也能打开。
+ * 网址带 ?q=关键词 时会直接打开搜索结果。
+ * 索引是 pages/search.json.ts 生成的一个文件，第一次打开时下载；
+ * 匹配方式是不分大小写的子串匹配，多个词用空格隔开表示都要包含，中文不需要分词。
+ */
+import T from './T.astro';
+import { ui } from '../i18n/ui';
+import { url } from '../lib/url';
+---
+<button class="search-btn" id="search-btn" type="button" aria-label="Search">
+  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+  <span class="sb-label"><T {...ui.search} /></span><kbd>/</kbd>
+</button>
+<dialog class="search-dlg" id="search-dlg" data-index={url('search.json')} aria-label="Search">
+  <div class="sd-head">
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false"
+           placeholder={`${ui.searchHint.en} / ${ui.searchHint.zh}`} aria-label="Search" />
+    <button type="button" id="search-close" aria-label="Close">Esc</button>
+  </div>
+  <div class="sd-status" id="search-status"></div>
+  <ul class="sd-results" id="search-results"></ul>
+</dialog>
+<script is:inline>
+  (function () {
+    var dlg = document.getElementById('search-dlg'), input = document.getElementById('search-input');
+    var list = document.getElementById('search-results'), status = document.getElementById('search-status');
+    var MAX = 30, index = null, loading = null;
+    var zh = function () { return document.documentElement.dataset.lang === 'zh'; };
+    var say = function (en, cn) { status.textContent = zh() ? cn : en; };
+    var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    // 把命中的词包上 <mark>
+    var mark = function (text, terms) {
+      var out = '', low = text.toLowerCase(), i = 0;
+      while (i < text.length) {
+        var best = -1, len = 0;
+        terms.forEach(function (t) { var k = low.indexOf(t, i); if (k >= 0 && (best < 0 || k < best)) { best = k; len = t.length; } });
+        if (best < 0) break;
+        out += esc(text.slice(i, best)) + '<mark>' + esc(text.slice(best, best + len)) + '</mark>';
+        i = best + len;
+      }
+      return out + esc(text.slice(i));
+    };
+    var load = function () {
+      if (!loading) {
+        say('Loading…', '加载中…');
+        loading = fetch(dlg.dataset.index).then(function (r) { return r.json(); }).then(function (items) {
+          items.forEach(function (it) {
+            it.lt = ((it.t || '') + ' ' + (it.z || '')).toLowerCase();
+            it.lg = (it.g || '').toLowerCase(); it.ls = (it.s || '').toLowerCase(); it.lb = it.b.toLowerCase();
+          });
+          index = items;
+        }).catch(function () { loading = null; say('Search is unavailable.', '搜索暂时不可用。'); });
+      }
+      return loading;
+    };
+    var run = function () {
+      var terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      list.innerHTML = '';
+      if (!index) return;
+      if (!terms.length) { say('Type to search titles and full text.', '输入关键词，搜索标题和全文。'); return; }
+      var hits = [];
+      index.forEach(function (it) {
+        var score = 0;
+        for (var i = 0; i < terms.length; i++) {
+          var t = terms[i], s = (it.lt.indexOf(t) >= 0 ? 10 : 0) + (it.lg.indexOf(t) >= 0 ? 6 : 0) + (it.ls.indexOf(t) >= 0 ? 4 : 0) + (it.lb.indexOf(t) >= 0 ? 1 : 0);
+          if (!s) return;
+          score += s;
+        }
+        hits.push({ it: it, score: score });
+      });
+      hits.sort(function (a, b) { return b.score - a.score; });
+      say(hits.length + (hits.length === 1 ? ' result' : ' results') + (hits.length > MAX ? ', showing the first ' + MAX : ''),
+          '共 ' + hits.length + ' 篇' + (hits.length > MAX ? '，显示前 ' + MAX + ' 篇' : ''));
+      list.innerHTML = hits.slice(0, MAX).map(function (h) {
+        var it = h.it, at = -1;
+        terms.forEach(function (t) { var k = it.lb.indexOf(t); if (k >= 0 && (at < 0 || k < at)) at = k; });
+        var snippet = at >= 0
+          ? (at > 30 ? '…' : '') + it.b.slice(Math.max(0, at - 30), at + 110) + '…'
+          : (it.s || it.b.slice(0, 140));
+        return '<li><a href="' + esc(it.u) + '"><div class="sr-title">' + mark((zh() && it.z) || it.t, terms) + '</div>' +
+          '<div class="sr-meta">' + esc((zh() && it.pz) || it.p || '') + (it.g ? ' · ' + mark(it.g, terms) : '') + '</div>' +
+          '<div class="sr-snip">' + mark(snippet, terms) + '</div></a></li>';
+      }).join('');
+    };
+    var open = function () {
+      if (dlg.open) return;
+      dlg.showModal(); input.select();
+      load().then(run);
+    };
+    document.getElementById('search-btn').addEventListener('click', open);
+    document.getElementById('search-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // 点遮罩关闭
+    input.addEventListener('input', run);
+    document.addEventListener('langchange', run);
+    document.addEventListener('keydown', function (e) {
+      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if ((e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); open(); }
+    });
+    // 带 ?q=关键词 的链接直接打开搜索结果
+    var q = new URLSearchParams(location.search).get('q');
+    if (q) { input.value = q; open(); }
+    // 输入框里按回车打开第一条，上下键在结果间移动
+    dlg.addEventListener('keydown', function (e) {
+      var links = Array.prototype.slice.call(list.querySelectorAll('a'));
+      if (!links.length) return;
+      var i = links.indexOf(document.activeElement);
+      if (e.key === 'Enter' && e.target === input) { e.preventDefault(); links[0].click(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); links[Math.min(i + 1, links.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0) input.focus(); else links[i - 1].focus(); }
+    });
+  })();
+</script>
