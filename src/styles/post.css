@@ -146,3 +146,15 @@
 .pdf-handle:focus-visible { outline: none; }
 html.pdf-dragging { cursor: col-resize; user-select: none; }
 html.pdf-dragging .pdf-pane iframe { pointer-events: none; }
+
+/* PDF 栏关闭时，贴在屏幕右边缘的重新打开按钮 */
+.pdf-tab { display: none; }
+@media (min-width: 1000px) {
+  html:not(.pdf-split) .pdf-tab {
+    display: block; position: fixed; right: 0; top: 50%; z-index: 30; transform: translateY(-50%);
+    writing-mode: vertical-rl; padding: 14px 7px; font: 500 13px/1.2 var(--sans); letter-spacing: .04em;
+    color: var(--bg); background: var(--accent); border: 0; border-radius: 8px 0 0 8px; cursor: pointer;
+    box-shadow: var(--shadow-lift); transition: padding .15s;
+  }
+  html:not(.pdf-split) .pdf-tab:hover { padding-right: 12px; }
+}
