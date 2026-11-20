@@ -1,0 +1,80 @@
+---
+/**
+ * 对照阅读：页面右侧固定一栏显示原文 PDF，左侧是解读，中间的分隔条可以拖动调整宽度。
+ * 只在宽屏（≥ 1000px）可用；开关状态和宽度记在浏览器里，换一篇文章也保持。
+ * 开关按钮在 PaperBox 里（带 data-pdf-toggle 的按钮）。
+ */
+import T from './T.astro';
+import { ui } from '../i18n/ui';
+interface Props { src: string; title: string }
+const { src, title } = Astro.props;
+---
+<aside class="pdf-pane" id="pdf-pane" data-src={src} aria-label={title}>
+  <div class="pdf-handle" id="pdf-handle" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" title={`${ui.resize.en} / ${ui.resize.zh}`}></div>
+  <div class="pdf-bar">
+    <span class="pdf-name">{title}</span>
+    <a href={src} target="_blank" rel="noopener"><T {...ui.openPdf} /> ↗</a>
+    <button type="button" data-pdf-toggle><T {...ui.close} /> ✕</button>
+  </div>
+  <iframe title={title}></iframe>
+</aside>
+<script is:inline>
+  (function () {
+    var root = document.documentElement, pane = document.getElementById('pdf-pane');
+    var handle = document.getElementById('pdf-handle'), frame = pane.querySelector('iframe');
+    var wide = window.matchMedia('(min-width: 1000px)');
+    var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    var set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+
+    var setWidth = function (pct, save) {
+      pct = Math.min(75, Math.max(25, pct));
+      root.style.setProperty('--pdf-w', pct + 'vw');
+      handle.setAttribute('aria-valuenow', Math.round(pct));
+      if (save) set('pdfWidth', String(Math.round(pct * 10) / 10));
+      return pct;
+    };
+    var width = setWidth(parseFloat(get('pdfWidth')) || 50);
+
+    var apply = function (on) {
+      on = on && wide.matches;
+      root.classList.toggle('pdf-split', on);
+      if (on && !frame.getAttribute('src')) frame.src = pane.dataset.src + '#view=FitH';
+      document.querySelectorAll('.pb-split').forEach(function (b) { b.setAttribute('aria-pressed', String(on)); });
+    };
+    // 默认打开；关过一次之后就记住关着
+    var wanted = get('pdfSplit') !== '0';
+    apply(wanted);
+    wide.addEventListener('change', function () { apply(wanted); });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-pdf-toggle]')) return;
+      wanted = !root.classList.contains('pdf-split');
+      set('pdfSplit', wanted ? '1' : '0');
+      apply(wanted);
+    });
+
+    // 拖动分隔条；拖动时让 iframe 不接收鼠标事件，否则指针一进 PDF 就丢了
+    handle.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      handle.setPointerCapture(e.pointerId);
+      root.classList.add('pdf-dragging');
+      var move = function (ev) { width = setWidth((1 - ev.clientX / window.innerWidth) * 100); };
+      var up = function () {
+        root.classList.remove('pdf-dragging');
+        handle.removeEventListener('pointermove', move);
+        handle.removeEventListener('pointerup', up);
+        handle.removeEventListener('pointercancel', up);
+        setWidth(width, true);
+      };
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', up);
+      handle.addEventListener('pointercancel', up);
+    });
+    handle.addEventListener('dblclick', function () { width = setWidth(50, true); });
+    handle.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      width = setWidth(width + (e.key === 'ArrowLeft' ? 2 : -2), true);
+    });
+  })();
+</script>

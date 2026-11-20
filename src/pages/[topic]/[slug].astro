@@ -9,10 +9,11 @@ import Hero from '../../components/Hero.astro';
 import Toc from '../../components/Toc.astro';
 import PaperBox from '../../components/PaperBox.astro';
 import ViewCount from '../../components/ViewCount.astro';
+import PdfSplit from '../../components/PdfSplit.astro';
 import Mermaid from '../../components/Mermaid.astro';
 import Comments from '../../components/Comments.astro';
 import { ui, typeLabels } from '../../i18n/ui';
-import { sectionUrl, topicUrl, postUrl, fileUrl, fmtDate } from '../../lib/url';
+import { sectionUrl, topicUrl, postUrl, fileUrl, fmtDate, paperPdfUrl } from '../../lib/url';
 import { getTopics, getPosts, getTopicPosts, topicOf, slugOf, sectionOf } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -35,6 +36,7 @@ const { post, topic, prev, next } = Astro.props;
 const d = post.data;
 const section = sectionOf(topic);
 const { Content, headings } = await render(post);
+const paperPdf = paperPdfUrl(d.paper);
 const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 3;
 ---
 <Base title={{ en: d.title, zh: d.titleZh }} description={d.summary}>
@@ -73,6 +75,7 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 
         </nav>
       )}
 
+      {paperPdf && <PdfSplit src={paperPdf} title={d.paper!.title} />}
       <Mermaid />
       <Comments />
     </article>

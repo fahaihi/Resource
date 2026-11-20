@@ -65,6 +65,8 @@ const posts = defineCollection({
         authors: z.string().optional(),
         venue: z.string().optional(),
         url: z.string().url().optional(),
+        /** 原文 PDF 地址，用于右侧对照阅读；arXiv 论文不用填 */
+        pdf: z.string().url().optional(),
         code: z.string().url().optional(),
       })
       .optional(),

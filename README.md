@@ -85,6 +85,13 @@ paper:              # 可选：解读的原文信息，显示在文章顶部
 
 正文支持表格、代码高亮、公式（`$行内$` 和 `$$独立$$`）、图片。段落内的单个换行会保留，与 Obsidian 的显示一致。图片放在文章旁边，用相对路径引用：`![说明](./img/fig1.png)`。Obsidian 的提示框（`> [!summary] 标题`）和 ```` ```mermaid ```` 图也能直接显示。
 
+### 原文 PDF 对照阅读
+
+文章 frontmatter 的 `paper.url` 是 arXiv 链接时，文章页会在右侧并排显示原文 PDF，左边是解读，中间的分隔条可以拖动（双击恢复一半一半）。只在宽屏上启用；读者关掉后浏览器会记住。
+
+- 非 arXiv 的原文：在 `paper.pdf` 里填 PDF 地址。多数网站禁止被内嵌，填了也可能显示不出来，这时把 PDF 放到 `public/files/` 再填本站地址。
+- 相关代码：`src/components/PdfSplit.astro`、`src/lib/url.ts` 里的 `paperPdfUrl`。
+
 ### 从 Obsidian 导入精读合集
 
 Qwen、DeepSeek、RL、RSI 四个专题里带编号的文章是从 Obsidian 的 `paper-reading` 目录导入的，Obsidian 是源头：

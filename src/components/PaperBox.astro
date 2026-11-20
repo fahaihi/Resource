@@ -2,17 +2,20 @@
 /** 论文/技术报告解读顶部的原文信息框，对应文章 frontmatter 里的 paper 字段。 */
 import T from './T.astro';
 import { ui } from '../i18n/ui';
-interface Props { paper: { title: string; authors?: string; venue?: string; url?: string; code?: string } }
+import { paperPdfUrl } from '../lib/url';
+interface Props { paper: { title: string; authors?: string; venue?: string; url?: string; code?: string; pdf?: string } }
 const { paper } = Astro.props;
 const sub = [paper.authors, paper.venue].filter(Boolean).join(' · ');
+const pdf = paperPdfUrl(paper);
 ---
 <div class="paper-box">
   <div class="pb-title">{paper.title}</div>
   {sub && <div class="pb-sub">{sub}</div>}
-  {(paper.url || paper.code) && (
+  {(paper.url || paper.code || pdf) && (
     <div class="pb-links">
       {paper.url && <a href={paper.url} target="_blank" rel="noopener"><T {...ui.paper} /> ↗</a>}
       {paper.code && <a href={paper.code} target="_blank" rel="noopener"><T {...ui.code} /> ↗</a>}
+      {pdf && <button type="button" class="pb-split" data-pdf-toggle aria-pressed="false"><T {...ui.sideBySide} /></button>}
     </div>
   )}
 </div>
