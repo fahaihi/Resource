@@ -10,6 +10,7 @@ export default defineConfig({
   site: 'https://huisun.top',
   base: '/Resource',
   trailingSlash: 'always',
+  devToolbar: { enabled: false },
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath, remarkBreaks],

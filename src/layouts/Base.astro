@@ -46,6 +46,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <Header />
+    <slot name="hero" />
     <main><div class="wrap"><slot /></div></main>
     <Footer />
     <script is:inline>

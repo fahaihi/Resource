@@ -5,6 +5,7 @@ import 'katex/dist/katex.min.css';
 import '../../styles/post.css';
 import Base from '../../layouts/Base.astro';
 import T from '../../components/T.astro';
+import Hero from '../../components/Hero.astro';
 import Toc from '../../components/Toc.astro';
 import PaperBox from '../../components/PaperBox.astro';
 import ViewCount from '../../components/ViewCount.astro';
@@ -35,24 +36,24 @@ const { Content, headings } = await render(post);
 const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 3;
 ---
 <Base title={{ en: d.title, zh: d.titleZh }} description={d.summary}>
+  <Hero slot="hero" compact title={{ en: d.title, zh: d.titleZh }}>
+    <div class="crumbs" slot="crumbs">
+      <a href={url('/')}><T {...ui.topics} /></a><span class="sep">/</span><a href={topicUrl(topic.id)}><T en={topic.data.title} zh={topic.data.titleZh} /></a>
+    </div>
+    <div class="post-meta">
+      <time class="date" datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+      <span class="badge type"><T {...typeLabels[d.type]} /></span>
+      <span class="badge">{d.lang === 'zh' ? '中文' : 'English'}</span>
+      {d.draft && <span class="badge draft">draft</span>}
+      {d.updated && <span><T {...ui.updated} /> {fmtDate(d.updated)}</span>}
+      <ViewCount lead="· " />
+      {d.tags.map((t) => <span class="tag">{t}</span>)}
+    </div>
+  </Hero>
+
   <div class:list={['post-layout', { 'no-toc': !hasToc }]}>
     <article lang={d.lang === 'zh' ? 'zh-CN' : 'en'}>
-      <header class="post-head">
-        <div class="crumbs">
-          <a href={url('/')}><T {...ui.topics} /></a><span class="sep">/</span><a href={topicUrl(topic.id)}><T en={topic.data.title} zh={topic.data.titleZh} /></a>
-        </div>
-        <h1><T en={d.title} zh={d.titleZh} /></h1>
-        <div class="post-meta">
-          <time class="date" datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
-          <span class="badge type"><T {...typeLabels[d.type]} /></span>
-          <span class="badge">{d.lang === 'zh' ? '中文' : 'English'}</span>
-          {d.draft && <span class="badge draft">draft</span>}
-          {d.updated && <span><T {...ui.updated} /> {fmtDate(d.updated)}</span>}
-          <ViewCount lead="· " />
-        </div>
-        {d.tags.length > 0 && <div class="post-tags">{d.tags.map((t) => <span class="tag">{t}</span>)}</div>}
-        {d.paper && <PaperBox paper={d.paper} />}
-      </header>
+      {d.paper && <PaperBox paper={d.paper} />}
 
       {d.pdf && (
         <div class="pdf-view">

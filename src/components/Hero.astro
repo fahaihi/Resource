@@ -1,0 +1,17 @@
+---
+/**
+ * 页面顶部的通栏标题区。用法：<Hero slot="hero" title={...} desc={...}>可选的附加内容</Hero>
+ * 面包屑放在 <Fragment slot="crumbs"> 里。compact = 文章页用的小一号标题。
+ */
+import T from './T.astro';
+interface Props { title: { en: string; zh?: string }; desc?: { en: string; zh?: string }; compact?: boolean }
+const { title, desc, compact = false } = Astro.props;
+---
+<section class:list={['hero', { compact }]}>
+  <div class="wrap">
+    <slot name="crumbs" />
+    <h1><T {...title} /></h1>
+    {desc && <p class="hero-desc"><T {...desc} /></p>}
+    <slot />
+  </div>
+</section>

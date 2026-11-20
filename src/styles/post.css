@@ -1,14 +1,13 @@
 /* 文章页样式：正文排版、目录、原文信息框、上下篇、留言区。 */
-.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 56px; align-items: start; }
-.post-layout.no-toc { grid-template-columns: minmax(0, 780px); }
+/* 正文占满剩余宽度，右侧是目录；没有目录的短文限制行宽并居中 */
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(210px, 19vw, 280px); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.post-layout.no-toc { grid-template-columns: minmax(0, 980px); justify-content: center; }
 
-.post-head h1 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; text-wrap: balance; }
-.post-meta { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.post-meta { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--muted); }
 .post-meta .views { color: var(--hint); }
-.post-tags { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
 
 .paper-box {
-  margin-top: 22px; padding: 14px 18px; border-left: 3px solid var(--accent);
+  margin-bottom: 24px; padding: 14px 18px; border-left: 3px solid var(--accent);
   background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 14px;
 }
 .paper-box .pb-title { font-weight: 600; }
@@ -17,7 +16,7 @@
 .paper-box .pb-links a { color: var(--accent); }
 .paper-box .pb-links a:hover { text-decoration: underline; }
 
-.pdf-view { margin-top: 24px; }
+.pdf-view { margin-bottom: 24px; }
 .pdf-view iframe { width: 100%; height: min(78vh, 760px); border: 1px solid var(--rule); border-radius: 8px; background: var(--chip); }
 .btn {
   display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 500;
@@ -27,7 +26,7 @@
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ── 目录 ── */
-.toc { position: sticky; top: 76px; max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: thin; font-size: 13px; }
+.toc { position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: thin; font-size: 13px; }
 .toc-title { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--hint); margin-bottom: 10px; }
 .toc ul { list-style: none; border-left: 1px solid var(--rule); }
 .toc a { display: block; padding: 4px 0 4px 14px; margin-left: -1px; border-left: 1px solid transparent; color: var(--muted); line-height: 1.45; transition: color .15s; }
@@ -36,7 +35,8 @@
 .toc a.on { color: var(--accent); border-left-color: var(--accent); }
 
 /* ── 正文 ── */
-.prose { margin-top: 30px; font-size: 16px; line-height: 1.8; overflow-wrap: break-word; }
+.topic-intro { margin-bottom: 28px; max-width: 980px; }
+.prose { font-size: clamp(15.5px, 1.1vw, 17px); line-height: 1.8; overflow-wrap: break-word; }
 .prose > * + * { margin-top: 1.1em; }
 .prose h2 { font-size: 23px; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; margin-top: 2.2em; padding-bottom: .35em; border-bottom: 1px solid var(--rule); }
 .prose h3 { font-size: 18.5px; font-weight: 600; line-height: 1.4; margin-top: 1.9em; }
@@ -92,8 +92,6 @@
 @media (max-width: 980px) {
   .post-layout { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
-  .post-head h1 { font-size: 25px; }
-  .prose { font-size: 15.5px; }
   .pager { grid-template-columns: 1fr; }
   .pager a.next { grid-column: 1; }
 }

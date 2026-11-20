@@ -6,8 +6,10 @@
   --accent: #1e40af; --accent-soft: #eff4ff; --warm: #c2410c;
   --sans: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-  --page: 1080px;
-  --gutter: 32px;
+  --page: 1440px;
+  --gutter: clamp(16px, 3.2vw, 44px);
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 1px 1px rgba(15, 23, 42, .03);
+  --shadow-lift: 0 10px 28px rgba(15, 23, 42, .10);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -16,6 +18,7 @@
     --text: #e5e7eb; --muted: #a1a7b3; --hint: #6b7280;
     --rule: #2a2c31; --rule-soft: #202226;
     --accent: #8fb0ff; --accent-soft: #1b2440; --warm: #fb923c;
+    --shadow: none; --shadow-lift: 0 10px 28px rgba(0, 0, 0, .45);
     color-scheme: dark;
   }
 }
@@ -24,8 +27,6 @@
   --text: #e5e7eb; --muted: #a1a7b3; --hint: #6b7280;
   --rule: #2a2c31; --rule-soft: #202226;
   --accent: #8fb0ff; --accent-soft: #1b2440; --warm: #fb923c;
+  --shadow: none; --shadow-lift: 0 10px 28px rgba(0, 0, 0, .45);
   color-scheme: dark;
-}
-@media (max-width: 860px) {
-  :root { --gutter: 16px; }
 }
