@@ -103,7 +103,7 @@ a.topic-card:hover .tc-title { color: var(--accent); }
   position: relative; aspect-ratio: 3 / 1; overflow: hidden; display: grid; place-items: center;
   background: #fff; border-bottom: 1px solid var(--rule);
 }
-.tc-logo { max-width: 56%; max-height: 40%; object-fit: contain; }
+.tc-logo { position: absolute; inset: 0; margin: auto; max-width: 56%; max-height: 44%; object-fit: contain; }
 .tc-cover.full img { width: 100%; height: 100%; object-fit: cover; }
 .tc-wordmark { font: 700 clamp(30px, 3.2vw, 42px)/1 var(--sans); letter-spacing: .01em; color: #1e3a8a; }
 .tc-cover .badge.soon { position: absolute; right: 14px; top: 14px; background: var(--card); }
