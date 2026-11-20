@@ -1,11 +1,15 @@
 ---
-/** 文章右侧目录（二、三级标题），滚动时高亮当前章节。 */
+/**
+ * 文章右侧目录（二、三级标题），滚动时高亮当前章节。
+ * PDF 对照栏打开时右侧没有位置，目录收进左下角的按钮里，点开是一个浮层。
+ */
 import T from './T.astro';
 import { ui } from '../i18n/ui';
 interface Props { headings: { depth: number; slug: string; text: string }[] }
 const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
-<aside class="toc" aria-label="Table of contents">
+<button type="button" class="toc-btn" id="toc-btn" aria-expanded="false"><span aria-hidden="true">☰</span> <T {...ui.onThisPage} /></button>
+<aside class="toc" id="toc" aria-label="Table of contents">
   <div class="toc-title"><T {...ui.onThisPage} /></div>
   <ul>
     {items.map((h) => <li><a class={`d${h.depth}`} href={`#${h.slug}`}>{h.text}</a></li>)}
@@ -21,6 +25,12 @@ const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
       heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < 120) cur = i; });
       links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
     }
+    // 浮层模式下的开关：点按钮展开，点目录项或别处收起
+    var root = document.documentElement, btn = document.getElementById('toc-btn');
+    var setOpen = function (on) { root.classList.toggle('toc-open', on); btn.setAttribute('aria-expanded', String(on)); };
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!root.classList.contains('toc-open')); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('#toc') || e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
     window.addEventListener('scroll', spy, { passive: true });
     spy();
   })();

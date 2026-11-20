@@ -26,6 +26,12 @@ export const site = {
     { id: 'papers', title: { en: 'Paper Notes', zh: '论文解读' } },
   ],
 
+  /**
+   * 文章页右侧的原文 PDF 对照栏，读者第一次打开文章时是否默认展开。
+   * false = 默认收起，屏幕右边缘留一个"对照原文"按钮；读者自己开关后以读者的选择为准。
+   */
+  pdfSplitDefault: false,
+
   /** 个人主页地址，顶栏"主页"链接指向这里 */
   homepage: 'https://huisun.top/',
   /** 本仓库地址，用于页脚链接 */

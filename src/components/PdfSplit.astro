@@ -2,14 +2,16 @@
 /**
  * 对照阅读：页面右侧固定一栏显示原文 PDF，左侧是解读，中间的分隔条可以拖动调整宽度。
  * 只在宽屏（≥ 1000px）可用；开关状态和宽度记在浏览器里，换一篇文章也保持。
+ * PDF 在栏打开时才开始加载。默认展开还是收起由 site.config.ts 的 pdfSplitDefault 决定。
  * 开关按钮在 PaperBox 里（带 data-pdf-toggle 的按钮）。
  */
 import T from './T.astro';
 import { ui } from '../i18n/ui';
+import { site } from '../site.config';
 interface Props { src: string; title: string }
 const { src, title } = Astro.props;
 ---
-<aside class="pdf-pane" id="pdf-pane" data-src={src} aria-label={title}>
+<aside class="pdf-pane" id="pdf-pane" data-src={src} data-default={site.pdfSplitDefault ? "1" : "0"} aria-label={title}>
   <div class="pdf-handle" id="pdf-handle" role="separator" aria-orientation="vertical" tabindex="0"
        aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" title={`${ui.resize.en} / ${ui.resize.zh}`}></div>
   <div class="pdf-bar">
@@ -43,8 +45,8 @@ const { src, title } = Astro.props;
       if (on && !frame.getAttribute('src')) frame.src = pane.dataset.src + '#view=FitH';
       document.querySelectorAll('.pb-split').forEach(function (b) { b.setAttribute('aria-pressed', String(on)); });
     };
-    // 默认打开；关过一次之后就记住关着
-    var wanted = get('pdfSplit') !== '0';
+    // 读者开关过就按读者的选择，否则按 site.config.ts 的 pdfSplitDefault
+    var wanted = (get('pdfSplit') || pane.dataset.default) === '1';
     apply(wanted);
     wide.addEventListener('change', function () { apply(wanted); });
     document.addEventListener('click', function (e) {

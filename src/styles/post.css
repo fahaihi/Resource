@@ -119,6 +119,7 @@
 }
 .paper-box .pb-split[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 .pdf-pane { display: none; }
+.toc-btn { display: none; }
 @media (min-width: 1000px) {
   .paper-box .pb-split { display: inline-block; }
   html.pdf-split body { padding-right: var(--pdf-w, 50vw); }
@@ -127,7 +128,19 @@
     width: var(--pdf-w, 50vw); background: var(--bg); border-left: 1px solid var(--rule);
   }
   html.pdf-split .post-layout { grid-template-columns: minmax(0, 1fr); }
+  /* 对照时目录收进左下角按钮，点开是浮层 */
+  html.pdf-split .toc-btn {
+    display: inline-flex; gap: 6px; align-items: center; position: fixed; left: var(--gutter); bottom: 18px; z-index: 25;
+    font: 500 13px/1 var(--sans); padding: 9px 14px; border-radius: 99px; border: 1px solid var(--rule);
+    background: var(--card); color: var(--text); box-shadow: var(--shadow-lift); cursor: pointer;
+  }
+  html.pdf-split .toc-btn:hover, html.pdf-split.toc-open .toc-btn { border-color: var(--accent); color: var(--accent); }
   html.pdf-split .toc { display: none; }
+  html.pdf-split.toc-open .toc {
+    display: block; position: fixed; left: var(--gutter); bottom: 62px; top: auto; z-index: 25;
+    width: min(340px, calc(100vw - var(--pdf-w, 50vw) - 2 * var(--gutter))); max-height: min(64vh, 560px);
+    padding: 16px 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow-lift);
+  }
 }
 .pdf-bar {
   display: flex; align-items: center; gap: 14px; padding: 8px 14px; font-size: 13px;
