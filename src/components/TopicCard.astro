@@ -1,8 +1,8 @@
 ---
 /**
  * 首页的专题卡片。planned 状态的专题显示为虚线框、不可点击。
- * 封面图：在专题文件夹里放一个 cover.svg / cover.png / cover.jpg / cover.webp 即可，
- * 没放就用专题标记自动生成一块色块。
+ * 卡片顶部的图：在专题文件夹里放 logo.png / logo.svg（官方标志，居中显示在浅色底上），
+ * 或 cover.png / cover.jpg（整幅铺满的图片）。都没放就显示专题标记的文字。
  */
 import T from './T.astro';
 import { ui } from '../i18n/ui';
@@ -16,15 +16,16 @@ const planned = d.status === 'planned';
 const Tag = planned ? 'div' : 'a';
 const mark = d.mark ?? topic.id.toUpperCase();
 
-const covers = import.meta.glob<string>('/content/*/cover.{svg,png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' });
-const cover = Object.entries(covers).find(([p]) => p.split('/').at(-2) === topic.id)?.[1];
-// 没有封面图时的底色：由专题名算出一个固定的色相
-const hue = [...topic.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+const images = import.meta.glob<string>("/content/*/{logo,cover}.{svg,png,jpg,jpeg,webp}", { eager: true, query: "?url", import: "default" });
+const pick = (name: string) => Object.entries(images).find(([p]) => p.split("/").at(-2) === topic.id && p.split("/").at(-1)!.startsWith(name + "."))?.[1];
+const logo = pick("logo");
+const cover = pick("cover");
 ---
 <Tag class:list={['topic-card', { planned }]} href={planned ? undefined : topicUrl(topic.id)}>
-  <div class="tc-cover" style={cover ? undefined : `--h:${hue}`}>
-    {cover ? <img src={cover} alt="" loading="lazy" decoding="async" /> : <span class="tc-cover-mark" aria-hidden="true">{mark}</span>}
-    <span class="tc-mark">{mark}</span>
+  <div class:list={["tc-cover", { full: !logo && cover }]}>
+    {logo ? <img class="tc-logo" src={logo} alt={mark} loading="lazy" decoding="async" />
+      : cover ? <img src={cover} alt="" loading="lazy" decoding="async" />
+      : <span class="tc-wordmark">{mark}</span>}
     {planned && <span class="badge soon"><T {...ui.comingSoon} /></span>}
   </div>
   <div class="tc-body">

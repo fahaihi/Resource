@@ -12,7 +12,7 @@
 content/                 ← 所有内容都在这里，日常只动这个目录
   rsi/                   ← 一个文件夹 = 一个专题 = 首页一张卡片
     topic.md             ← 卡片信息（标题、简介、排序）
-    cover.svg            ← 卡片封面图（可选）
+    logo.png             ← 卡片顶部的标志（可选）
     survey-2026-11.md    ← 该专题下的一篇文章
 public/files/            ← 幻灯片、海报等 PDF 附件
 scripts/import-notes.mjs ← 从 Obsidian 导入精读合集
@@ -52,7 +52,7 @@ status: planned                        # planned = 只显示"即将推出"；有
 这里可以写一段专题介绍，会显示在专题页顶部（可留空）。
 ```
 
-卡片封面：在专题文件夹里放一张 `cover.svg`（或 `.png` / `.jpg` / `.webp`，建议宽高比 20:9），首页卡片顶部就会显示它；不放则自动用一块带标记文字的色块。
+卡片顶部的图：在专题文件夹里放 `logo.png` 或 `logo.svg`（官方标志，会居中显示在白底上）；想用整幅图片就放 `cover.png` 或 `cover.jpg`；都不放则显示 `mark` 的文字。
 
 文件夹名就是网址的一部分：`content/qwen/` → `huisun.top/Resource/qwen/`。
 
@@ -94,7 +94,7 @@ npm run import -- <Obsidian 库>/paper-reading          # 导入全部合集
 npm run import -- <Obsidian 库>/paper-reading qwen rl  # 只导入指定专题
 ```
 
-- 重新导入会覆盖 `content/<专题>/` 下带编号的文章和 `assets/`，所以要改内容请改 Obsidian 里的笔记再导入；`topic.md`、`cover.svg` 和不带编号的文章不会被动。
+- 重新导入会覆盖 `content/<专题>/` 下带编号的文章和 `assets/`，所以要改内容请改 Obsidian 里的笔记再导入；`topic.md`、`logo.png` 和不带编号的文章不会被动。
 - 笔记里的"与我的研究的连接""后续行动"两节默认不公开，进度清单也不导入。要调整，改 `scripts/import-notes.mjs` 开头的 `DROP_SECTIONS` 和 `SKIP_FILES`。
 - 新增一个合集：在脚本开头的 `COLLECTIONS` 里加一项，并先建好对应的 `content/<专题>/topic.md`。
 - 图片会转成 WebP 并限制最大宽度，双链会换成站内链接（指向未导入笔记的只保留文字）。
