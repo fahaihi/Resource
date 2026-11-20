@@ -7,8 +7,8 @@ import Hero from '../../components/Hero.astro';
 import PostList from '../../components/PostList.astro';
 import '../../styles/post.css';
 import { ui } from '../../i18n/ui';
-import { url } from '../../lib/url';
-import { getTopics, getTopicPosts } from '../../lib/content';
+import { sectionUrl } from '../../lib/url';
+import { getTopics, getTopicPosts, sectionOf } from '../../lib/content';
 
 export async function getStaticPaths() {
   const topics = (await getTopics()).filter((t) => t.data.status === 'active');
@@ -18,11 +18,12 @@ const { topic } = Astro.props;
 const d = topic.data;
 const posts = await getTopicPosts(topic.id);
 const { Content } = await render(topic);
+const section = sectionOf(topic);
 const hasIntro = (topic.body ?? '').trim().length > 0;
 ---
 <Base title={{ en: d.title, zh: d.titleZh }} description={d.description}>
   <Hero slot="hero" title={{ en: d.title, zh: d.titleZh }} desc={{ en: d.description, zh: d.descriptionZh }}>
-    <div class="crumbs" slot="crumbs"><a href={url('/')}><T {...ui.topics} /></a><span class="sep">/</span>{d.mark ?? topic.id}</div>
+    <div class="crumbs" slot="crumbs"><a href={sectionUrl(section.id)}><T {...section.title} /></a><span class="sep">/</span>{d.mark ?? topic.id}</div>
     <div class="hero-stats"><span><b>{posts.length}</b> <T {...(posts.length === 1 ? ui.post : ui.posts)} /></span></div>
   </Hero>
   {hasIntro && <div class="prose topic-intro"><Content /></div>}

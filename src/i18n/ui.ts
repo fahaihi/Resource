@@ -1,12 +1,10 @@
 /**
  * 界面文案（中英）。页面里所有固定文字都在这里，改措辞不用翻组件。
- * 用法：<T {...ui.latest} />
+ * 用法：<T {...ui.archive} />
  */
 export const ui = {
   homepage: { en: 'Homepage', zh: '主页' },
-  topics: { en: 'Topics', zh: '专题' },
   archive: { en: 'All posts', zh: '全部文章' },
-  latest: { en: 'Latest', zh: '最新' },
   langButton: { en: '中文', zh: 'EN' },
   comingSoon: { en: 'Coming soon', zh: '即将推出' },
   post: { en: 'post', zh: '篇' },
@@ -25,7 +23,7 @@ export const ui = {
   code: { en: 'Code', zh: '代码' },
   download: { en: 'Download PDF', zh: '下载 PDF' },
   notFound: { en: 'Page not found', zh: '页面不存在' },
-  backHome: { en: 'Back to all topics', zh: '返回专题列表' },
+  backHome: { en: 'Back to home', zh: '返回首页' },
   source: { en: 'Source', zh: '源码' },
 } as const;
 

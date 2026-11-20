@@ -41,6 +41,7 @@ title: Qwen Technical Reports          # 英文标题（默认显示）
 titleZh: Qwen 系列技术报告解读          # 中文标题
 description: A version-by-version walkthrough of the Qwen technical reports.
 descriptionZh: 逐版本解读 Qwen 系列技术报告。
+section: reports                       # 归到首页哪一栏：reports 大厂技术报告 | papers 论文解读
 mark: QWEN                             # 卡片左上角的短标记
 order: 2                               # 首页排序，小的在前
 status: planned                        # planned = 只显示"即将推出"；有文章后删掉这行
@@ -90,6 +91,10 @@ pdf: <专题名>/talk.pdf
 ```
 
 页面会内嵌 PDF 预览并提供下载按钮，正文可以写几句说明。
+
+### 首页栏目
+
+首页由并列的栏目组成（现在是"大厂技术报告"和"论文解读"），每栏下面是该栏的专题卡片。栏目在 `src/site.config.ts` 的 `sections` 里定义，增删改名都在那里；顶栏入口会跟着变。专题用 `topic.md` 里的 `section` 字段决定归到哪一栏。
 
 ### 改界面文字、配色
 

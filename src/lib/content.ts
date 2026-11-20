@@ -1,5 +1,6 @@
 /** 读取专题与文章的统一入口。页面只调这里的函数，不直接碰集合。 */
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { site } from '../site.config';
 
 export type Topic = CollectionEntry<'topics'>;
 export type Post = CollectionEntry<'posts'>;
@@ -9,6 +10,9 @@ export const topicOf = (post: Post) => post.id.split('/')[0];
 export const slugOf = (post: Post) => post.id.split('/').slice(1).join('/');
 
 export const lastTouched = (post: Post) => post.data.updated ?? post.data.date;
+
+/** 专题所属栏目（site.config.ts 的 sections 之一） */
+export const sectionOf = (topic: Topic) => site.sections.find((s) => s.id === topic.data.section) ?? site.sections[0];
 
 export async function getTopics(): Promise<Topic[]> {
   const topics = await getCollection('topics');

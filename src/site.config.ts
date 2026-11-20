@@ -9,6 +9,16 @@ export const site = {
     zh: '调研、技术报告系列解读、论文解读、博客与幻灯片，全部公开分享。',
   },
   author: { en: 'Sun Hui', zh: '孙辉' },
+  /**
+   * 首页的并列栏目，按这里的顺序从上到下显示，顶栏也会自动出现对应入口。
+   * 每个专题在自己的 topic.md 里用 section: <id> 指定归到哪一栏。
+   * 新增栏目：在这里加一行即可。
+   */
+  sections: [
+    { id: 'reports', title: { en: 'Industry Tech Reports', zh: '大厂技术报告' } },
+    { id: 'papers', title: { en: 'Paper Notes', zh: '论文解读' } },
+  ],
+
   /** 个人主页地址，顶栏"主页"链接指向这里 */
   homepage: 'https://huisun.top/',
   /** 本仓库地址，用于页脚链接 */

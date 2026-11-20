@@ -9,6 +9,9 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { site } from './site.config';
+
+const sectionIds = site.sections.map((s) => s.id) as [string, ...string[]];
 
 export const postTypes = ['survey', 'report', 'paper', 'blog', 'slides', 'poster'] as const;
 
@@ -23,6 +26,8 @@ const topics = defineCollection({
     titleZh: z.string().optional(),
     description: z.string(),
     descriptionZh: z.string().optional(),
+    /** 归到首页哪一栏，取值见 site.config.ts 的 sections */
+    section: z.enum(sectionIds).default(sectionIds[0]),
     /** 卡片左上角的短标记，如 "RSI" */
     mark: z.string().optional(),
     /** 首页卡片排序，数字小的在前 */

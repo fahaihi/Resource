@@ -1,12 +1,12 @@
 ---
-/** 顶栏：品牌、导航、语言切换。导航项在下面的 nav 数组里增删。 */
+/** 顶栏：品牌、导航、语言切换。栏目入口来自 site.config.ts 的 sections，其余导航项在下面的 nav 数组里增删。 */
 import T from './T.astro';
 import { site } from '../site.config';
 import { ui } from '../i18n/ui';
-import { url } from '../lib/url';
+import { url, sectionUrl } from '../lib/url';
 
-const nav = [
-  { href: url('/'), label: ui.topics },
+const nav: { href: string; label: { en: string; zh: string }; external?: boolean }[] = [
+  ...site.sections.map((s) => ({ href: sectionUrl(s.id), label: s.title })),
   { href: url('archive/'), label: ui.archive },
   { href: site.homepage, label: ui.homepage, external: true },
 ];

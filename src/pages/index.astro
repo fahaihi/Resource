@@ -1,10 +1,8 @@
 ---
-/** 首页：专题卡片 + 最新文章。 */
+/** 首页：按 site.config.ts 的 sections 并列显示各栏目，每栏是该栏的专题卡片。 */
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
-import Hero from '../components/Hero.astro';
 import TopicCard from '../components/TopicCard.astro';
-import PostList from '../components/PostList.astro';
 import { site } from '../site.config';
 import { ui } from '../i18n/ui';
 import { getTopics, getPosts, topicOf, lastTouched } from '../lib/content';
@@ -16,20 +14,20 @@ const stats = (id: string) => {
   const latest = mine.map(lastTouched).sort((a, b) => b.valueOf() - a.valueOf())[0];
   return { count: mine.length, latest };
 };
+const sections = site.sections.map((s) => ({ ...s, topics: topics.filter((t) => t.data.section === s.id) }));
 ---
 <Base>
-  <Hero slot="hero" title={site.title} desc={site.tagline}>
-    <div class="hero-stats">
-      <span><b>{topics.length}</b> <T {...ui.topics} /></span>
-      <span><b>{posts.length}</b> <T {...(posts.length === 1 ? ui.post : ui.posts)} /></span>
-    </div>
-  </Hero>
-
-  <h2 class="sec"><T {...ui.topics} /></h2>
-  <div class="topic-grid">
-    {topics.map((t) => <TopicCard topic={t} {...stats(t.id)} />)}
-  </div>
-
-  <h2 class="sec"><T {...ui.latest} /></h2>
-  <PostList posts={posts.slice(0, 8)} topics={topics} cols />
+  <h1 class="sr-only"><T {...site.title} /></h1>
+  {sections.map((s) => (
+    <>
+      <h2 class="sec" id={s.id}><T {...s.title} /></h2>
+      {s.topics.length > 0 ? (
+        <div class="topic-grid">
+          {s.topics.map((t) => <TopicCard topic={t} {...stats(t.id)} />)}
+        </div>
+      ) : (
+        <p class="sec-empty"><T {...ui.comingSoon} /></p>
+      )}
+    </>
+  ))}
 </Base>

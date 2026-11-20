@@ -62,6 +62,7 @@ main { flex: 1; padding: clamp(24px, 3vw, 40px) 0 clamp(56px, 6vw, 88px); }
 .crumbs a { color: var(--muted); transition: color .15s; }
 .crumbs a:hover { color: var(--accent); }
 .crumbs .sep { margin: 0 7px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .err { padding: 48px 0; }
 .err h1 { font-size: 30px; margin-bottom: 14px; }
 
@@ -70,7 +71,8 @@ h2.sec {
   margin: clamp(32px, 4vw, 52px) 0 18px; letter-spacing: -.01em;
 }
 h2.sec::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
-main > .wrap > h2.sec:first-child { margin-top: 0; }
+main > .wrap > h2.sec:first-of-type { margin-top: 8px; }
+.sec-empty { border: 1px dashed var(--rule); border-radius: 14px; padding: 28px; color: var(--hint); font-size: 14px; text-align: center; }
 
 /* ── 专题卡片 ── */
 .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: clamp(12px, 1.5vw, 20px); }

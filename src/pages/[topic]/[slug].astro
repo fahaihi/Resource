@@ -11,8 +11,8 @@ import PaperBox from '../../components/PaperBox.astro';
 import ViewCount from '../../components/ViewCount.astro';
 import Comments from '../../components/Comments.astro';
 import { ui, typeLabels } from '../../i18n/ui';
-import { url, topicUrl, postUrl, fileUrl, fmtDate } from '../../lib/url';
-import { getTopics, getPosts, getTopicPosts, topicOf, slugOf } from '../../lib/content';
+import { sectionUrl, topicUrl, postUrl, fileUrl, fmtDate } from '../../lib/url';
+import { getTopics, getPosts, getTopicPosts, topicOf, slugOf, sectionOf } from '../../lib/content';
 
 export async function getStaticPaths() {
   const topics = await getTopics();
@@ -32,13 +32,14 @@ export async function getStaticPaths() {
 }
 const { post, topic, prev, next } = Astro.props;
 const d = post.data;
+const section = sectionOf(topic);
 const { Content, headings } = await render(post);
 const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 3;
 ---
 <Base title={{ en: d.title, zh: d.titleZh }} description={d.summary}>
   <Hero slot="hero" compact title={{ en: d.title, zh: d.titleZh }}>
     <div class="crumbs" slot="crumbs">
-      <a href={url('/')}><T {...ui.topics} /></a><span class="sep">/</span><a href={topicUrl(topic.id)}><T en={topic.data.title} zh={topic.data.titleZh} /></a>
+      <a href={sectionUrl(section.id)}><T {...section.title} /></a><span class="sep">/</span><a href={topicUrl(topic.id)}><T en={topic.data.title} zh={topic.data.titleZh} /></a>
     </div>
     <div class="post-meta">
       <time class="date" datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>

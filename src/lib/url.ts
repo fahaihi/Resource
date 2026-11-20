@@ -2,6 +2,7 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export const url = (path = '/') => `${base}/${path.replace(/^\//, '')}`;
+export const sectionUrl = (sectionId: string) => url(`#${sectionId}`);
 export const topicUrl = (topicId: string) => url(`${topicId}/`);
 export const postUrl = (postId: string) => url(`${postId}/`);
 export const fileUrl = (path: string) => url(`files/${path.replace(/^\//, '')}`);
