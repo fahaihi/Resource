@@ -18,6 +18,12 @@ const sections = site.sections.map((s) => ({ ...s, topics: topics.filter((t) => 
 ---
 <Base>
   <h1 class="sr-only"><T {...site.title} /></h1>
+  {site.notice.en && (
+    <div class="notice" role="note">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5 2.6 19.5h18.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.1" fill="currentColor"/></svg>
+      <p><T {...site.notice} /></p>
+    </div>
+  )}
   {sections.map((s) => (
     <>
       <h2 class="sec" id={s.id}><T {...s.title} /></h2>

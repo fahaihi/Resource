@@ -8,6 +8,11 @@ export const site = {
     en: 'Surveys, tech-report walkthroughs, paper notes, blog posts and slides — shared openly.',
     zh: '调研、技术报告系列解读、论文解读、博客与幻灯片，全部公开分享。',
   },
+  /** 首页顶部的提示条（带警告标记）。留空字符串则不显示。 */
+  notice: {
+    en: "These are technical reports, paper notes and other resources I have collected and organized myself. For convenience, most of the write-ups were produced by an LLM pipeline. For reference only.",
+    zh: "这是我自己收集整理的一些技术报告、论文解读和其他资源。为了方便，多数为大模型流水线解读。仅供参考。",
+  },
   author: { en: 'Sun Hui', zh: '孙辉' },
   /**
    * 首页的并列栏目，按这里的顺序从上到下显示，顶栏也会自动出现对应入口。
