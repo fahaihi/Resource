@@ -12,8 +12,10 @@
 content/                 ← 所有内容都在这里，日常只动这个目录
   rsi/                   ← 一个文件夹 = 一个专题 = 首页一张卡片
     topic.md             ← 卡片信息（标题、简介、排序）
+    cover.svg            ← 卡片封面图（可选）
     survey-2026-11.md    ← 该专题下的一篇文章
 public/files/            ← 幻灯片、海报等 PDF 附件
+scripts/import-notes.mjs ← 从 Obsidian 导入精读合集
 src/
   site.config.ts         ← 站点配置：留言、统计、主页地址
   content.config.ts      ← 内容字段定义（frontmatter 能写哪些字段）
@@ -50,6 +52,8 @@ status: planned                        # planned = 只显示"即将推出"；有
 这里可以写一段专题介绍，会显示在专题页顶部（可留空）。
 ```
 
+卡片封面：在专题文件夹里放一张 `cover.svg`（或 `.png` / `.jpg` / `.webp`，建议宽高比 20:9），首页卡片顶部就会显示它；不放则自动用一块带标记文字的色块。
+
 文件夹名就是网址的一部分：`content/qwen/` → `huisun.top/Resource/qwen/`。
 
 ### 新增一篇文章
@@ -79,7 +83,21 @@ paper:              # 可选：解读的原文信息，显示在文章顶部
 正文从这里开始，用标准 Markdown。
 ```
 
-正文支持表格、代码高亮、公式（`$行内$` 和 `$$独立$$`）、图片。段落内的单个换行会保留，与 Obsidian 的显示一致。图片放在文章旁边，用相对路径引用：`![说明](./img/fig1.png)`。
+正文支持表格、代码高亮、公式（`$行内$` 和 `$$独立$$`）、图片。段落内的单个换行会保留，与 Obsidian 的显示一致。图片放在文章旁边，用相对路径引用：`![说明](./img/fig1.png)`。Obsidian 的提示框（`> [!summary] 标题`）和 ```` ```mermaid ```` 图也能直接显示。
+
+### 从 Obsidian 导入精读合集
+
+Qwen、DeepSeek、RL、RSI 四个专题里带编号的文章是从 Obsidian 的 `paper-reading` 目录导入的，Obsidian 是源头：
+
+```bash
+npm run import -- <Obsidian 库>/paper-reading          # 导入全部合集
+npm run import -- <Obsidian 库>/paper-reading qwen rl  # 只导入指定专题
+```
+
+- 重新导入会覆盖 `content/<专题>/` 下带编号的文章和 `assets/`，所以要改内容请改 Obsidian 里的笔记再导入；`topic.md`、`cover.svg` 和不带编号的文章不会被动。
+- 笔记里的"与我的研究的连接""后续行动"两节默认不公开，进度清单也不导入。要调整，改 `scripts/import-notes.mjs` 开头的 `DROP_SECTIONS` 和 `SKIP_FILES`。
+- 新增一个合集：在脚本开头的 `COLLECTIONS` 里加一项，并先建好对应的 `content/<专题>/topic.md`。
+- 图片会转成 WebP 并限制最大宽度，双链会换成站内链接（指向未导入笔记的只保留文字）。
 
 ### 发布幻灯片或海报
 

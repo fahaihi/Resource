@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c2d12"/><stop offset=".55" stop-color="#ea580c"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="800" height="360" fill="url(#g)"/>
+  <g stroke="#fff" stroke-opacity=".12"><path d="M90 80H720M90 140H720M90 200H720M90 260H720"/></g>
+  <!-- 奖励曲线：带噪声地上升，周围是采样到的轨迹回报 -->
+  <path d="M90 290 C150 286 170 262 215 256 S270 232 310 214 S365 206 400 172 S460 150 500 126 S570 108 610 88 S680 70 720 62 L720 300 L90 300 Z" fill="url(#f)"/>
+  <path d="M90 290 C150 286 170 262 215 256 S270 232 310 214 S365 206 400 172 S460 150 500 126 S570 108 610 88 S680 70 720 62" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+  <g fill="#fff" fill-opacity=".55">
+    <circle cx="130" cy="262" r="4"/><circle cx="165" cy="296" r="4"/><circle cx="200" cy="232" r="4"/><circle cx="246" cy="270" r="4"/><circle cx="286" cy="196" r="4"/><circle cx="330" cy="240" r="4"/>
+    <circle cx="372" cy="158" r="4"/><circle cx="420" cy="196" r="4"/><circle cx="462" cy="112" r="4"/><circle cx="520" cy="150" r="4"/><circle cx="560" cy="84" r="4"/><circle cx="600" cy="118" r="4"/><circle cx="650" cy="56" r="4"/><circle cx="690" cy="92" r="4"/>
+  </g>
+  <circle cx="720" cy="62" r="9" fill="#fff"/><circle cx="720" cy="62" r="18" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M90 60V300H730" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

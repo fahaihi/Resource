@@ -1,0 +1,261 @@
+#!/usr/bin/env node
+/**
+ * 把 Obsidian 里的论文精读合集导入本站。
+ *
+ *   node scripts/import-notes.mjs <Obsidian 库里的 paper-reading 目录> [专题名 ...]
+ *   例：npm run import -- ~/vault/paper-reading          导入下面 COLLECTIONS 里的全部合集
+ *       npm run import -- ~/vault/paper-reading qwen rl  只导入 qwen 和 rl
+ *
+ * 做的事：
+ *   - 合集文件夹里的 `<日期>-<编号>-<标题>.md` → content/<专题>/<编号>-<标题>.md
+ *   - 笔记的 frontmatter 换成本站字段（标题、原文信息、系列编号等）
+ *   - [[双链]] 换成站内链接（指向没导入的笔记时只保留文字）
+ *   - 图片转成 WebP 放到 content/<专题>/assets/
+ *   - 去掉 DROP_SECTIONS 里列出的章节
+ *
+ * Obsidian 是源头：重新运行会覆盖 content/<专题>/ 下带编号的文章和 assets/，
+ * 所以修改内容请改 Obsidian 里的笔记再重新导入。不带编号的文件（如 topic.md）不会被动。
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse, stringify } from 'yaml';
+import sharp from 'sharp';
+
+/** 要导入的合集。新增合集：在这里加一行，并在 content/<topic>/ 下放好 topic.md。 */
+const COLLECTIONS = [
+  {
+    topic: 'qwen',          // 导入到 content/qwen/
+    folder: 'Qwen专项',      // 合集文件夹名的结尾（前面的日期不用写）
+    type: 'report',         // 文章类型，见 README
+    overviews: {            // 总览报告（编号 00、00b…）的英文标题
+      '00': 'Qwen Series: Evolution and Timeline',
+    },
+  },
+  {
+    topic: 'deepseek',
+    folder: 'DeepSeek专项',
+    type: 'report',
+    overviews: {
+      '00': 'DeepSeek Series: Evolution and Timeline',
+      '00b': 'DeepSeek Series: Summary by Research Line',
+    },
+  },
+  {
+    topic: 'rl',
+    folder: 'RL基础算法专项',
+    type: 'paper',
+    overviews: { '00': 'RL Algorithms for LLMs: Evolution and Timeline' },
+  },
+  {
+    topic: 'rsi',
+    folder: '递归自我改进RSI综述',
+    type: 'paper',
+    overviews: { '00': 'RSI Surveys: Evolution and Comparison' },
+  },
+];
+
+/** 不公开的章节（按二级标题里的文字匹配）。想公开就从这里删掉。 */
+const DROP_SECTIONS = ['与我的研究的连接', '后续行动'];
+
+/** 不导入的文件 */
+const SKIP_FILES = ['进度清单.md'];
+
+/** 图片最大宽度（像素）与 WebP 质量 */
+const IMG_MAX_WIDTH = 1800;
+const IMG_QUALITY = 82;
+
+// ---------------------------------------------------------------------------
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const [vaultArg, ...only] = process.argv.slice(2);
+if (!vaultArg) {
+  console.error('用法：node scripts/import-notes.mjs <paper-reading 目录> [专题名 ...]');
+  process.exit(1);
+}
+const vault = path.resolve(vaultArg.replace(/^~(?=\/)/, process.env.HOME ?? '~'));
+if (!fs.existsSync(vault)) {
+  console.error(`找不到目录：${vault}`);
+  process.exit(1);
+}
+
+const NOTE_RE = /^\d{4}-\d{2}-\d{2}-(\d{2}[a-z]?)-(.+)\.md$/;
+const GENERATED_RE = /^\d{2}[a-z]?-.+\.md$/;
+
+const slugify = (s) => {
+  const words = s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  let out = '';
+  for (const w of words) {
+    if (out && (out + '-' + w).length > 56) break;
+    out = out ? `${out}-${w}` : w;
+  }
+  return out;
+};
+
+const splitFrontmatter = (raw) => {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  return m ? { data: parse(m[1]) ?? {}, body: raw.slice(m[0].length) } : { data: {}, body: raw };
+};
+
+const isUrl = (s) => typeof s === 'string' && /^https?:\/\/\S+$/.test(s);
+
+/** 第一步：扫描所有合集，建立「笔记文件名 → 站内位置」的对照表，供双链解析用。 */
+const jobs = [];
+const linkMap = new Map();
+for (const col of COLLECTIONS) {
+  const dirName = fs.readdirSync(vault).find((d) => d.endsWith(col.folder) && fs.statSync(path.join(vault, d)).isDirectory());
+  if (!dirName) {
+    console.warn(`跳过 ${col.topic}：在 ${vault} 下找不到以「${col.folder}」结尾的文件夹`);
+    continue;
+  }
+  const src = path.join(vault, dirName);
+  const notes = [];
+  for (const file of fs.readdirSync(src).sort()) {
+    const m = file.match(NOTE_RE);
+    if (!m || SKIP_FILES.includes(file)) continue;
+    const [, num, rest] = m;
+    const isOverview = !/^\d+$/.test(num) || Number(num) === 0;
+    const slug = isOverview
+      ? `${num}-${slugify(col.overviews?.[num] ?? 'overview').replace(new RegExp(`^${col.topic}-series-`), '') || 'overview'}`
+      : `${num}-${slugify(rest)}`;
+    notes.push({ file, num, slug, isOverview });
+    linkMap.set(file.replace(/\.md$/, ''), { topic: col.topic, slug });
+  }
+  jobs.push({ col, src, notes });
+}
+
+const selected = jobs.filter((j) => only.length === 0 || only.includes(j.col.topic));
+
+/** [[目标|文字]] → 站内相对链接；目标没导入就只留文字。 */
+const convertWikilinks = (body, selfTopic) =>
+  body.replace(/(!?)\[\[([^\]\n]+?)\]\]/g, (all, bang, inner) => {
+    if (bang) return all;
+    const [target, label] = inner.split(/\\?\|/);
+    const name = target.split('#')[0].trim();
+    const text = (label ?? name).trim();
+    const hit = linkMap.get(name);
+    if (!hit) return text;
+    const href = hit.topic === selfTopic ? `../${hit.slug}/` : `../../${hit.topic}/${hit.slug}/`;
+    return `[${text}](${href})`;
+  });
+
+/** 去掉 DROP_SECTIONS 里的二级章节（到下一个二级标题为止）。 */
+const dropSections = (body) => {
+  const out = [];
+  let dropping = false, inFence = false;
+  for (const line of body.split('\n')) {
+    if (/^(```|~~~)/.test(line)) inFence = !inFence;
+    if (!inFence && /^## /.test(line)) dropping = DROP_SECTIONS.some((s) => line.includes(s));
+    if (!dropping) out.push(line);
+  }
+  return out.join('\n');
+};
+
+const stripH1 = (body) => {
+  const lines = body.split('\n');
+  const i = lines.findIndex((l) => l.trim() !== '');
+  if (i >= 0 && /^# /.test(lines[i])) lines.splice(i, 1);
+  return lines.join('\n').replace(/^\n+/, '');
+};
+
+const formatAuthors = (authors) => {
+  const list = (Array.isArray(authors) ? authors : [authors]).filter((a) => typeof a === 'string' && a.trim());
+  if (list.length === 0) return undefined;
+  return list.length > 4 ? `${list.slice(0, 3).join(', ')} et al.` : list.join(', ');
+};
+
+/** 笔记 frontmatter → 本站 frontmatter */
+const buildFrontmatter = (data, note, col) => {
+  const date = String(data.date_read ?? data.updated ?? '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`${note.file}: 缺少 date_read`);
+  const fm = {};
+  if (note.isOverview) {
+    fm.title = col.overviews?.[note.num] ?? data.title;
+    fm.titleZh = data.title;
+    fm.type = 'survey';
+    fm.order = Number(note.num.replace(/\D/g, '')) + (/[a-z]$/.test(note.num) ? 0.5 : 0) - 1; // 排在 01 之前
+  } else {
+    fm.title = data.title;
+    fm.type = col.type;
+    fm.order = Number(note.num);
+  }
+  fm.date = date;
+  if (data.updated && String(data.updated).slice(0, 10) !== date) fm.updated = String(data.updated).slice(0, 10);
+  fm.lang = 'zh';
+  // 分类标签：取 zotero/<合集>/<分类> 里与本合集同名的那一个
+  const prefix = `zotero/${col.folder.replace(/专项$/, '')}/`;
+  fm.tags = (data.tags ?? []).filter((t) => typeof t === 'string' && t.startsWith(prefix)).map((t) => t.slice(prefix.length));
+  if (!note.isOverview) {
+    const url = isUrl(data.source) ? data.source : data.arxiv ? `https://arxiv.org/abs/${data.arxiv}` : undefined;
+    const venue = [data.venue, data.year && !String(data.venue ?? '').includes(String(data.year)) ? data.year : null]
+      .filter(Boolean).join(' · ');
+    fm.paper = { title: data.title };
+    const authors = formatAuthors(data.authors);
+    if (authors) fm.paper.authors = authors;
+    if (venue) fm.paper.venue = venue;
+    if (url) fm.paper.url = url;
+  }
+  return fm;
+};
+
+/** 笔记里的 sequence 字段（"14 / 33（上接…）"）放到正文最前面。 */
+const sequenceNote = (data) => {
+  const seq = typeof data.sequence === 'string' ? data.sequence.trim() : '';
+  const m = seq.match(/^(\d+\s*\/\s*\d+)\s*[（(]([\s\S]*)[）)]$/);
+  if (!m) return '';
+  return `> [!note] 系列位置 ${m[1].replace(/\s+/g, ' ')}\n> ${m[2].trim().replace(/\n/g, '\n> ')}\n\n`;
+};
+
+let totalNotes = 0, totalImages = 0, bytesIn = 0, bytesOut = 0;
+
+for (const { col, src, notes } of selected) {
+  const dest = path.join(root, 'content', col.topic);
+  if (!fs.existsSync(path.join(dest, 'topic.md'))) {
+    console.warn(`跳过 ${col.topic}：先在 content/${col.topic}/ 下建好 topic.md`);
+    continue;
+  }
+  // 清掉上次导入的结果
+  for (const f of fs.readdirSync(dest)) if (GENERATED_RE.test(f)) fs.rmSync(path.join(dest, f));
+  fs.rmSync(path.join(dest, 'assets'), { recursive: true, force: true });
+
+  const images = new Set();
+  for (const note of notes) {
+    const { data, body: rawBody } = splitFrontmatter(fs.readFileSync(path.join(src, note.file), 'utf8'));
+    let body = stripH1(rawBody);
+    body = dropSections(body);
+    body = convertWikilinks(body, col.topic);
+    // 图片：记下要转换的文件，并把链接改成 .webp
+    body = body.replace(/(!\[[^\]]*\]\()(<?)([^)>\s]+\.(?:png|jpe?g))(>?)/gi, (all, pre, lt, p, gt) => {
+      if (/^https?:/.test(p)) return all;
+      const rel = decodeURIComponent(p).replace(/^\.\//, '');
+      if (!fs.existsSync(path.join(src, rel))) {
+        console.warn(`  ${note.file}: 找不到图片 ${rel}`);
+        return all;
+      }
+      images.add(rel);
+      return `${pre}${lt}./${rel.replace(/\.(png|jpe?g)$/i, '.webp')}${gt}`;
+    });
+    const fm = buildFrontmatter(data, note, col);
+    const out = `---\n${stringify(fm, { lineWidth: 0 })}---\n\n${sequenceNote(data)}${body.trimEnd()}\n`;
+    fs.writeFileSync(path.join(dest, `${note.slug}.md`), out);
+    totalNotes++;
+  }
+
+  // 转换图片（并发 8）
+  const queue = [...images];
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let rel; (rel = queue.pop()); ) {
+      const from = path.join(src, rel);
+      const to = path.join(dest, rel.replace(/\.(png|jpe?g)$/i, '.webp'));
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      await sharp(from).resize({ width: IMG_MAX_WIDTH, withoutEnlargement: true }).webp({ quality: IMG_QUALITY }).toFile(to);
+      bytesIn += fs.statSync(from).size;
+      bytesOut += fs.statSync(to).size;
+    }
+  }));
+  totalImages += images.size;
+  console.log(`${col.topic}: ${notes.length} 篇，${images.size} 张图`);
+}
+
+const mb = (n) => (n / 1048576).toFixed(1) + ' MB';
+console.log(`完成：${totalNotes} 篇笔记，${totalImages} 张图（${mb(bytesIn)} → ${mb(bytesOut)}）`);

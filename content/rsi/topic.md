@@ -1,9 +1,9 @@
 ---
 title: Recursive Self-Improvement
 titleZh: 递归自我改进（RSI）
-description: How AI systems improve their own data, weights, rewards, code and research loops — timelines, key teams, and technical lineages.
-descriptionZh: AI 系统如何改进自己的数据、权重、奖励、代码与研究流程：时间线、重点团队与技术脉络。
-section: reports
+description: A survey of recursive self-improvement — timelines, key teams and technical lineages — plus close readings of seven RSI survey papers and a comparison report.
+descriptionZh: 递归自我改进调研：时间线、重点团队与技术脉络；另有 7 篇 RSI 综述论文的精读和一份对比报告。
+section: papers
 mark: RSI
 order: 1
 ---

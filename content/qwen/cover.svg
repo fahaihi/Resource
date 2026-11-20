@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c1d95"/><stop offset=".55" stop-color="#6d28d9"/><stop offset="1" stop-color="#c026d3"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+  </defs>
+  <rect width="800" height="360" fill="url(#g)"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".10"><circle cx="690" cy="60" r="150"/><circle cx="690" cy="60" r="230"/><circle cx="690" cy="60" r="310"/><circle cx="690" cy="60" r="390"/></g>
+  <!-- 四代基座：逐代升高的层叠方块 -->
+  <g fill="url(#b)">
+    <rect x="96" y="232" width="92" height="56" rx="10" opacity=".55"/>
+    <rect x="216" y="200" width="92" height="88" rx="10" opacity=".68"/>
+    <rect x="336" y="160" width="92" height="128" rx="10" opacity=".8"/>
+    <rect x="456" y="112" width="92" height="176" rx="10" opacity=".92"/>
+    <rect x="576" y="72" width="92" height="216" rx="10"/>
+  </g>
+  <path d="M142 214 L262 182 L382 142 L502 94 L622 54" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+  <g fill="#fde68a"><circle cx="142" cy="214" r="6"/><circle cx="262" cy="182" r="6"/><circle cx="382" cy="142" r="6"/><circle cx="502" cy="94" r="6"/><circle cx="622" cy="54" r="7"/></g>
+  <rect x="72" y="288" width="620" height="3" rx="1.5" fill="#fff" opacity=".5"/>
+</svg>

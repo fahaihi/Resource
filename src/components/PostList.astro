@@ -40,7 +40,7 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
                 {p.data.draft && <span class="badge draft">draft</span>}
                 {tn && <span class="pi-topic"><T en={tn.title} zh={tn.titleZh} /></span>}
               </div>
-              <div class="pi-title">{numbered && p.data.order !== undefined && <span class="pi-num">{String(i + 1).padStart(2, '0')}</span>}<T en={p.data.title} zh={p.data.titleZh} /></div>
+              <div class="pi-title">{numbered && Number.isInteger(p.data.order) && p.data.order! > 0 && <span class="pi-num">{String(p.data.order).padStart(2, "0")}</span>}<T en={p.data.title} zh={p.data.titleZh} /></div>
               {p.data.summary && <p class="pi-sum"><T en={p.data.summary} zh={p.data.summaryZh} /></p>}
               {p.data.tags.length > 0 && <div class="pi-tags">{p.data.tags.map((t) => <span class="tag">{t}</span>)}</div>}
             </a>

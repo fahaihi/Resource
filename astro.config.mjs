@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import remarkCallout from './src/lib/remark-callout.mjs';
 import remarkBreaks from './src/lib/remark-breaks.mjs';
 import rehypeTableWrap from './src/lib/rehype-table-wrap.mjs';
 
@@ -13,7 +14,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath, remarkBreaks],
+      remarkPlugins: [remarkMath, remarkCallout, remarkBreaks],
       rehypePlugins: [rehypeKatex, rehypeTableWrap],
     }),
     shikiConfig: {

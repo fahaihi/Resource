@@ -9,6 +9,7 @@ import Hero from '../../components/Hero.astro';
 import Toc from '../../components/Toc.astro';
 import PaperBox from '../../components/PaperBox.astro';
 import ViewCount from '../../components/ViewCount.astro';
+import Mermaid from '../../components/Mermaid.astro';
 import Comments from '../../components/Comments.astro';
 import { ui, typeLabels } from '../../i18n/ui';
 import { sectionUrl, topicUrl, postUrl, fileUrl, fmtDate } from '../../lib/url';
@@ -72,6 +73,7 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 
         </nav>
       )}
 
+      <Mermaid />
       <Comments />
     </article>
     {hasToc && <Toc headings={headings} />}
