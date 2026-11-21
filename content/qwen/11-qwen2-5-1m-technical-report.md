@@ -2,7 +2,8 @@
 title: Qwen2.5-1M Technical Report
 type: report
 order: 11
-summary: 这是一份工程完整度很高的“百万上下文配方”：训练只到 26 万，剩下的 4 倍靠免训练的外推补齐，速度靠稀疏注意力和推理引擎补齐。
+summary: "A thoroughly engineered recipe for million-token context: train only to 260K, cover the remaining 4x with training-free extrapolation, and recover speed with sparse attention and the inference engine."
+summaryZh: 这是一份工程完整度很高的“百万上下文配方”：训练只到 26 万，剩下的 4 倍靠免训练的外推补齐，速度靠稀疏注意力和推理引擎补齐。
 date: 2026-10-21
 lang: zh
 tags:

@@ -2,7 +2,8 @@
 /**
  * 站内搜索：顶栏的搜索按钮 + 弹出的搜索框。按 / 或 Ctrl/⌘+K 也能打开。
  * 网址带 ?q=关键词 时会直接打开搜索结果。
- * 索引是 pages/search.json.ts 生成的一个文件，第一次打开时下载；
+ * 索引分两个文件（见 lib/search-index.ts）：第一次打开时先下载标题和摘要，马上能搜；
+ * 正文随后在后台下载，下载完自动把正文里命中的结果补上。
  * 匹配方式是不分大小写的子串匹配，多个词用空格隔开表示都要包含，中文不需要分词。
  */
 import T from './T.astro';
@@ -13,7 +14,7 @@ import { url } from '../lib/url';
   <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
   <span class="sb-label"><T {...ui.search} /></span><kbd>/</kbd>
 </button>
-<dialog class="search-dlg" id="search-dlg" data-index={url('search.json')} aria-label="Search">
+<dialog class="search-dlg" id="search-dlg" data-lite={url('search-lite.json')} data-full={url('search.json')} aria-label="Search">
   <div class="sd-head">
     <input id="search-input" type="search" autocomplete="off" spellcheck="false"
            placeholder={`${ui.searchHint.en} / ${ui.searchHint.zh}`} aria-label="Search" />
@@ -26,7 +27,7 @@ import { url } from '../lib/url';
   (function () {
     var dlg = document.getElementById('search-dlg'), input = document.getElementById('search-input');
     var list = document.getElementById('search-results'), status = document.getElementById('search-status');
-    var MAX = 30, index = null, loading = null;
+    var MAX = 30, index = null, loading = null, full = false;
     var zh = function () { return document.documentElement.dataset.lang === 'zh'; };
     var say = function (en, cn) { status.textContent = zh() ? cn : en; };
     var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -45,12 +46,19 @@ import { url } from '../lib/url';
     var load = function () {
       if (!loading) {
         say('Loading…', '加载中…');
-        loading = fetch(dlg.dataset.index).then(function (r) { return r.json(); }).then(function (items) {
+        loading = fetch(dlg.dataset.lite).then(function (r) { return r.json(); }).then(function (items) {
           items.forEach(function (it) {
             it.lt = ((it.t || '') + ' ' + (it.z || '')).toLowerCase();
-            it.lg = (it.g || '').toLowerCase(); it.ls = (it.s || '').toLowerCase(); it.lb = it.b.toLowerCase();
+            it.lg = (it.g || '').toLowerCase(); it.ls = ((it.s || '') + ' ' + (it.sz || '')).toLowerCase();
+            it.b = ''; it.lb = '';
           });
           index = items;
+          // 正文在后台下载，到了就合并进来并重新搜一遍
+          fetch(dlg.dataset.full).then(function (r) { return r.json(); }).then(function (bodies) {
+            bodies.forEach(function (x, i) { if (index[i] && index[i].u === x.u) { index[i].b = x.b; index[i].lb = x.b.toLowerCase(); } });
+            full = true;
+            if (dlg.open) run();
+          }).catch(function () { full = true; if (dlg.open) run(); });
         }).catch(function () { loading = null; say('Search is unavailable.', '搜索暂时不可用。'); });
       }
       return loading;
@@ -71,14 +79,14 @@ import { url } from '../lib/url';
         hits.push({ it: it, score: score });
       });
       hits.sort(function (a, b) { return b.score - a.score; });
-      say(hits.length + (hits.length === 1 ? ' result' : ' results') + (hits.length > MAX ? ', showing the first ' + MAX : ''),
-          '共 ' + hits.length + ' 篇' + (hits.length > MAX ? '，显示前 ' + MAX + ' 篇' : ''));
+      say(hits.length + (hits.length === 1 ? ' result' : ' results') + (hits.length > MAX ? ', showing the first ' + MAX : '') + (full ? '' : ' · loading full text…'),
+          '共 ' + hits.length + ' 篇' + (hits.length > MAX ? '，显示前 ' + MAX + ' 篇' : '') + (full ? '' : ' · 正文加载中…'));
       list.innerHTML = hits.slice(0, MAX).map(function (h) {
         var it = h.it, at = -1;
         terms.forEach(function (t) { var k = it.lb.indexOf(t); if (k >= 0 && (at < 0 || k < at)) at = k; });
         var snippet = at >= 0
           ? (at > 30 ? '…' : '') + it.b.slice(Math.max(0, at - 30), at + 110) + '…'
-          : (it.s || it.b.slice(0, 140));
+          : ((zh() ? it.sz : it.s) || it.sz || it.b.slice(0, 140));
         return '<li><a href="' + esc(it.u) + '"><div class="sr-title">' + mark((zh() && it.z) || it.t, terms) + '</div>' +
           '<div class="sr-meta">' + esc((zh() && it.pz) || it.p || '') + (it.g ? ' · ' + mark(it.g, terms) : '') + '</div>' +
           '<div class="sr-snip">' + mark(snippet, terms) + '</div></a></li>';

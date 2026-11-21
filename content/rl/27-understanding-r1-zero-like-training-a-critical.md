@@ -2,7 +2,8 @@
 title: "Understanding R1-Zero-Like Training: A Critical Perspective"
 type: paper
 order: 27
-summary: 本文最有价值的是两个“去神话”的发现：一是组相对策略优化的长度归一化会让错误回答越写越长，而这种变长常被误读为推理能力在涌现；二是基座模型…
+summary: Two myth-busting findings, the first being that GRPO's length normalization makes wrong answers grow longer — growth that is often misread as emerging reasoning ability.
+summaryZh: 本文最有价值的是两个“去神话”的发现：一是组相对策略优化的长度归一化会让错误回答越写越长，而这种变长常被误读为推理能力在涌现；二是基座模型…
 date: 2026-10-20
 lang: zh
 tags:

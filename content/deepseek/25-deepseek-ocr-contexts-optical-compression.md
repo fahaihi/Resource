@@ -2,7 +2,8 @@
 title: "DeepSeek-OCR: Contexts Optical Compression"
 type: report
 order: 25
-summary: 本文给出了一条有用的经验曲线：一个 3B 规模的小解码器能从约十分之一数量的视觉 token 里近乎无损地读回文字。
+summary: "A useful empirical curve: a small 3B decoder can read text back almost losslessly from roughly one tenth as many vision tokens."
+summaryZh: 本文给出了一条有用的经验曲线：一个 3B 规模的小解码器能从约十分之一数量的视觉 token 里近乎无损地读回文字。
 date: 2026-10-19
 lang: zh
 tags:

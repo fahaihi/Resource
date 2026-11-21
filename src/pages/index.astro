@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
 import TopicCard from '../components/TopicCard.astro';
+import PostList from '../components/PostList.astro';
 import { site } from '../site.config';
 import { ui } from '../i18n/ui';
 import { getTopics, getPosts, topicOf, lastTouched } from '../lib/content';
@@ -14,6 +15,17 @@ const stats = (id: string) => {
   const latest = mine.map(lastTouched).sort((a, b) => b.valueOf() - a.valueOf())[0];
   return { count: mine.length, latest };
 };
+/** 首页底部「最近更新」：一共列几篇、每个专题最多几篇（一次导入一整个专题时，避免被同一个专题占满） */
+const RECENT = 6, RECENT_PER_TOPIC = 3;
+const seen = new Map<string, number>();
+const recent = [...posts]
+  .sort((a, b) => lastTouched(b).valueOf() - lastTouched(a).valueOf() || a.id.localeCompare(b.id))
+  .filter((p) => {
+    const n = (seen.get(topicOf(p)) ?? 0) + 1;
+    seen.set(topicOf(p), n);
+    return n <= RECENT_PER_TOPIC;
+  })
+  .slice(0, RECENT);
 const sections = site.sections.map((s) => ({ ...s, topics: topics.filter((t) => t.data.section === s.id) }));
 ---
 <Base>
@@ -30,6 +42,12 @@ const sections = site.sections.map((s) => ({ ...s, topics: topics.filter((t) => 
       )}
     </>
   ))}
+  {recent.length > 0 && (
+    <>
+      <h2 class="sec" id="recent"><T {...ui.recent} /></h2>
+      <PostList posts={recent} topics={topics} cols />
+    </>
+  )}
   {site.notice.en && (
     <div class="notice" role="note">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5 2.6 19.5h18.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.1" fill="currentColor"/></svg>

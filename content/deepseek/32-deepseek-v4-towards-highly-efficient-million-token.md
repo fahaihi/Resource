@@ -2,7 +2,8 @@
 title: "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence"
 type: report
 order: 32
-summary: 本文最可信的部分是效率：1M 上下文下计算量和 KV 缓存的降幅由架构结构决定，配置与开源代码都公开；最需要打折的部分是“哪个设计带来了多少收益”，因为报告几乎不给消融…
+summary: "Most credible is efficiency: the compute and KV-cache savings at 1M context follow from the architecture, with configs and code released. Least certain is which design contributed how much, as there are almost no ablations."
+summaryZh: 本文最可信的部分是效率：1M 上下文下计算量和 KV 缓存的降幅由架构结构决定，配置与开源代码都公开；最需要打折的部分是“哪个设计带来了多少收益”，因为报告几乎不给消融…
 date: 2026-10-19
 lang: zh
 tags:

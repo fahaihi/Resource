@@ -3,7 +3,8 @@ title: "DeepSeek Series: Summary by Research Line"
 titleZh: DeepSeek 专项：按研究线的专项总结
 type: survey
 order: -0.5
-summary: 按监督微调、强化学习、中期训练、基础架构四条线重新梳理 DeepSeek 专项，并总结跨线的共同模式和可执行清单。
+summary: The DeepSeek series regrouped along four lines — supervised fine-tuning, reinforcement learning, mid-training and infrastructure — with shared patterns and an actionable checklist.
+summaryZh: 按监督微调、强化学习、中期训练、基础架构四条线重新梳理 DeepSeek 专项，并总结跨线的共同模式和可执行清单。
 date: 2026-10-19
 lang: zh
 tags: []

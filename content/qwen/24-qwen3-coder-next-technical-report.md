@@ -2,7 +2,8 @@
 title: Qwen3-Coder-Next Technical Report
 type: report
 order: 24
-summary: 这篇报告最值得记住的不是排行榜分数，而是三条训练经验：智能体轨迹的中期训练几乎只对“训练时用过的脚手架”有效，换一个脚手架可能完全失效…
+summary: "What to remember is not leaderboard scores but three training lessons, starting with: mid-training on agent trajectories helps almost only on the scaffolds seen in training and may fail on a new one."
+summaryZh: 这篇报告最值得记住的不是排行榜分数，而是三条训练经验：智能体轨迹的中期训练几乎只对“训练时用过的脚手架”有效，换一个脚手架可能完全失效…
 date: 2026-10-21
 lang: zh
 tags:

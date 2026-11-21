@@ -2,7 +2,8 @@
 title: "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning"
 type: report
 order: 26
-summary: 本文给出了一套可复现的“无参考答案证明奖励”配方：验证器加元验证器加诚实自评，并用扩展验证算力自动标注来维持“验证比生成难不倒”的差距。
+summary: "A reproducible recipe for proof rewards without reference answers: verifier, meta-verifier and honest self-evaluation, with scaled verification compute for auto-labelling so verification stays ahead of generation."
+summaryZh: 本文给出了一套可复现的“无参考答案证明奖励”配方：验证器加元验证器加诚实自评，并用扩展验证算力自动标注来维持“验证比生成难不倒”的差距。
 date: 2026-10-19
 lang: zh
 tags:

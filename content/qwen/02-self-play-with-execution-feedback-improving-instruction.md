@@ -2,7 +2,8 @@
 title: "Self-play with Execution Feedback: Improving Instruction-following Capabilities of Large Language Models"
 type: report
 order: 2
-summary: 这篇论文最值得带走的是一套“没有标准答案时，怎样让模型自己造出可靠的验证器”的流程：生成多个检查函数和多个测试用例，让它们互相投票，留下多数同意的；再把函数反译成文字…
+summary: "The takeaway is a procedure for building a reliable verifier when there is no reference answer: generate several checker functions and test cases, let them vote on each other, and keep what the majority agrees on."
+summaryZh: 这篇论文最值得带走的是一套“没有标准答案时，怎样让模型自己造出可靠的验证器”的流程：生成多个检查函数和多个测试用例，让它们互相投票，留下多数同意的；再把函数反译成文字…
 date: 2026-10-21
 lang: zh
 tags:

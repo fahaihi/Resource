@@ -2,7 +2,8 @@
 title: Group Sequence Policy Optimization
 type: report
 order: 18
-summary: GSPO 实际改了两件事：一条回答里所有词元等权，不再各自乘自己的概率比；用一个极窄的序列级信赖域（比值只能偏离 1 万分之三到万分之四）把整体漂移过大的回答整条丢掉。
+summary: "GSPO changes two things: all tokens in a response get equal weight instead of their own probability ratios, and a very narrow sequence-level trust region drops whole responses that drift too far."
+summaryZh: GSPO 实际改了两件事：一条回答里所有词元等权，不再各自乘自己的概率比；用一个极窄的序列级信赖域（比值只能偏离 1 万分之三到万分之四）把整体漂移过大的回答整条丢掉。
 date: 2026-10-21
 lang: zh
 tags:

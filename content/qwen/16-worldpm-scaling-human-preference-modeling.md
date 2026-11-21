@@ -2,7 +2,8 @@
 title: "WorldPM: Scaling Human Preference Modeling"
 type: report
 order: 16
-summary: WorldPM 给出了一个有价值的观察：用论坛投票这种“噪声很大”的偏好数据做大规模训练，偏好模型识别“看起来好但实际有错”的回答的能力会稳定变强…
+summary: "WorldPM offers a useful observation: training at scale on noisy preference data such as forum votes steadily improves a preference model's ability to spot answers that look good but contain errors."
+summaryZh: WorldPM 给出了一个有价值的观察：用论坛投票这种“噪声很大”的偏好数据做大规模训练，偏好模型识别“看起来好但实际有错”的回答的能力会稳定变强…
 date: 2026-10-21
 lang: zh
 tags:

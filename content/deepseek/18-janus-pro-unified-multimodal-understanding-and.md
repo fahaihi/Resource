@@ -2,7 +2,8 @@
 title: "Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling"
 type: report
 order: 18
-summary: Janus-Pro 证明解耦编码的 VQ 自回归统一模型可以靠"更干净的生成数据 + 更大的基座"把指令遵循型生成指标推到超过专用扩散模型的水平；但这是一份不含消融的工程报告…
+summary: Janus-Pro shows a decoupled-encoding VQ autoregressive model can beat dedicated diffusion models on instruction-following generation with cleaner data and a larger base — but it is an engineering report without ablations.
+summaryZh: Janus-Pro 证明解耦编码的 VQ 自回归统一模型可以靠"更干净的生成数据 + 更大的基座"把指令遵循型生成指标推到超过专用扩散模型的水平；但这是一份不含消融的工程报告…
 date: 2026-10-19
 lang: zh
 tags:

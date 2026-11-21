@@ -2,7 +2,8 @@
 title: The Lessons of Developing Process Reward Models in Mathematical Reasoning
 type: report
 order: 9
-summary: 这篇论文的核心价值是一组反直觉的诊断：用“续写能否做对”给步骤打标签，训出来的是价值模型而非裁判；只看“多选一”分数会奖励“答案对、过程错”的回答。
+summary: "The core value is a set of counter-intuitive diagnoses: labelling steps by whether continuations succeed trains a value model, not a judge, and best-of-N scores alone reward answers that are right with a wrong process."
+summaryZh: 这篇论文的核心价值是一组反直觉的诊断：用“续写能否做对”给步骤打标签，训出来的是价值模型而非裁判；只看“多选一”分数会奖励“答案对、过程错”的回答。
 date: 2026-10-21
 lang: zh
 tags:

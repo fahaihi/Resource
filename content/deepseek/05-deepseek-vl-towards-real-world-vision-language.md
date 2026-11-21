@@ -2,7 +2,8 @@
 title: "DeepSeek-VL: Towards Real-World Vision-Language Understanding"
 type: report
 order: 5
-summary: DeepSeek-VL 的核心经验不是某个新模块，而是一套"在语言模型上加视觉、但别把语言弄坏"的配方：高分辨率靠 SAM 分支但固定 576 token…
+summary: DeepSeek-VL's main lesson is not a new module but a recipe for adding vision to a language model without damaging language, including a SAM high-resolution branch fixed at 576 tokens.
+summaryZh: DeepSeek-VL 的核心经验不是某个新模块，而是一套"在语言模型上加视觉、但别把语言弄坏"的配方：高分辨率靠 SAM 分支但固定 576 token…
 date: 2026-10-18
 lang: zh
 tags:

@@ -11,6 +11,7 @@ import PaperBox from '../../components/PaperBox.astro';
 import ViewCount from '../../components/ViewCount.astro';
 import PdfSplit from '../../components/PdfSplit.astro';
 import ProseExtras from '../../components/ProseExtras.astro';
+import ScrollAids from '../../components/ScrollAids.astro';
 import Mermaid from '../../components/Mermaid.astro';
 import Comments from '../../components/Comments.astro';
 import { ui, typeLabels } from '../../i18n/ui';
@@ -78,6 +79,7 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 
 
       {paperPdf && <PdfSplit src={paperPdf} title={d.paper!.title} />}
       <ProseExtras />
+      <ScrollAids />
       <Mermaid />
       <Comments />
     </article>

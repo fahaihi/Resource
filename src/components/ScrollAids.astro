@@ -1,0 +1,26 @@
+---
+/**
+ * 文章页的两个滚动辅助：顶部的阅读进度条，和滚过一屏后出现在右下角的「回到顶部」按钮。
+ * 样式在 styles/post.css。
+ */
+import { ui } from '../i18n/ui';
+---
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+<button type="button" class="to-top" id="to-top" hidden aria-label={`${ui.backToTop.en} / ${ui.backToTop.zh}`} title={`${ui.backToTop.en} / ${ui.backToTop.zh}`}>
+  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4.5M4.5 9.5 10 4l5.5 5.5"/></svg>
+</button>
+<script is:inline>
+  (function () {
+    var bar = document.getElementById('read-bar'), top = document.getElementById('to-top'), ticking = false;
+    var update = function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+      top.hidden = scrollY < innerHeight;
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    top.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+    update();
+  })();
+</script>

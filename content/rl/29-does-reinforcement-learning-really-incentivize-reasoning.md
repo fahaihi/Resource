@@ -2,7 +2,8 @@
 title: Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?
 type: paper
 order: 29
-summary: 本文最有价值的是给出了一个简单、可复现的检验方法：把强化学习前后模型的 pass@k 曲线画到大 k，看两条线是否交叉。
+summary: "Its main value is a simple, reproducible test: plot pass@k curves before and after RL out to large k and see whether the two lines cross."
+summaryZh: 本文最有价值的是给出了一个简单、可复现的检验方法：把强化学习前后模型的 pass@k 曲线画到大 k，看两条线是否交叉。
 date: 2026-10-20
 lang: zh
 tags:

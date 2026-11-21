@@ -2,7 +2,8 @@
 title: "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models"
 type: paper
 order: 31
-summary: 本文最有价值的是两件事。
+summary: "Two things matter most; first, in engineering: starting from a distilled model that already writes long chains of thought, a KL penalty with periodic reference resets keeps RL stable for 2,000+ steps without entropy collapse."
+summaryZh: 本文最有价值的是两件事。一是工程上：从一个已经会写长思维链的蒸馏模型出发时，保留 KL 惩罚并周期性重置参考策略，可以让强化学习稳定训练两千多步而熵不塌缩。
 date: 2026-10-20
 lang: zh
 tags:

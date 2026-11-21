@@ -2,7 +2,8 @@
 title: "Stabilizing Reinforcement Learning with LLMs: Formulation and Practices"
 type: report
 order: 20
-summary: 这篇论文的价值是一个统一的诊断框架：每个词元的权重等于“训推差异 × 策略陈旧”，按词元目标只在这两项都接近 1 时才贴近真实目标；训推重要性权重修第一项，裁剪限第二项…
+summary: "Its value is a unified diagnostic frame: each token's weight is training–inference discrepancy times policy staleness, and the token-level objective tracks the true one only when both are close to 1."
+summaryZh: 这篇论文的价值是一个统一的诊断框架：每个词元的权重等于“训推差异 × 策略陈旧”，按词元目标只在这两项都接近 1 时才贴近真实目标；训推重要性权重修第一项，裁剪限第二项…
 date: 2026-10-21
 lang: zh
 tags:

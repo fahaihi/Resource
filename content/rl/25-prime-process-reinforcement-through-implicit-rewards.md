@@ -2,7 +2,8 @@
 title: Process Reinforcement through Implicit Rewards
 type: paper
 order: 25
-summary: 本文最有价值的是一个简单的工程想法：把奖励模型写成两个语言模型的对数概率比，结果标签就够训练它，词元级奖励随之而来，于是过程奖励模型可以像价值网络一样跟着策略在线更新…
+summary: "Its main value is a simple engineering idea: write the reward model as a log-probability ratio of two language models, so outcome labels suffice to train it and token-level rewards come for free, updated online with the policy."
+summaryZh: 本文最有价值的是一个简单的工程想法：把奖励模型写成两个语言模型的对数概率比，结果标签就够训练它，词元级奖励随之而来，于是过程奖励模型可以像价值网络一样跟着策略在线更新…
 date: 2026-10-20
 lang: zh
 tags:

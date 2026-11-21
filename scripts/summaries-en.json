@@ -1,0 +1,482 @@
+{
+ "deepseek/00": {
+  "zh": "DeepSeek 专项 36 篇的总览：时间线、全量清单与分类、各条技术线，以及只有代码没有论文的开源事件。",
+  "en": "Overview of the 36-paper DeepSeek series: timeline, full list with categories, the main technical lines, and open-source releases that shipped code without a paper."
+ },
+ "deepseek/00b": {
+  "zh": "按监督微调、强化学习、中期训练、基础架构四条线重新梳理 DeepSeek 专项，并总结跨线的共同模式和可执行清单。",
+  "en": "The DeepSeek series regrouped along four lines — supervised fine-tuning, reinforcement learning, mid-training and infrastructure — with shared patterns and an actionable checklist."
+ },
+ "deepseek/01": {
+  "zh": "开源 LLM 到 2023 年底主要沿用 LLaMA 的配方，但 scaling law 的结论在 OpenAI（Kaplan）和 Chinchilla 之间并不一致…",
+  "en": "By late 2023 open-source LLMs mostly followed the LLaMA recipe, yet the scaling-law conclusions of OpenAI (Kaplan) and Chinchilla disagreed."
+ },
+ "deepseek/02": {
+  "zh": "DeepSeekMoE 定下了 DeepSeek 此后所有 MoE 模型（V2、V3、V4）的基本形态：很多个小专家 + 少量常驻共享专家…",
+  "en": "DeepSeekMoE set the basic shape of every later DeepSeek MoE model (V2, V3, V4): many small experts plus a few always-on shared experts."
+ },
+ "deepseek/03": {
+  "zh": "DeepSeek-Coder 是一份\"数据工程 + 训练配方\"报告：仓库级拼接、FIM 50%、16K 上下文、作者重跑基线后的全面领先。",
+  "en": "DeepSeek-Coder is a data-engineering and training-recipe report: repository-level concatenation, 50% FIM, 16K context, and a clear lead over baselines the authors re-ran."
+ },
+ "deepseek/04": {
+  "zh": "DeepSeekMath 给 DeepSeek 后来的推理线留下了两样东西：一条从网页里迭代挖领域语料的数据管线，和 GRPO（用\"同题多采样的组内比较\"代替价值模型）。",
+  "en": "DeepSeekMath left two things to DeepSeek's later reasoning line: a pipeline that iteratively mines domain corpora from the web, and GRPO, which replaces the value model with within-group comparison."
+ },
+ "deepseek/05": {
+  "zh": "DeepSeek-VL 的核心经验不是某个新模块，而是一套\"在语言模型上加视觉、但别把语言弄坏\"的配方：高分辨率靠 SAM 分支但固定 576 token…",
+  "en": "DeepSeek-VL's main lesson is not a new module but a recipe for adding vision to a language model without damaging language, including a SAM high-resolution branch fixed at 576 tokens."
+ },
+ "deepseek/06": {
+  "zh": "DeepSeek-V2 的核心贡献是 MLA：用低秩潜向量代替完整的 K/V 缓存，用一个共享的小 RoPE key 绕开\"RoPE 破坏矩阵吸收\"的问题…",
+  "en": "DeepSeek-V2's core contribution is MLA: low-rank latent vectors replace the full K/V cache, and a small shared RoPE key sidesteps RoPE breaking matrix absorption."
+ },
+ "deepseek/07": {
+  "zh": "DeepSeek-Prover 证明了一条简单的路线：把海量非形式化题目自动翻译成可验证的形式化命题，用验证器筛掉错误证明，再拿通过的证明反复微调…",
+  "en": "DeepSeek-Prover shows a simple route works: auto-formalize a huge pool of informal problems, filter wrong proofs with the verifier, and fine-tune repeatedly on the proofs that pass."
+ },
+ "deepseek/08": {
+  "zh": "Coder-V2 的价值不在新方法，而在一条可复制的配方：拿一个通用 MoE 基座的中间 checkpoint…",
+  "en": "Coder-V2's value is not a new method but a reproducible recipe: start from an intermediate checkpoint of a general MoE base model and continue training on code."
+ },
+ "deepseek/09": {
+  "zh": "ESFT 证明了一件简单的事：细粒度 MoE 里，一个任务的路由集中在少数专家上，只微调这些专家，专项提升接近全参微调，通用能力几乎不掉，还省下约 90% 的存储。",
+  "en": "ESFT shows that in a fine-grained MoE a task's routing concentrates on a few experts; tuning only those nearly matches full fine-tuning, keeps general ability and saves about 90% of storage."
+ },
+ "deepseek/10": {
+  "zh": "Prover-V1.5 最有价值的不是 RL，而是\"截断到第一个错误、把验证器状态写回提示、再续写\"这个机制：它把整证生成变成可以在树上搜索的过程…",
+  "en": "The most valuable part of Prover-V1.5 is not RL but its truncate-and-resume mechanism: cut at the first error, write the verifier state back into the prompt, and continue — turning whole-proof generation into tree search."
+ },
+ "deepseek/11": {
+  "zh": "这篇论文是 DeepSeek 前十篇模型论文的\"底座说明书\"：DeepSeek 在 PCIe A100 + 单网卡的廉价硬件上…",
+  "en": "The infrastructure manual behind DeepSeek's first ten model papers: how training runs on cheap hardware built from PCIe A100s and a single NIC per node."
+ },
+ "deepseek/12": {
+  "zh": "这篇论文把 MoE 的负载均衡从\"损失里加一项\"改成\"路由前加一个按负载反馈调整的偏置\"：均衡几乎完美（MaxVio 0.04），语言建模不再受干扰梯度影响…",
+  "en": "Moves MoE load balancing from an extra loss term to a load-feedback bias added before routing: near-perfect balance (MaxVio 0.04) with no interfering gradient on language modelling."
+ },
+ "deepseek/13": {
+  "zh": "Janus 用一个很简单的改动——理解和生成各用一个视觉编码器、共用一个 LLM——证明了统一模型的理解短板主要来自\"共用视觉编码器\"，而不是\"共用 Transformer\"。",
+  "en": "With one simple change — separate visual encoders for understanding and generation, one shared LLM — Janus shows the understanding gap of unified models comes from sharing the visual encoder, not the Transformer."
+ },
+ "deepseek/14": {
+  "zh": "JanusFlow 证明了\"不改 LLM 结构、只加两个轻量的潜空间编解码器\"就能把 rectified flow 放进自回归 LLM，生成指标与 Janus 相当或略好…",
+  "en": "JanusFlow shows rectified flow can live inside an autoregressive LLM without changing its structure, using only two light latent-space encoder/decoders, with generation on par with or slightly better than Janus."
+ },
+ "deepseek/15": {
+  "zh": "DeepSeek-VL2 是一份\"配方型\"技术报告：把 DeepSeek 当时的语言端架构（DeepSeekMoE + MLA…",
+  "en": "DeepSeek-VL2 is a recipe-style report that brings DeepSeek's then-current language architecture (DeepSeekMoE plus MLA) to vision-language models."
+ },
+ "deepseek/16": {
+  "zh": "DeepSeek-V3 是一份\"把已有零件做到极致\"的系统报告：架构上只有两项增量（P12 偏置均衡落地到旗舰、顺序式多 token 预测）…",
+  "en": "DeepSeek-V3 is a systems report about pushing existing parts to the limit: only two architectural increments — bias-based balancing from P12 and sequential multi-token prediction."
+ },
+ "deepseek/17": {
+  "zh": "在足够强的基座上，\"只奖励最终答案是否正确\"的强化学习就足以让模型自己学会长思维链和反思；冷启动和多阶段管线解决的是可读性和通用性问题，并不是推理能力的来源。",
+  "en": "On a strong enough base model, RL that rewards only final-answer correctness is enough for long chains of thought and reflection to emerge; cold start and the multi-stage pipeline address readability and generality, not reasoning itself."
+ },
+ "deepseek/18": {
+  "zh": "Janus-Pro 证明解耦编码的 VQ 自回归统一模型可以靠\"更干净的生成数据 + 更大的基座\"把指令遵循型生成指标推到超过专用扩散模型的水平；但这是一份不含消融的工程报告…",
+  "en": "Janus-Pro shows a decoupled-encoding VQ autoregressive model can beat dedicated diffusion models on instruction-following generation with cleaner data and a larger base — but it is an engineering report without ablations."
+ },
+ "deepseek/19": {
+  "zh": "把代码执行变成\"用自然语言推出输入或输出\"的可验证任务，是一种比原始代码更容易迁移到通用推理的中期训练数据；它的收益主要来自任务形式（可执行判对的题目、自然语言思维链作答）…",
+  "en": "Turning code execution into verifiable \"predict the input or output in natural language\" tasks gives mid-training data that transfers to general reasoning better than raw code; the gain comes mostly from the task format."
+ },
+ "deepseek/20": {
+  "zh": "NSA 证明了“从预训练开始就稀疏”的注意力可以在中等规模上不掉点，并且让训练和推理都真正变快；关键设计是让选块的依据来自一条可训练的压缩分支，并让选块粒度与 GPU 的块读取…",
+  "en": "NSA shows attention that is sparse from pre-training onward can match dense attention at medium scale and make both training and inference faster, with block selection driven by a trainable compression branch."
+ },
+ "deepseek/21": {
+  "zh": "本文证明了“先写原则再点评”的逐点生成式奖励模型可以靠多次采样投票稳定变好，在偏好类、开放领域的奖励基准上用 27B 达到大模型的水平…",
+  "en": "Shows that a pointwise generative reward model that writes principles before critiquing improves steadily with sampling and voting, reaching large-model level with 27B on preference-style reward benchmarks."
+ },
+ "deepseek/22": {
+  "zh": "本文证明了 R1 式的“冷启动 + 规则奖励 RL”可以迁移到形式化证明，并给出一个实用的数据合成办法：强通用模型拆子目标、小证明模型补细节、验证器把关。",
+  "en": "Shows the R1-style recipe of cold start plus rule-based-reward RL transfers to formal proving, with a practical data synthesis: a strong general model decomposes subgoals, a small prover fills in details, the verifier gates."
+ },
+ "deepseek/23": {
+  "zh": "本文是理解 V3 “为什么这样设计”的最好入口：几乎每个架构选择（MLA、细粒度 MoE、FP8、节点受限路由、多 token 预测）都能追溯到一条具体的硬件约束。",
+  "en": "The best entry point for why V3 is designed the way it is: nearly every choice (MLA, fine-grained MoE, FP8, node-limited routing, multi-token prediction) traces back to a concrete hardware constraint."
+ },
+ "deepseek/24": {
+  "zh": "这是一份“改装式稀疏注意力”的配方说明：用 KL 蒸馏把一个便宜的打分器对齐到稠密注意力，再继续训练让主模型适应稀疏模式。",
+  "en": "A retrofit recipe for sparse attention: align a cheap scorer to dense attention with KL distillation, then keep training so the main model adapts to the sparse pattern."
+ },
+ "deepseek/25": {
+  "zh": "本文给出了一条有用的经验曲线：一个 3B 规模的小解码器能从约十分之一数量的视觉 token 里近乎无损地读回文字。",
+  "en": "A useful empirical curve: a small 3B decoder can read text back almost losslessly from roughly one tenth as many vision tokens."
+ },
+ "deepseek/26": {
+  "zh": "本文给出了一套可复现的“无参考答案证明奖励”配方：验证器加元验证器加诚实自评，并用扩展验证算力自动标注来维持“验证比生成难不倒”的差距。",
+  "en": "A reproducible recipe for proof rewards without reference answers: verifier, meta-verifier and honest self-evaluation, with scaled verification compute for auto-labelling so verification stays ahead of generation."
+ },
+ "deepseek/27": {
+  "zh": "本文最有价值的部分不是基准分数，而是一套能直接搬用的后训练工程细节：GRPO 的无偏 KL、负样本离策略屏蔽、MoE 路由回放、采样截断掩码回放…",
+  "en": "The most valuable part is not benchmark scores but reusable post-training engineering details: unbiased KL for GRPO, off-policy masking of negatives, MoE routing replay and sampling-mask replay."
+ },
+ "deepseek/28": {
+  "zh": "本文的核心贡献是一个很干净的约束：把残差混合矩阵限制为双随机矩阵，用“每层只做加权平均”换来任意深度下的信号守恒。",
+  "en": "The core contribution is one clean constraint: restrict the residual mixing matrix to be doubly stochastic, so each layer only takes weighted averages and signal is conserved at any depth."
+ },
+ "deepseek/29": {
+  "zh": "本文最有说服力的是两张图：U 形分配曲线说明“记忆”与“专家”确实是两种可以互补的稀疏性；去掉记忆后的保留率图说明记忆主要承担事实知识，而阅读理解几乎不依赖它。",
+  "en": "Two figures carry the argument: a U-shaped allocation curve shows memory and experts are complementary kinds of sparsity, and a retention plot shows memory mainly holds factual knowledge while reading comprehension barely needs it."
+ },
+ "deepseek/30": {
+  "zh": "本文最可信的部分是“同等 token 预算下，换一个语言模型做编码器、用前缀双向加查询因果的掩码，文档解析整体明显变好”；最需要打折的部分是“提升来自编码器学会了按阅读逻辑重排”…",
+  "en": "Most credible: at equal token budget, using a language model as the encoder with a prefix-bidirectional, query-causal mask clearly improves document parsing. Least certain: that the gain comes from learning reading order."
+ },
+ "deepseek/31": {
+  "zh": "本文最可信的部分是“智能体负载下存储带宽才是瓶颈、把解码节点的存储网卡也用上就能提速”，因为“总存储带宽相同的配置性能相同”这一组对照直接支持它；最需要打折的部分是具体倍数…",
+  "en": "Most credible: under agent workloads storage bandwidth is the bottleneck, and also using the decode nodes' storage NICs speeds things up — supported by a direct control. The exact speed-up factors deserve a discount."
+ },
+ "deepseek/32": {
+  "zh": "本文最可信的部分是效率：1M 上下文下计算量和 KV 缓存的降幅由架构结构决定，配置与开源代码都公开；最需要打折的部分是“哪个设计带来了多少收益”，因为报告几乎不给消融…",
+  "en": "Most credible is efficiency: the compute and KV-cache savings at 1M context follow from the architecture, with configs and code released. Least certain is which design contributed how much, as there are almost no ablations."
+ },
+ "deepseek/33": {
+  "zh": "本文最扎实的是机制层面：一个小小的低秩转移项就能大幅缓解并行起草的后位衰减，置信度校准后误差约 1%，调度器的无损条件也给出了明确的反例与论证；最需要打折的是线上加速倍数…",
+  "en": "Strongest at the mechanism level: a tiny low-rank transition term largely fixes late-position decay in parallel drafting, and calibrated confidence is off by about 1%. The production speed-up numbers deserve a discount."
+ },
+ "deepseek/34": {
+  "zh": "这篇论文的价值在于把“插件热插拔”这件工程上靠经验的事情，变成了一个有清晰定义和定理的模型，最重要的结论是合流性：动态历史不留痕迹…",
+  "en": "Turns plugin hot-swapping, usually handled by engineering experience, into a model with clear definitions and theorems; the key result is confluence — dynamic history leaves no trace."
+ },
+ "deepseek/35": {
+  "zh": "这篇报告把\"KV 缓存压缩\"一路推到极致：用 CED 架构让解码阶段只有一半层产出全局 KV、CSA2 在层间复用 KV 与稀疏索引、再用 FP4 量化 KV…",
+  "en": "Pushes KV-cache compression to the limit: the CED architecture has only half the decoder layers emit global KV, CSA2 reuses KV and sparse indices across layers, and the KV is quantized to FP4."
+ },
+ "deepseek/36": {
+  "zh": "这是一篇扎实的生产系统论文：负载刻画（突发、长寿、低 CPU 利用、镜像只读少量数据）把每个设计都讲出了来由，四个机制的消融清楚；对做代码智能体 RL 的人…",
+  "en": "A solid production-systems paper: workload characterization (bursty, long-lived, low CPU use, images mostly read-only) motivates every design, and all four mechanisms are ablated clearly."
+ },
+ "qwen/00": {
+  "zh": "Qwen 专项 33 篇的总览：按五类分组，逐篇记录核心贡献与继承关系的时间线，以及跨篇总结。",
+  "en": "Overview of the 33-paper Qwen series: grouped into five categories, with a timeline of each paper's core contribution and lineage, plus cross-paper takeaways."
+ },
+ "qwen/01": {
+  "zh": "这篇报告的价值主要在“定下了 Qwen 的基本做法”，而不在某一项新方法：大词表（中文、代码压缩率高）、查询键值偏置、2K 训练加推理时外推、预训练混入指令数据…",
+  "en": "The value of this report is that it fixed Qwen's basic practices rather than any single new method: a large vocabulary, QKV bias, 2K training with inference-time extrapolation, and instruction data mixed into pre-training."
+ },
+ "qwen/02": {
+  "zh": "这篇论文最值得带走的是一套“没有标准答案时，怎样让模型自己造出可靠的验证器”的流程：生成多个检查函数和多个测试用例，让它们互相投票，留下多数同意的；再把函数反译成文字…",
+  "en": "The takeaway is a procedure for building a reliable verifier when there is no reference answer: generate several checker functions and test cases, let them vote on each other, and keep what the majority agrees on."
+ },
+ "qwen/03": {
+  "zh": "Qwen2 是 Qwen 从“做出一个中文好的 LLaMA 变体”转向“与 Llama-3 正面竞争的完整开源家族”的一代。",
+  "en": "Qwen2 is the generation where Qwen moved from \"a LLaMA variant that is good at Chinese\" to a complete open-source family competing head-on with Llama-3."
+ },
+ "qwen/04": {
+  "zh": "这份报告最有价值的不是排行榜分数，而是一套可以照搬的数学强化学习配方：用 8 次采样只保留“答对 2–5 次”的题（66K 题）；奖励写成“验证器决定对错的档位…",
+  "en": "The most valuable part is not leaderboard scores but a reusable math RL recipe: sample 8 times and keep only problems answered correctly 2–5 times (66K problems), with a tiered, verifier-driven reward."
+ },
+ "qwen/05": {
+  "zh": "这份报告最值得学的是代码模型“中期训练”的配方：在通用基座上继续训练 5.5T 词元，代码、文本、数学按 7:2:1 混合，先 8K 文件级、再 32K 仓库级…",
+  "en": "The part most worth learning is the mid-training recipe for code models: continue training a general base on 5.5T tokens, mixing code, text and math 7:2:1, first at 8K file level, then 32K repository level."
+ },
+ "qwen/06": {
+  "zh": "ProcessBench 把“判断推理过程对不对”化简成一个人人能用的任务：输出最早错误步骤的编号。",
+  "en": "ProcessBench reduces \"is this reasoning process correct?\" to a task anyone can use: output the index of the earliest wrong step."
+ },
+ "qwen/07": {
+  "zh": "Qwen2.5 是一份“数据与后训练工程”的报告：架构几乎不动，靠 18 万亿词元的精选数据、专项数据回灌和“监督微调 → 离线偏好优化 → 在线强化学习”三段式后训练…",
+  "en": "Qwen2.5 is a data and post-training engineering report: the architecture barely changes; gains come from 18T tokens of curated data and three-stage post-training (SFT, offline preference optimization, online RL)."
+ },
+ "qwen/08": {
+  "zh": "CodeElo 的核心价值是评测方式：借 Codeforces 官方评测拿到“零假阳性、支持特殊评测、运行环境与人类一致”的判定，再把成绩换算成人类可比的等级分。",
+  "en": "CodeElo's core value is its evaluation method: use the official Codeforces judge for zero false positives, special judges and a human-identical runtime, then convert results into a human-comparable Elo rating."
+ },
+ "qwen/09": {
+  "zh": "这篇论文的核心价值是一组反直觉的诊断：用“续写能否做对”给步骤打标签，训出来的是价值模型而非裁判；只看“多选一”分数会奖励“答案对、过程错”的回答。",
+  "en": "The core value is a set of counter-intuitive diagnoses: labelling steps by whether continuations succeed trains a value model, not a judge, and best-of-N scores alone reward answers that are right with a wrong process."
+ },
+ "qwen/10": {
+  "zh": "负载均衡损失“在哪个范围内统计”是一个被普遍忽略、但影响很大的实现细节：微批次范围等于逐序列均衡，会压制专家分工；改到全局批次只需同步一个很短的向量，就能稳定提升预训练效果。",
+  "en": "The scope over which the load-balancing loss is computed is an overlooked detail with a large effect: micro-batch scope suppresses expert specialization, while global-batch scope needs only a short synced vector and reliably helps pre-training."
+ },
+ "qwen/11": {
+  "zh": "这是一份工程完整度很高的“百万上下文配方”：训练只到 26 万，剩下的 4 倍靠免训练的外推补齐，速度靠稀疏注意力和推理引擎补齐。",
+  "en": "A thoroughly engineered recipe for million-token context: train only to 260K, cover the remaining 4x with training-free extrapolation, and recover speed with sparse attention and the inference engine."
+ },
+ "qwen/12": {
+  "zh": "本文的核心发现是：长推理模型其实会写代码、会看执行结果，只是不会主动开口调用；替它“开个头”就能稳定唤出这种能力，再把成功轨迹蒸回模型里。",
+  "en": "The core finding: long-reasoning models can already write code and read execution results but do not call tools unprompted; starting the call for them reliably elicits the ability, which is then distilled back in."
+ },
+ "qwen/13": {
+  "zh": "在注意力加权求和后、输出投影前，给每个头乘一个由当前词元决定的 sigmoid 门，是一个几乎零成本（墙钟时间增加不到 2%）、在混合专家和稠密模型上都稳定有效的结构改动。",
+  "en": "A per-head sigmoid gate, applied after the attention-weighted sum and before the output projection, is a nearly free change (under 2% wall-clock) that helps both MoE and dense models consistently."
+ },
+ "qwen/14": {
+  "zh": "Qwen3 的核心贡献在后训练而不在架构：它给出了一条可复现的“一个模型两种模式”的流水线——少量精选数据冷启动、几千道难题做推理强化学习、再用续训把不思考的回答融进去…",
+  "en": "Qwen3's core contribution is post-training, not architecture: a reproducible pipeline for one model with two modes — a small curated cold start, reasoning RL on a few thousand hard problems, then fusion of non-thinking answers."
+ },
+ "qwen/15": {
+  "zh": "要让语言模型变强，主流有两条路。一是加参数，代价是显存；二是推理时多生成思考词元，代价是时间，而且需要强化学习和专门数据。",
+  "en": "There are two mainstream ways to make a language model stronger: more parameters, which costs memory, or more thinking tokens at inference, which costs time and needs RL and special data."
+ },
+ "qwen/16": {
+  "zh": "WorldPM 给出了一个有价值的观察：用论坛投票这种“噪声很大”的偏好数据做大规模训练，偏好模型识别“看起来好但实际有错”的回答的能力会稳定变强…",
+  "en": "WorldPM offers a useful observation: training at scale on noisy preference data such as forum votes steadily improves a preference model's ability to spot answers that look good but contain errors."
+ },
+ "qwen/17": {
+  "zh": "这篇论文给出了一个简单、可复现、对大模型有效的做法：RLVR 时只对每批熵最高的 20% 词元算策略梯度。",
+  "en": "A simple, reproducible method that works on large models: in RLVR, compute the policy gradient only on the 20% highest-entropy tokens of each batch."
+ },
+ "qwen/18": {
+  "zh": "GSPO 实际改了两件事：一条回答里所有词元等权，不再各自乘自己的概率比；用一个极窄的序列级信赖域（比值只能偏离 1 万分之三到万分之四）把整体漂移过大的回答整条丢掉。",
+  "en": "GSPO changes two things: all tokens in a response get equal weight instead of their own probability ratios, and a very narrow sequence-level trust region drops whole responses that drift too far."
+ },
+ "qwen/19": {
+  "zh": "SAPO 的实质是：词元级策略梯度、几乎不裁剪，只对比值远离 1 的少数离群词元做平滑降权，再让负优势词元的降权稍快一点。",
+  "en": "SAPO in essence: token-level policy gradient with almost no clipping, smoothly down-weighting only the few outlier tokens whose ratio is far from 1, slightly faster for negative-advantage tokens."
+ },
+ "qwen/20": {
+  "zh": "这篇论文的价值是一个统一的诊断框架：每个词元的权重等于“训推差异 × 策略陈旧”，按词元目标只在这两项都接近 1 时才贴近真实目标；训推重要性权重修第一项，裁剪限第二项…",
+  "en": "Its value is a unified diagnostic frame: each token's weight is training–inference discrepancy times policy staleness, and the token-level objective tracks the true one only when both are close to 1."
+ },
+ "qwen/21": {
+  "zh": "这篇论文的价值在于一个好记的统一视角：注意力汇聚和残差汇聚都是模型借“一个大分量撑大分母”来调小其余分量，所以简单地截掉离群值会伤害训练，正确做法是给模型一个显式的缩放通道。",
+  "en": "A memorable unifying view: attention sinks and residual sinks are both the model inflating a denominator with one large component to shrink the rest, so the fix is an explicit scaling channel, not clipping outliers."
+ },
+ "qwen/22": {
+  "zh": "这篇论文最值得记住的是一条可复用的验收标准：一个自动构造的软件工程任务，只有当它的测试脚本在修复前失败、修复后通过，并且是真的在运行被测代码时，才算合格…",
+  "en": "The takeaway is a reusable acceptance criterion: an auto-built software-engineering task is valid only if its test script fails before the fix, passes after, and actually runs the code under test."
+ },
+ "qwen/23": {
+  "zh": "这篇论文最值得记住的是一个把“验证”改写成“找反例”的思路：不去猜标准答案，而是训练一个会动手跑代码的智能体，专门寻找能让两份候选代码分道扬镳的输入，再让多数投票去裁决。",
+  "en": "The takeaway is recasting verification as counter-example search: train an agent that runs code to find inputs on which two candidate programs diverge, then let majority voting decide."
+ },
+ "qwen/24": {
+  "zh": "这篇报告最值得记住的不是排行榜分数，而是三条训练经验：智能体轨迹的中期训练几乎只对“训练时用过的脚手架”有效，换一个脚手架可能完全失效…",
+  "en": "What to remember is not leaderboard scores but three training lessons, starting with: mid-training on agent trajectories helps almost only on the scaffolds seen in training and may fail on a new one."
+ },
+ "qwen/25": {
+  "zh": "本篇最可靠的结论是：在预训练规模上，从大混合专家模型剪出来再蒸馏，远好于同样词元预算下从头训练；而在这之后的各种细节选择——用哪种专家打分、要不要部分保留…",
+  "en": "The most reliable conclusion: at pre-training scale, pruning from a large MoE and then distilling is far better than training from scratch with the same token budget; the finer choices matter much less."
+ },
+ "qwen/26": {
+  "zh": "本篇最站得住的是两条：一是在强化学习采样中，把“只取首选”换成拒绝采样，接受长度更高、对熵更不敏感（这部分收益最大）；二是用总变差距离训练草稿模块…",
+  "en": "Two results hold up best: in RL sampling, replacing top-1 acceptance with rejection sampling raises accepted length and is less sensitive to entropy; and the draft module is trained with total variation distance."
+ },
+ "qwen/27": {
+  "zh": "这篇报告最有价值的是把四种奖励各自的失效方式摆了出来：SWE 测试与题意不符、模型找捷径（翻 git 历史、改测试）、静态评审被长度骗、用户反馈只是弱标签。",
+  "en": "The most valuable part lays out how each of four reward types fails: SWE tests that mismatch the task, shortcut-taking (reading git history, editing tests), static review fooled by length, and user feedback as a weak label."
+ },
+ "qwen/28": {
+  "zh": "EDA 是一个干净、容易理解的改动：把 delta 规则里“在哪里删”和“在哪里写”分开，代价是每步多一个秩 1 操作。",
+  "en": "EDA is a clean, easy-to-understand change: separate where to erase from where to write in the delta rule, at the cost of one extra rank-1 operation per step."
+ },
+ "qwen/29": {
+  "zh": "QUADS 的思路清楚：能对齐的误差（权重）在训练端对齐，对不齐的误差（激活）在生成端补偿。",
+  "en": "QUADS has a clear idea: errors that can be aligned (weights) are aligned on the training side; errors that cannot (activations) are compensated on the generation side."
+ },
+ "qwen/30": {
+  "zh": "这是一份写得很诚实的“设计日志”：它最有价值的不是某个部件，而是“只看预训练损失会选错”的四个具体例子和一套压力测试方法。",
+  "en": "An honest design log: its most valuable content is not any one component but four concrete cases where pre-training loss alone picks the wrong design, plus a stress-testing method."
+ },
+ "qwen/31": {
+  "zh": "这篇论文最值得记住的是一个视角转换：轨迹不只是示范，也是环境的快照，可以拿来反推工作区再重复使用。",
+  "en": "The takeaway is a change of view: a trajectory is not only a demonstration but also a snapshot of an environment, from which the workspace can be reconstructed and reused."
+ },
+ "qwen/32": {
+  "zh": "这篇论文最值得记住的是一个分工原则：让语言模型负责表述逻辑，让确定性的程序执行负责保证每一步的数值；由此可以批量造出答案可验证、还带中间检查点的推理题。",
+  "en": "The takeaway is a division of labour: let the language model express the logic and let deterministic program execution guarantee each numeric step, yielding verifiable reasoning problems with intermediate checkpoints at scale."
+ },
+ "qwen/33": {
+  "zh": "用“误差多大修多少”的积分偏置替代符号步进，确实能把极稀疏混合专家训练早期的失衡尖峰压下来，但论文的大部分优势来自更大的有效步长与早期极值指标…",
+  "en": "An integral bias that corrects in proportion to the error, instead of sign steps, does suppress early imbalance spikes in extremely sparse MoE training — but most of the reported advantage comes from a larger effective step size."
+ },
+ "rl/00": {
+  "zh": "RL 基础算法专项 39 篇的总览：按八类分组，并按时间线串起从经典策略梯度到大模型推理强化学习的演进。",
+  "en": "Overview of the 39-paper series on RL algorithms: eight categories, tied together by a timeline from classic policy gradients to reasoning RL for large models."
+ },
+ "rl/01": {
+  "zh": "一个会“随机做决定”的神经网络，只能拿到一个好坏分数（奖励），没有标准答案，也不知道奖励是怎么从它的输出里算出来的。",
+  "en": "A network that makes random decisions gets only a scalar reward: no correct answer, and no knowledge of how the reward was computed from its output."
+ },
+ "rl/02": {
+  "zh": "P01 的 REINFORCE 能求出策略梯度，但它把整段的回报一股脑分给每一步，噪声大、学得慢；而当时主流的“先学价值函数、再贪心选动作”的做法，在函数近似下连收敛都保证不了。",
+  "en": "REINFORCE yields a policy gradient but credits the whole return to every step, so it is noisy and slow; meanwhile the then-dominant value-function-then-greedy approach has no convergence guarantee under function approximation."
+ },
+ "rl/03": {
+  "zh": "Q-learning 的思路很简单：学一张“在每个画面下按每个键能拿多少分”的表（动作价值 Q），然后总按分数最高的键。",
+  "en": "The idea of Q-learning is simple: learn a table of how much score each button yields in each frame (the action value Q), then always press the highest-scoring one."
+ },
+ "rl/04": {
+  "zh": "策略梯度只告诉你“往哪个方向调参数”，没告诉你“调多少”。",
+  "en": "The policy gradient tells you which direction to move the parameters, not how far."
+ },
+ "rl/05": {
+  "zh": "策略梯度要给每一步配一个“这一步比平常好多少”的分数（优势）。",
+  "en": "Policy gradients need a per-step score for how much better than usual that step was — the advantage."
+ },
+ "rl/06": {
+  "zh": "A3C 的意义不在异步本身（后来的同步版 A2C 效果相当），而在于它证明了：只要让很多环境并行采样，同策略的 actor-critic 就能在深度网络上稳定训练。",
+  "en": "A3C matters not for asynchrony itself (the synchronous A2C does as well) but for showing that on-policy actor-critic trains stably on deep networks once many environments sample in parallel."
+ },
+ "rl/07": {
+  "zh": "这篇论文定下了今天 RLHF 的骨架：成对比较代替打分，用 Bradley-Terry 交叉熵训练奖励模型，再用策略梯度去优化它。",
+  "en": "This paper set the skeleton of today's RLHF: pairwise comparisons instead of scores, a reward model trained with Bradley–Terry cross-entropy, then policy-gradient optimization against it."
+ },
+ "rl/08": {
+  "zh": "PPO 用一个“截断后取较小值”的目标，代替了 TRPO 的约束优化：它不阻止策略变化，而是让变化超出范围后不再有奖励。",
+  "en": "PPO replaces TRPO's constrained optimization with a clipped, take-the-minimum objective: it does not forbid policy change, it just stops rewarding change beyond the range."
+ },
+ "rl/09": {
+  "zh": "SAC 把“熵”从一个探索技巧变成了目标的一部分：最优策略不再是“选 Q 最大的动作”，而是“按 exp(Q/α) 的比例选动作”。",
+  "en": "SAC turns entropy from an exploration trick into part of the objective: the optimal policy no longer picks the max-Q action but samples actions in proportion to exp(Q/α)."
+ },
+ "rl/10": {
+  "zh": "IMPALA 证明了“很多采样者 + 一个学习者 + 轨迹队列”的解耦架构可以把深度 RL 的吞吐量提高一个数量级…",
+  "en": "IMPALA shows that a decoupled architecture — many actors, one learner, a trajectory queue — raises deep-RL throughput by an order of magnitude."
+ },
+ "rl/11": {
+  "zh": "这是第一篇把“人类偏好 → 奖励模型 → PPO + 参考 KL”完整用在预训练语言模型上的工作。",
+  "en": "The first work to apply the full \"human preferences → reward model → PPO with a reference KL\" pipeline to a pre-trained language model."
+ },
+ "rl/12": {
+  "zh": "这篇论文证明了：在一个难以自动评分的生成任务上，“人比较 → 奖励模型 → PPO + 参考 KL”能明显胜过规模大 10 倍的监督模型，前提是标注质量真正可控…",
+  "en": "Shows that on a generation task that is hard to score automatically, \"human comparisons → reward model → PPO with reference KL\" clearly beats a supervised model 10x larger, provided label quality is truly controlled."
+ },
+ "rl/13": {
+  "zh": "这篇论文给出了此后“推理自训练”的标准配方：采样推理 → 用答案过滤 → 微调 → 重复。",
+  "en": "This paper gave the standard recipe for later reasoning self-training: sample rationales, filter by the answer, fine-tune, repeat."
+ },
+ "rl/14": {
+  "zh": "这篇论文把“示范微调 → 奖励模型 → 带 KL 的 PPO”定成了大模型后训练的标准流程，并给出了它最有说服力的证据：花不到预训练 2% 的算力…",
+  "en": "Made \"fine-tune on demonstrations → reward model → PPO with KL\" the standard post-training pipeline for large models, with its most convincing evidence costing under 2% of pre-training compute."
+ },
+ "rl/15": {
+  "zh": "这篇论文把“奖励模型会被钻空子”从经验之谈变成了可以预测的曲线：在固定的优化方式下，真实质量是“离初始模型的距离”的简单函数，峰值位置由代理奖励模型的大小和数据量决定。",
+  "en": "Turns \"reward models get gamed\" from folklore into a predictable curve: true quality is a simple function of distance from the initial model, peaking where proxy reward-model size and data determine."
+ },
+ "rl/16": {
+  "zh": "这篇论文证明了奖励模型的标签可以大部分来自模型本身：只要人写清楚判断原则，大模型做选择题的概率就能当作相当可靠的偏好标签。",
+  "en": "Shows reward-model labels can mostly come from the model itself: once humans write clear principles, a large model's multiple-choice probabilities serve as fairly reliable preference labels."
+ },
+ "rl/17": {
+  "zh": "这篇论文把人类反馈强化学习中“训练奖励模型 + 强化学习”两步，换成一个与训练奖励模型同样简单的分类损失，前提是接受带 KL 约束的目标和 Bradley–Terry 偏好模型。",
+  "en": "Replaces RLHF's two steps — train a reward model, then run RL — with a classification loss as simple as reward-model training, given a KL-constrained objective and the Bradley–Terry preference model."
+ },
+ "rl/18": {
+  "zh": "这篇论文表明，在数学推理上，给奖励模型“哪一步错了”的标签，比只给“答案错了”的标签更有用，而且优势随标注量和采样数增加而扩大。",
+  "en": "In mathematical reasoning, labelling which step is wrong helps a reward model more than labelling only that the answer is wrong, and the advantage grows with more labels and more samples."
+ },
+ "rl/19": {
+  "zh": "这篇论文指出，DPO 的过拟合不是工程问题，而是来自对数几率变换：偏好概率从 0.99 到 1 在对数几率上是从 4.6 到无穷大。",
+  "en": "Argues DPO's overfitting is not an engineering issue but comes from the logit transform: moving a preference probability from 0.99 to 1 takes the logit from 4.6 to infinity."
+ },
+ "rl/20": {
+  "zh": "这篇论文说明，在有自动判分器的任务上，“采样 → 只留对的 → 微调”这个简单循环就是一种强化学习，而且是稳定、容易扩展的那种：采样和优化分开做，优化阶段只是普通的监督微调。",
+  "en": "Shows that on tasks with an automatic grader, the simple loop \"sample → keep the correct ones → fine-tune\" is itself RL, and a stable, scalable kind: sampling and optimization are separate, and optimization is plain supervised fine-tuning."
+ },
+ "rl/21": {
+  "zh": "KTO 把对齐写成“让每个好回答的隐式奖励高过参考点、每个差回答低过参考点”，参考点取策略相对参考模型的 KL，价值用会饱和的 sigmoid；这样不需要成对数据…",
+  "en": "KTO casts alignment as pushing each good response's implicit reward above a reference point and each bad one below it, with a saturating sigmoid value — no paired data needed."
+ },
+ "rl/22": {
+  "zh": "对从强初始化出发、奖励只在句末给出的对齐任务，本文用消融说明近端策略优化的价值网络、低 λ 和裁剪主要在引入偏差或几乎不起作用；直接对整句用策略梯度…",
+  "en": "For alignment tasks starting from a strong initialization with reward only at the end of the sequence, ablations show PPO's value network, low λ and clipping mostly add bias or do little; plain sequence-level policy gradient suffices."
+ },
+ "rl/23": {
+  "zh": "SimPO 用“平均每词元对数概率 × β”当奖励、再加一个目标间隔，去掉了参考模型，让训练目标和生成时的偏好一致，并且显著压住了“越长越好”的长度偏差。",
+  "en": "SimPO uses average per-token log-probability times β as the reward plus a target margin, drops the reference model, matches the training objective to generation, and curbs the longer-is-better length bias."
+ },
+ "rl/24": {
+  "zh": "本文最有价值的地方是给出了一套能跑通的长思维链强化学习配方：只用结果奖励、同组平均奖励作基线、不要价值网络，再用长度惩罚、难度采样和部分展开控制成本。",
+  "en": "Its main value is a working recipe for long chain-of-thought RL: outcome reward only, the group mean reward as baseline, no value network, plus length penalty, difficulty sampling and partial rollouts to control cost."
+ },
+ "rl/25": {
+  "zh": "本文最有价值的是一个简单的工程想法：把奖励模型写成两个语言模型的对数概率比，结果标签就够训练它，词元级奖励随之而来，于是过程奖励模型可以像价值网络一样跟着策略在线更新…",
+  "en": "Its main value is a simple engineering idea: write the reward model as a log-probability ratio of two language models, so outcome labels suffice to train it and token-level rewards come for free, updated online with the policy."
+ },
+ "rl/26": {
+  "zh": "本文最有价值的是把“组相对策略优化为什么在长思维链上跑不动”拆成四个可以单独观察的故障，并给出每个故障的监控指标（熵、上裁剪词元概率、全对题比例、回答长度）。",
+  "en": "Its main value is breaking down why GRPO fails on long chains of thought into four separately observable faults, each with a monitoring metric (entropy, upper-clipped token probability, all-correct ratio, response length)."
+ },
+ "rl/27": {
+  "zh": "本文最有价值的是两个“去神话”的发现：一是组相对策略优化的长度归一化会让错误回答越写越长，而这种变长常被误读为推理能力在涌现；二是基座模型…",
+  "en": "Two myth-busting findings, the first being that GRPO's length normalization makes wrong answers grow longer — growth that is often misread as emerging reasoning ability."
+ },
+ "rl/28": {
+  "zh": "本文最有价值的结论是：带价值网络的近端策略优化在长思维链上崩溃，主要原因是价值网络的估计不可靠，而奖励信号经过 λ=0.95 的指数衰减后几乎传不到长回答的前部…",
+  "en": "Main conclusion: value-network PPO collapses on long chains of thought mainly because the value estimates are unreliable and the reward signal, decayed with λ=0.95, barely reaches the front of long responses."
+ },
+ "rl/29": {
+  "zh": "本文最有价值的是给出了一个简单、可复现的检验方法：把强化学习前后模型的 pass@k 曲线画到大 k，看两条线是否交叉。",
+  "en": "Its main value is a simple, reproducible test: plot pass@k curves before and after RL out to large k and see whether the two lines cross."
+ },
+ "rl/30": {
+  "zh": "本文最有价值的是两件事。第一，给出一个可操作的诊断：熵塌缩后性能基本见顶，所以训练早期的熵曲线就能告诉你这次训练的上限在哪里。",
+  "en": "Two things matter most; first, an actionable diagnostic: once entropy collapses performance has largely peaked, so the early entropy curve already tells you the ceiling of a run."
+ },
+ "rl/31": {
+  "zh": "本文最有价值的是两件事。一是工程上：从一个已经会写长思维链的蒸馏模型出发时，保留 KL 惩罚并周期性重置参考策略，可以让强化学习稳定训练两千多步而熵不塌缩。",
+  "en": "Two things matter most; first, in engineering: starting from a distilled model that already writes long chains of thought, a KL penalty with periodic reference resets keeps RL stable for 2,000+ steps without entropy collapse."
+ },
+ "rl/32": {
+  "zh": "本文对强化学习算法最重要的贡献是一个很小的改动：近端策略优化在比率超界时把词元的梯度清零，CISPO 只把权重截到上限，梯度方向保留。",
+  "en": "Its key contribution to RL algorithms is a small change: where PPO zeroes a token's gradient when the ratio is out of bounds, CISPO only caps the weight and keeps the gradient direction."
+ },
+ "rl/33": {
+  "zh": "本文真正改动的是两件事。一是每条回答里所有词元的梯度权重一样，不再由各自的概率比决定。",
+  "en": "Two real changes; the first: every token in a response gets the same gradient weight, no longer set by its own probability ratio."
+ },
+ "rl/34": {
+  "zh": "本文最有价值的地方，是把训推不一致的问题从“算法怎么补偿”拉回到“为什么会有误差”：BF16 每个数只有 8 位有效精度，两套引擎按不同顺序做同样的加法乘法，舍入结果就会不同…",
+  "en": "Its main value is moving training–inference mismatch from \"how should the algorithm compensate\" back to \"why is there an error\": BF16 keeps only 8 significant bits, so two engines doing the same arithmetic in different order round differently."
+ },
+ "rl/35": {
+  "zh": "本文最有价值的不是 ScaleRL 这个配方本身，而是一种做强化学习实验的方式：不要只比某一步的分数，要拟合整条“分数对算力”的曲线，分开看上限和效率，并用半程拟合…",
+  "en": "Its main value is not the ScaleRL recipe but a way of running RL experiments: fit the whole score-versus-compute curve rather than comparing one step, and look at ceiling and efficiency separately."
+ },
+ "rl/36": {
+  "zh": "在线蒸馏的核心思想很简单：学生自己写，教师逐字批改。",
+  "en": "The core idea of on-policy distillation is simple: the student writes, and the teacher grades it token by token."
+ },
+ "rl/37": {
+  "zh": "本文最有用的是一个思考框架：每个词元的概率比都可以看成“训推差异 × 策略陈旧”，按词元的目标只有在这两项都接近 1 时才在优化真正的整条回答奖励。",
+  "en": "Most useful is a way of thinking: each token's probability ratio is training–inference discrepancy times policy staleness, and the token-level objective optimizes the true whole-response reward only when both are near 1."
+ },
+ "rl/38": {
+  "zh": "本文最值得记住的是一个视角转换：与其把推理引擎的概率当成需要修正的“误差”，不如把它当成 KL 正则的参照物，这样训推差异和策略落后就都被写进了目标的定义里，不再需要重要性权重。",
+  "en": "The takeaway is a change of view: treat the inference engine's probabilities not as an error to correct but as the reference for KL regularization, so mismatch and staleness enter the objective itself and importance weights are unnecessary."
+ },
+ "rl/39": {
+  "zh": "本文最值得带走的是一个看裁剪规则的统一视角：任何裁剪区间都可以问两个问题，一是它在约束哪种“距离”（决定区间的形状，比如上下是否对称、离 1 越远阻力是否越大）…",
+  "en": "The takeaway is a unified way to read clipping rules: for any clipping interval, ask which notion of distance it constrains — which determines the interval's shape — among other questions."
+ },
+ "rsi/00": {
+  "zh": "7 篇递归自我改进综述的横向比较：统一术语、演进时间线、对比矩阵、评测可比性审计，以及一致、冲突与证据缺口。",
+  "en": "A side-by-side comparison of seven surveys on recursive self-improvement: unified terminology, a timeline, a comparison matrix, an audit of evaluation comparability, and agreements, conflicts and evidence gaps."
+ },
+ "rsi/01": {
+  "zh": "这篇综述用“改进对象 × 闭环程度”的 4×3 网格替代了混乱的 self-X 术语，并把自我评估单列为承重类别。",
+  "en": "This survey replaces the tangle of self-X terms with a 4×3 grid of improvement target by degree of loop closure, and singles out self-evaluation as a load-bearing category."
+ },
+ "rsi/02": {
+  "zh": "作者把自进化智能体定义为“依据自身轨迹或反馈，持久修改自己的参数、上下文、工具集或结构拓扑的智能体”…",
+  "en": "The authors define a self-evolving agent as one that, based on its own trajectories or feedback, persistently modifies its parameters, context, toolset or structural topology."
+ },
+ "rsi/03": {
+  "zh": "基于大模型的智能体能否、以及通过什么途径用自己运行中产生的信号持续地改进自己？",
+  "en": "Can LLM-based agents keep improving themselves using signals produced during their own operation, and through which routes?"
+ },
+ "rsi/04": {
+  "zh": "当一个大模型系统不仅改自己的策略，还改\"决定怎么改自己\"的那套机制时，我们凭什么相信它真的变好了、没有变坏、并且人还能管得住？",
+  "en": "When an LLM system changes not only its policy but also the mechanism that decides how it changes itself, why should we believe it truly got better, did not get worse, and remains under human control?"
+ },
+ "rsi/05": {
+  "zh": "代码智能体能否把自己干活时得到的测试结果、报错和操作轨迹，变成对自身的持久修改，并且让以后的编程任务做得更好？",
+  "en": "Can coding agents turn the test results, errors and action traces from their own work into persistent self-modifications that make later programming tasks go better?"
+ },
+ "rsi/06": {
+  "zh": "本文把“自进化智能体”定义为在环境反馈驱动下持续优化自身组件的系统，并用“优化器在搜索空间里最大化目标”这一闭环抽象统一了提示词、记忆、工具、工作流与模型参数的优化文献。",
+  "en": "Defines self-evolving agents as systems that keep optimizing their own components under environment feedback, and unifies work on prompts, memory, tools, workflows and parameters as an optimizer maximizing an objective over a search space."
+ },
+ "rsi/07": {
+  "zh": "论文把 open-endedness 定义为\"观察者眼中产物序列同时满足 novelty（固定历史下越往后越难预测）与 learnability（历史越长越好预测）\"…",
+  "en": "Defines open-endedness as a sequence of artifacts that an observer finds both novel (harder to predict further out given a fixed history) and learnable (easier to predict given a longer history)."
+ }
+}

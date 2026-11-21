@@ -2,7 +2,8 @@
 title: "DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition"
 type: report
 order: 22
-summary: 本文证明了 R1 式的“冷启动 + 规则奖励 RL”可以迁移到形式化证明，并给出一个实用的数据合成办法：强通用模型拆子目标、小证明模型补细节、验证器把关。
+summary: "Shows the R1-style recipe of cold start plus rule-based-reward RL transfers to formal proving, with a practical data synthesis: a strong general model decomposes subgoals, a small prover fills in details, the verifier gates."
+summaryZh: 本文证明了 R1 式的“冷启动 + 规则奖励 RL”可以迁移到形式化证明，并给出一个实用的数据合成办法：强通用模型拆子目标、小证明模型补细节、验证器把关。
 date: 2026-10-19
 lang: zh
 tags:

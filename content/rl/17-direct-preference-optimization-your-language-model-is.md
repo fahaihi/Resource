@@ -2,7 +2,8 @@
 title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
 type: paper
 order: 17
-summary: 这篇论文把人类反馈强化学习中“训练奖励模型 + 强化学习”两步，换成一个与训练奖励模型同样简单的分类损失，前提是接受带 KL 约束的目标和 Bradley–Terry 偏好模型。
+summary: Replaces RLHF's two steps — train a reward model, then run RL — with a classification loss as simple as reward-model training, given a KL-constrained objective and the Bradley–Terry preference model.
+summaryZh: 这篇论文把人类反馈强化学习中“训练奖励模型 + 强化学习”两步，换成一个与训练奖励模型同样简单的分类损失，前提是接受带 KL 约束的目标和 Bradley–Terry 偏好模型。
 date: 2026-10-20
 lang: zh
 tags:

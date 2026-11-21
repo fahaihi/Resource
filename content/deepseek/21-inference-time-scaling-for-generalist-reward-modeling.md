@@ -2,7 +2,8 @@
 title: Inference-Time Scaling for Generalist Reward Modeling
 type: report
 order: 21
-summary: 本文证明了“先写原则再点评”的逐点生成式奖励模型可以靠多次采样投票稳定变好，在偏好类、开放领域的奖励基准上用 27B 达到大模型的水平…
+summary: Shows that a pointwise generative reward model that writes principles before critiquing improves steadily with sampling and voting, reaching large-model level with 27B on preference-style reward benchmarks.
+summaryZh: 本文证明了“先写原则再点评”的逐点生成式奖励模型可以靠多次采样投票稳定变好，在偏好类、开放领域的奖励基准上用 27B 达到大模型的水平…
 date: 2026-10-19
 lang: zh
 tags:

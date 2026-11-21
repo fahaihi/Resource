@@ -2,7 +2,8 @@
 title: "Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning"
 type: report
 order: 17
-summary: 这篇论文给出了一个简单、可复现、对大模型有效的做法：RLVR 时只对每批熵最高的 20% 词元算策略梯度。
+summary: "A simple, reproducible method that works on large models: in RLVR, compute the policy gradient only on the 20% highest-entropy tokens of each batch."
+summaryZh: 这篇论文给出了一个简单、可复现、对大模型有效的做法：RLVR 时只对每批熵最高的 20% 词元算策略梯度。
 date: 2026-10-21
 lang: zh
 tags:

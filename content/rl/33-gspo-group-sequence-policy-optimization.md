@@ -2,7 +2,8 @@
 title: Group Sequence Policy Optimization
 type: paper
 order: 33
-summary: 本文真正改动的是两件事。
+summary: "Two real changes; the first: every token in a response gets the same gradient weight, no longer set by its own probability ratio."
+summaryZh: 本文真正改动的是两件事。一是每条回答里所有词元的梯度权重一样，不再由各自的概率比决定。
 date: 2026-10-20
 lang: zh
 tags:

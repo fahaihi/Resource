@@ -2,7 +2,8 @@
 title: The Entropy Mechanism of Reinforcement Learning for Reasoning Language Models
 type: paper
 order: 30
-summary: 本文最有价值的是两件事。
+summary: "Two things matter most; first, an actionable diagnostic: once entropy collapses performance has largely peaked, so the early entropy curve already tells you the ceiling of a run."
+summaryZh: 本文最有价值的是两件事。第一，给出一个可操作的诊断：熵塌缩后性能基本见顶，所以训练早期的熵曲线就能告诉你这次训练的上限在哪里。
 date: 2026-10-20
 lang: zh
 tags:

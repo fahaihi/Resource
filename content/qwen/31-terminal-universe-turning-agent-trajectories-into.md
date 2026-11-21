@@ -2,7 +2,8 @@
 title: "Terminal-Universe: Turning Agent Trajectories into Scalable Terminal Environments"
 type: report
 order: 31
-summary: 这篇论文最值得记住的是一个视角转换：轨迹不只是示范，也是环境的快照，可以拿来反推工作区再重复使用。
+summary: "The takeaway is a change of view: a trajectory is not only a demonstration but also a snapshot of an environment, from which the workspace can be reconstructed and reused."
+summaryZh: 这篇论文最值得记住的是一个视角转换：轨迹不只是示范，也是环境的快照，可以拿来反推工作区再重复使用。
 date: 2026-10-21
 lang: zh
 tags:

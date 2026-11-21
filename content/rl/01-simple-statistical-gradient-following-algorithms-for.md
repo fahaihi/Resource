@@ -2,7 +2,8 @@
 title: Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning
 type: paper
 order: 1
-summary: 一个会“随机做决定”的神经网络，只能拿到一个好坏分数（奖励），没有标准答案，也不知道奖励是怎么从它的输出里算出来的。
+summary: "A network that makes random decisions gets only a scalar reward: no correct answer, and no knowledge of how the reward was computed from its output."
+summaryZh: 一个会“随机做决定”的神经网络，只能拿到一个好坏分数（奖励），没有标准答案，也不知道奖励是怎么从它的输出里算出来的。
 date: 2026-10-20
 lang: zh
 tags:
@@ -12,6 +13,7 @@ paper:
   authors: Ronald J. Williams
   venue: "Machine Learning, 8(3–4): 229–256 · 1992"
   url: https://doi.org/10.1007/BF00992696
+  pdf: https://people.cs.umass.edu/~barto/courses/cs687/williams92simple.pdf
 ---
 
 > [!note] 系列位置 01 / 39

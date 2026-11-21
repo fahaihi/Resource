@@ -3,7 +3,8 @@ title: "Qwen Series: Evolution and Timeline"
 titleZh: Qwen 专项：演进与时间线报告
 type: survey
 order: -1
-summary: Qwen 专项 33 篇的总览：按五类分组，逐篇记录核心贡献与继承关系的时间线，以及跨篇总结。
+summary: "Overview of the 33-paper Qwen series: grouped into five categories, with a timeline of each paper's core contribution and lineage, plus cross-paper takeaways."
+summaryZh: Qwen 专项 33 篇的总览：按五类分组，逐篇记录核心贡献与继承关系的时间线，以及跨篇总结。
 date: 2026-10-22
 lang: zh
 tags: []

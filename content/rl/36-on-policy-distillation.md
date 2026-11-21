@@ -2,7 +2,8 @@
 title: On-Policy Distillation
 type: paper
 order: 36
-summary: 在线蒸馏的核心思想很简单：学生自己写，教师逐字批改。
+summary: "The core idea of on-policy distillation is simple: the student writes, and the teacher grades it token by token."
+summaryZh: 在线蒸馏的核心思想很简单：学生自己写，教师逐字批改。
 date: 2026-10-21
 lang: zh
 tags:
@@ -12,6 +13,7 @@ paper:
   authors: Kevin Lu, Thinking Machines Lab
   venue: Thinking Machines Lab 博客（Connectionism） · 2025
   url: https://thinkingmachines.ai/blog/on-policy-distillation/
+  pdf: https://thinkingmachines.ai/blog/on-policy-distillation/
 ---
 
 > [!note] 系列位置 36 / 39

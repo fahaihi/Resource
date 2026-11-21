@@ -193,3 +193,20 @@ html.pdf-dragging .pdf-pane iframe { pointer-events: none; }
 .code-wrap:hover .copy-btn, .copy-btn:focus-visible, .copy-btn.done { opacity: 1; }
 .copy-btn:hover, .copy-btn.done { color: var(--accent); border-color: var(--accent); }
 @media (hover: none) { .copy-btn { opacity: 1; } .prose .anchor { opacity: .6; } }
+
+/* 阅读进度条与回到顶部（components/ScrollAids.astro）。打开 PDF 对照栏时让出右侧的位置 */
+.read-bar {
+  position: fixed; top: 0; left: 0; z-index: 40; width: 100%; height: 2px; pointer-events: none;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+}
+.to-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 25; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; border: 1px solid var(--rule); background: var(--card); color: var(--muted);
+  box-shadow: var(--shadow-lift); cursor: pointer; transition: color .15s, border-color .15s;
+}
+.to-top[hidden] { display: none; }
+.to-top:hover { color: var(--accent); border-color: var(--accent); }
+@media (min-width: 1000px) {
+  html.pdf-split .read-bar { width: calc(100vw - var(--pdf-w, 50vw)); }
+  html.pdf-split .to-top { right: calc(var(--pdf-w, 50vw) + 20px); }
+}

@@ -44,6 +44,8 @@ main { flex: 1; padding: clamp(24px, 3vw, 40px) 0 clamp(56px, 6vw, 88px); }
 }
 .lang:hover { border-color: var(--accent); color: var(--accent); }
 
+.nav-btn { display: none; }
+
 /* 搜索按钮与弹出的搜索框（components/Search.astro） */
 .search-btn {
   margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px;
@@ -179,6 +181,20 @@ a.topic-card:hover .tc-arrow { color: var(--bg); background: var(--accent); tran
 .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .chip .n { margin-left: 5px; font-size: 11px; opacity: .65; font-variant-numeric: tabular-nums; }
 
+/* 分组方式（专题页）：系列顺序 / 分类 / 年份 */
+.views { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; font-size: 13px; color: var(--hint); }
+.views .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--card); }
+.view { font: 500 13px/1.5 var(--sans); padding: 4px 12px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.view + .view { border-left: 1px solid var(--rule); }
+.view:hover { color: var(--text); }
+.view[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); }
+.group-head {
+  grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; margin-top: 14px;
+  font-size: 15px; font-weight: 650; color: var(--text);
+}
+.group-head:first-child { margin-top: 0; }
+.group-head .n { font: 500 12px/1 var(--mono); color: var(--hint); }
+
 /* ── 文章列表（每条一张卡片；.cols 在宽屏排两列） ── */
 .post-list { list-style: none; display: grid; gap: clamp(10px, 1.2vw, 16px); }
 .post-item[hidden] { display: none; }
@@ -214,10 +230,37 @@ footer.site .credits a { text-decoration: underline; text-underline-offset: 2px;
 @media (max-width: 720px) {
   .topnav .wrap { height: 52px; }
   .brand .me, .brand .sep { display: none; }
-  .topnav nav { gap: 0; }
   .search-btn .sb-label, .search-btn kbd { display: none; }
   .search-btn { padding: 7px 9px; }
-  .topnav nav a { padding: 6px 9px; }
+  .topnav .wrap { gap: 10px; }
+  /* 导航收进菜单按钮，展开后是顶栏下面的一个下拉面板 */
+  .nav-btn {
+    display: inline-grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 99px;
+    border: 1px solid var(--rule); background: var(--card); color: var(--text); cursor: pointer;
+  }
+  .topnav.open .nav-btn { border-color: var(--accent); color: var(--accent); }
+  .topnav nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 2px;
+    padding: 8px calc(var(--gutter) - 8px) 12px; overflow: visible; font-size: 15px;
+    background: var(--bg); border-bottom: 1px solid var(--rule); box-shadow: var(--shadow-lift);
+  }
+  .topnav.open nav { display: flex; }
+  .topnav nav a { padding: 10px 8px; }
+}
+/* 打开 PDF 对照栏后左边变窄，顶栏导航同样收进菜单按钮 */
+@media (min-width: 1000px) {
+  html.pdf-split .nav-btn {
+    display: inline-grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 99px;
+    border: 1px solid var(--rule); background: var(--card); color: var(--text); cursor: pointer;
+  }
+  html.pdf-split .topnav.open .nav-btn { border-color: var(--accent); color: var(--accent); }
+  html.pdf-split .topnav nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 2px;
+    padding: 8px calc(var(--gutter) - 8px) 12px; overflow: visible; font-size: 15px;
+    background: var(--bg); border-bottom: 1px solid var(--rule); box-shadow: var(--shadow-lift);
+  }
+  html.pdf-split .topnav.open nav { display: flex; }
+  html.pdf-split .topnav nav a { padding: 10px 8px; }
 }
 @media (hover: none) {
   a.topic-card:hover { transform: none; }

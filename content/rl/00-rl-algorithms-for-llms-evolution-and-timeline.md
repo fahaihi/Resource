@@ -3,7 +3,8 @@ title: "RL Algorithms for LLMs: Evolution and Timeline"
 titleZh: RL 基础算法专项：演进与时间线报告
 type: survey
 order: -1
-summary: RL 基础算法专项 39 篇的总览：按八类分组，并按时间线串起从经典策略梯度到大模型推理强化学习的演进。
+summary: "Overview of the 39-paper series on RL algorithms: eight categories, tied together by a timeline from classic policy gradients to reasoning RL for large models."
+summaryZh: RL 基础算法专项 39 篇的总览：按八类分组，并按时间线串起从经典策略梯度到大模型推理强化学习的演进。
 date: 2026-10-20
 lang: zh
 tags: []

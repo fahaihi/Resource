@@ -2,7 +2,8 @@
 title: "DAPO: An Open-Source LLM Reinforcement Learning System at Scale"
 type: paper
 order: 26
-summary: 本文最有价值的是把“组相对策略优化为什么在长思维链上跑不动”拆成四个可以单独观察的故障，并给出每个故障的监控指标（熵、上裁剪词元概率、全对题比例、回答长度）。
+summary: Its main value is breaking down why GRPO fails on long chains of thought into four separately observable faults, each with a monitoring metric (entropy, upper-clipped token probability, all-correct ratio, response length).
+summaryZh: 本文最有价值的是把“组相对策略优化为什么在长思维链上跑不动”拆成四个可以单独观察的故障，并给出每个故障的监控指标（熵、上裁剪词元概率、全对题比例、回答长度）。
 date: 2026-10-20
 lang: zh
 tags:

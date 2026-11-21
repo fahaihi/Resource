@@ -2,7 +2,8 @@
 title: High-Dimensional Continuous Control Using Generalized Advantage Estimation
 type: paper
 order: 5
-summary: 策略梯度要给每一步配一个“这一步比平常好多少”的分数（优势）。
+summary: Policy gradients need a per-step score for how much better than usual that step was — the advantage.
+summaryZh: 策略梯度要给每一步配一个“这一步比平常好多少”的分数（优势）。
 date: 2026-10-20
 lang: zh
 tags:

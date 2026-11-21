@@ -2,7 +2,8 @@
 title: "Kimi k1.5: Scaling Reinforcement Learning with LLMs"
 type: paper
 order: 24
-summary: 本文最有价值的地方是给出了一套能跑通的长思维链强化学习配方：只用结果奖励、同组平均奖励作基线、不要价值网络，再用长度惩罚、难度采样和部分展开控制成本。
+summary: "Its main value is a working recipe for long chain-of-thought RL: outcome reward only, the group mean reward as baseline, no value network, plus length penalty, difficulty sampling and partial rollouts to control cost."
+summaryZh: 本文最有价值的地方是给出了一套能跑通的长思维链强化学习配方：只用结果奖励、同组平均奖励作基线、不要价值网络，再用长度惩罚、难度采样和部分展开控制成本。
 date: 2026-10-20
 lang: zh
 tags:

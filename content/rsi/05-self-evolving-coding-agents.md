@@ -2,7 +2,8 @@
 title: Self-Evolving Coding Agents
 type: paper
 order: 5
-summary: 代码智能体能否把自己干活时得到的测试结果、报错和操作轨迹，变成对自身的持久修改，并且让以后的编程任务做得更好？
+summary: Can coding agents turn the test results, errors and action traces from their own work into persistent self-modifications that make later programming tasks go better?
+summaryZh: 代码智能体能否把自己干活时得到的测试结果、报错和操作轨迹，变成对自身的持久修改，并且让以后的编程任务做得更好？
 date: 2026-11-17
 lang: zh
 tags: []

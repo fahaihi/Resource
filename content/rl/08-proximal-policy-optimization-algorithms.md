@@ -2,7 +2,8 @@
 title: Proximal Policy Optimization Algorithms
 type: paper
 order: 8
-summary: PPO 用一个“截断后取较小值”的目标，代替了 TRPO 的约束优化：它不阻止策略变化，而是让变化超出范围后不再有奖励。
+summary: "PPO replaces TRPO's constrained optimization with a clipped, take-the-minimum objective: it does not forbid policy change, it just stops rewarding change beyond the range."
+summaryZh: PPO 用一个“截断后取较小值”的目标，代替了 TRPO 的约束优化：它不阻止策略变化，而是让变化超出范围后不再有奖励。
 date: 2026-10-20
 lang: zh
 tags:

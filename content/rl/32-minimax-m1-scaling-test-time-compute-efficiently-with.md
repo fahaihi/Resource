@@ -2,7 +2,8 @@
 title: "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention"
 type: paper
 order: 32
-summary: 本文对强化学习算法最重要的贡献是一个很小的改动：近端策略优化在比率超界时把词元的梯度清零，CISPO 只把权重截到上限，梯度方向保留。
+summary: "Its key contribution to RL algorithms is a small change: where PPO zeroes a token's gradient when the ratio is out of bounds, CISPO only caps the weight and keeps the gradient direction."
+summaryZh: 本文对强化学习算法最重要的贡献是一个很小的改动：近端策略优化在比率超界时把词元的梯度清零，CISPO 只把权重截到上限，梯度方向保留。
 date: 2026-10-20
 lang: zh
 tags:

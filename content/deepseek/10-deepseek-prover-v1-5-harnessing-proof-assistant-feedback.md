@@ -2,7 +2,8 @@
 title: "DeepSeek-Prover-V1.5: Harnessing Proof Assistant Feedback for Reinforcement Learning and Monte-Carlo Tree Search"
 type: report
 order: 10
-summary: Prover-V1.5 最有价值的不是 RL，而是"截断到第一个错误、把验证器状态写回提示、再续写"这个机制：它把整证生成变成可以在树上搜索的过程…
+summary: "The most valuable part of Prover-V1.5 is not RL but its truncate-and-resume mechanism: cut at the first error, write the verifier state back into the prompt, and continue — turning whole-proof generation into tree search."
+summaryZh: Prover-V1.5 最有价值的不是 RL，而是"截断到第一个错误、把验证器状态写回提示、再续写"这个机制：它把整证生成变成可以在树上搜索的过程…
 date: 2026-10-18
 lang: zh
 tags:

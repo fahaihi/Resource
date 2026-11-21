@@ -2,7 +2,8 @@
 title: "SimPO: Simple Preference Optimization with a Reference-Free Reward"
 type: paper
 order: 23
-summary: SimPO 用“平均每词元对数概率 × β”当奖励、再加一个目标间隔，去掉了参考模型，让训练目标和生成时的偏好一致，并且显著压住了“越长越好”的长度偏差。
+summary: SimPO uses average per-token log-probability times β as the reward plus a target margin, drops the reference model, matches the training objective to generation, and curbs the longer-is-better length bias.
+summaryZh: SimPO 用“平均每词元对数概率 × β”当奖励、再加一个目标间隔，去掉了参考模型，让训练目标和生成时的偏好一致，并且显著压住了“越长越好”的长度偏差。
 date: 2026-10-20
 lang: zh
 tags:

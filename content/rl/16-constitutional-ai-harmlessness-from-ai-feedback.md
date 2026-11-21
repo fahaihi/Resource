@@ -2,7 +2,8 @@
 title: "Constitutional AI: Harmlessness from AI Feedback"
 type: paper
 order: 16
-summary: 这篇论文证明了奖励模型的标签可以大部分来自模型本身：只要人写清楚判断原则，大模型做选择题的概率就能当作相当可靠的偏好标签。
+summary: "Shows reward-model labels can mostly come from the model itself: once humans write clear principles, a large model's multiple-choice probabilities serve as fairly reliable preference labels."
+summaryZh: 这篇论文证明了奖励模型的标签可以大部分来自模型本身：只要人写清楚判断原则，大模型做选择题的概率就能当作相当可靠的偏好标签。
 date: 2026-10-20
 lang: zh
 tags:

@@ -2,7 +2,8 @@
 title: Let's Verify Step by Step
 type: paper
 order: 18
-summary: 这篇论文表明，在数学推理上，给奖励模型“哪一步错了”的标签，比只给“答案错了”的标签更有用，而且优势随标注量和采样数增加而扩大。
+summary: In mathematical reasoning, labelling which step is wrong helps a reward model more than labelling only that the answer is wrong, and the advantage grows with more labels and more samples.
+summaryZh: 这篇论文表明，在数学推理上，给奖励模型“哪一步错了”的标签，比只给“答案错了”的标签更有用，而且优势随标注量和采样数增加而扩大。
 date: 2026-10-20
 lang: zh
 tags:

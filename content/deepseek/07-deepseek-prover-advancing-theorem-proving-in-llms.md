@@ -2,7 +2,8 @@
 title: "DeepSeek-Prover: Advancing Theorem Proving in LLMs through Large-Scale Synthetic Data"
 type: report
 order: 7
-summary: DeepSeek-Prover 证明了一条简单的路线：把海量非形式化题目自动翻译成可验证的形式化命题，用验证器筛掉错误证明，再拿通过的证明反复微调…
+summary: "DeepSeek-Prover shows a simple route works: auto-formalize a huge pool of informal problems, filter wrong proofs with the verifier, and fine-tune repeatedly on the proofs that pass."
+summaryZh: DeepSeek-Prover 证明了一条简单的路线：把海量非形式化题目自动翻译成可验证的形式化命题，用验证器筛掉错误证明，再拿通过的证明反复微调…
 date: 2026-10-18
 lang: zh
 tags:

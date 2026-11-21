@@ -2,7 +2,8 @@
 title: "On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability"
 type: report
 order: 30
-summary: 这是一份写得很诚实的“设计日志”：它最有价值的不是某个部件，而是“只看预训练损失会选错”的四个具体例子和一套压力测试方法。
+summary: "An honest design log: its most valuable content is not any one component but four concrete cases where pre-training loss alone picks the wrong design, plus a stress-testing method."
+summaryZh: 这是一份写得很诚实的“设计日志”：它最有价值的不是某个部件，而是“只看预训练损失会选错”的四个具体例子和一套压力测试方法。
 date: 2026-10-21
 lang: zh
 tags:

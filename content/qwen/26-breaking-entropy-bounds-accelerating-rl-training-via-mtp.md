@@ -2,7 +2,8 @@
 title: "Breaking Entropy Bounds: Accelerating RL Training via MTP with Rejection Sampling"
 type: report
 order: 26
-summary: 本篇最站得住的是两条：一是在强化学习采样中，把“只取首选”换成拒绝采样，接受长度更高、对熵更不敏感（这部分收益最大）；二是用总变差距离训练草稿模块…
+summary: "Two results hold up best: in RL sampling, replacing top-1 acceptance with rejection sampling raises accepted length and is less sensitive to entropy; and the draft module is trained with total variation distance."
+summaryZh: 本篇最站得住的是两条：一是在强化学习采样中，把“只取首选”换成拒绝采样，接受长度更高、对熵更不敏感（这部分收益最大）；二是用总变差距离训练草稿模块…
 date: 2026-10-21
 lang: zh
 tags:

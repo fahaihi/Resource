@@ -3,6 +3,7 @@
  * 文章列表。filter="type" 时顶部出现按文章类型筛选的按钮，filter="tag" 时按分类标签筛选
  * （标签少于两种时自动退回按类型）；
  * topics 传入时每条显示所属专题名（用于"最新""全部文章"这类跨专题列表）；
+ * group=true 时多一组「分组」按钮，可以把列表按分类（第一个标签）或原文年份分段显示；
  * cols=true 时宽屏下排成两列。英文界面下，中文文章会多一个「中文」标记。
  */
 import T from './T.astro';
@@ -10,8 +11,8 @@ import { ui, typeLabels } from '../i18n/ui';
 import { postUrl, fmtDate } from '../lib/url';
 import { topicOf, type Post, type Topic } from '../lib/content';
 
-interface Props { posts: Post[]; filter?: 'type' | 'tag'; topics?: Topic[]; numbered?: boolean; cols?: boolean }
-const { posts, filter, topics, numbered = false, cols = false } = Astro.props;
+interface Props { posts: Post[]; filter?: 'type' | 'tag'; group?: boolean; topics?: Topic[]; numbered?: boolean; cols?: boolean }
+const { posts, filter, group = false, topics, numbered = false, cols = false } = Astro.props;
 const count = (keys: string[]) => {
   const m = new Map<string, number>();
   for (const k of keys) m.set(k, (m.get(k) ?? 0) + 1);
@@ -26,12 +27,25 @@ const chips = byTag
   : types.map((t) => ({ ...t, label: typeLabels[t.key as keyof typeof typeLabels] as { en: string; zh?: string } }));
 /** 每条文章身上的筛选值，用 | 包起来方便精确匹配 */
 const keysOf = (p: Post) => `|${(byTag ? p.data.tags : [p.data.type]).join('|')}|`;
+/** 原文年份：从 paper.venue 里取最后一个四位年份 */
+const yearOf = (p: Post) => (p.data.paper?.venue?.match(/(?:19|20)\d{2}/g) ?? []).pop() ?? '';
+const canGroup = group && tags.length > 1;
 const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
 ---
 {posts.length === 0 ? (
   <p class="empty"><T {...ui.noPosts} /></p>
 ) : (
-  <div class="post-list-wrap">
+  <div class="post-list-wrap" data-other-en={ui.otherGroup.en} data-other-zh={ui.otherGroup.zh}>
+    {canGroup && (
+      <div class="views">
+        <span><T {...ui.groupBy} /></span>
+        <span class="seg">
+          <button class="view" type="button" data-mode="" aria-pressed="true"><T {...ui.seriesOrder} /></button>
+          <button class="view" type="button" data-mode="group" aria-pressed="false"><T {...ui.byCategory} /></button>
+          <button class="view" type="button" data-mode="year" aria-pressed="false"><T {...ui.byYear} /></button>
+        </span>
+      </div>
+    )}
     {filter && chips.length > 1 && (
       <div class="filters">
         <button class="chip" type="button" data-key="" aria-pressed="true"><T {...ui.all} /><span class="n">{posts.length}</span></button>
@@ -44,7 +58,7 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
       {posts.map((p, i) => {
         const tn = topicName(p);
         return (
-          <li class="post-item" data-keys={keysOf(p)}>
+          <li class="post-item" data-keys={keysOf(p)} data-group={p.data.tags[0] ?? ''} data-year={yearOf(p)}>
             <a href={postUrl(p.id)}>
               <div class="pi-meta">
                 <time class="date" datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
@@ -63,14 +77,42 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
     </ul>
   </div>
 )}
-{filter && (
+{(filter || canGroup) && (
   <script is:inline>
     document.querySelectorAll('.post-list-wrap').forEach(function (w) {
-      var chips = w.querySelectorAll('.chip'), items = w.querySelectorAll('.post-item');
+      var list = w.querySelector('.post-list'), items = Array.prototype.slice.call(w.querySelectorAll('.post-item'));
+      var chips = w.querySelectorAll('.chip'), views = w.querySelectorAll('.view');
+      var key = '', mode = ''; // key：当前筛选值；mode：分组方式（''、group、year）
+      var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var render = function () {
+        list.querySelectorAll('.group-head').forEach(function (h) { h.remove(); });
+        items.forEach(function (it) { it.hidden = !!key && it.dataset.keys.indexOf('|' + key + '|') < 0; });
+        if (!mode) { items.forEach(function (it) { list.appendChild(it); }); return; }
+        var names = [], by = {};
+        items.forEach(function (it) { var g = it.dataset[mode] || ''; if (!by[g]) { by[g] = []; names.push(g); } by[g].push(it); });
+        if (mode === 'year') names.sort();
+        else names.sort(function (a, b) { return (a === '' ? 0 : 1) - (b === '' ? 0 : 1); }); // 没有分类的排最前，其余保持系列里出现的顺序
+        names.forEach(function (g) {
+          var shown = by[g].filter(function (it) { return !it.hidden; }).length;
+          if (shown) {
+            var h = document.createElement('li');
+            h.className = 'group-head';
+            h.innerHTML = (g ? esc(g) : '<span class="i-en">' + esc(w.dataset.otherEn) + '</span><span class="i-zh">' + esc(w.dataset.otherZh) + '</span>') + '<span class="n">' + shown + '</span>';
+            list.appendChild(h);
+          }
+          by[g].forEach(function (it) { list.appendChild(it); });
+        });
+      };
       chips.forEach(function (c) {
         c.addEventListener('click', function () {
           chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
-          items.forEach(function (it) { it.hidden = !!c.dataset.key && it.dataset.keys.indexOf('|' + c.dataset.key + '|') < 0; });
+          key = c.dataset.key; render();
+        });
+      });
+      views.forEach(function (v) {
+        v.addEventListener('click', function () {
+          views.forEach(function (x) { x.setAttribute('aria-pressed', String(x === v)); });
+          mode = v.dataset.mode; render();
         });
       });
     });

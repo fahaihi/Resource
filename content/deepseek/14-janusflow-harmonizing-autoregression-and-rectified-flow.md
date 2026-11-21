@@ -2,7 +2,8 @@
 title: "JanusFlow: Harmonizing Autoregression and Rectified Flow for Unified Multimodal Understanding and Generation"
 type: report
 order: 14
-summary: JanusFlow 证明了"不改 LLM 结构、只加两个轻量的潜空间编解码器"就能把 rectified flow 放进自回归 LLM，生成指标与 Janus 相当或略好…
+summary: JanusFlow shows rectified flow can live inside an autoregressive LLM without changing its structure, using only two light latent-space encoder/decoders, with generation on par with or slightly better than Janus.
+summaryZh: JanusFlow 证明了"不改 LLM 结构、只加两个轻量的潜空间编解码器"就能把 rectified flow 放进自回归 LLM，生成指标与 Janus 相当或略好…
 date: 2026-10-18
 lang: zh
 tags:

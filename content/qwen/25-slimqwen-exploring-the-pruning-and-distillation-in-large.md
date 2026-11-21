@@ -2,7 +2,8 @@
 title: "SlimQwen: Exploring the Pruning and Distillation in Large MoE Model Pre-training"
 type: report
 order: 25
-summary: 本篇最可靠的结论是：在预训练规模上，从大混合专家模型剪出来再蒸馏，远好于同样词元预算下从头训练；而在这之后的各种细节选择——用哪种专家打分、要不要部分保留…
+summary: "The most reliable conclusion: at pre-training scale, pruning from a large MoE and then distilling is far better than training from scratch with the same token budget; the finer choices matter much less."
+summaryZh: 本篇最可靠的结论是：在预训练规模上，从大混合专家模型剪出来再蒸馏，远好于同样词元预算下从头训练；而在这之后的各种细节选择——用哪种专家打分、要不要部分保留…
 date: 2026-10-21
 lang: zh
 tags:

@@ -2,7 +2,8 @@
 title: DeepSeek-V3 Technical Report
 type: report
 order: 16
-summary: DeepSeek-V3 是一份"把已有零件做到极致"的系统报告：架构上只有两项增量（P12 偏置均衡落地到旗舰、顺序式多 token 预测）…
+summary: "DeepSeek-V3 is a systems report about pushing existing parts to the limit: only two architectural increments — bias-based balancing from P12 and sequential multi-token prediction."
+summaryZh: DeepSeek-V3 是一份"把已有零件做到极致"的系统报告：架构上只有两项增量（P12 偏置均衡落地到旗舰、顺序式多 token 预测）…
 date: 2026-10-18
 lang: zh
 tags:

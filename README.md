@@ -89,7 +89,8 @@ paper:              # 可选：解读的原文信息，显示在文章顶部
 
 文章 frontmatter 的 `paper.url` 是 arXiv 链接时，文章页可以在右侧并排显示原文 PDF，左边是解读，中间的分隔条可以拖动（双击恢复一半一半）。默认收起，屏幕右边缘有“对照原文”按钮，读者打开后浏览器会记住；想改成默认展开，把 `src/site.config.ts` 的 `pdfSplitDefault` 改成 `true`。只在宽屏上启用，对照时文章目录收进左下角的按钮里。
 
-- 非 arXiv 的原文：在 `paper.pdf` 里填 PDF 地址。多数网站禁止被内嵌，填了也可能显示不出来，这时把 PDF 放到 `public/files/` 再填本站地址。
+- GitHub 仓库里的 PDF（`github.com/.../blob/.../x.pdf`）会自动换成 jsDelivr 的镜像地址来显示。
+- 其他非 arXiv 的原文：在 `paper.pdf` 里填一个允许被内嵌的地址（PDF 或网页都行）。从 Obsidian 导入的文章在 `scripts/import-notes.mjs` 的 `pdfs` 里按编号填。多数网站禁止被内嵌，填了也可能显示不出来，这时把 PDF 放到 `public/files/` 再填本站地址（注意版权）。
 - 相关代码：`src/components/PdfSplit.astro`、`src/lib/url.ts` 里的 `paperPdfUrl`。
 
 ### 从 Obsidian 导入精读合集
@@ -104,7 +105,8 @@ npm run import -- <Obsidian 库>/paper-reading qwen rl  # 只导入指定专题
 - 重新导入会覆盖 `content/<专题>/` 下带编号的文章和 `assets/`，所以要改内容请改 Obsidian 里的笔记再导入；`topic.md`、`logo.png` 和不带编号的文章不会被动。
 - 笔记里的"与我的研究的连接""后续行动"两节默认不公开，进度清单也不导入。要调整，改 `scripts/import-notes.mjs` 开头的 `DROP_SECTIONS` 和 `SKIP_FILES`。
 - 新增一个合集：在脚本开头的 `COLLECTIONS` 里加一项，并先建好对应的 `content/<专题>/topic.md`。
-- 摘要自动取“一句话结论”提示框的第一句（带公式时改用“快速导读”里“问题”一段的第一句），显示在列表、搜索结果和分享卡片里。总览报告（编号 00）的摘要写在 `COLLECTIONS` 的 `overviewSummaries` 里。
+- 中文摘要自动取“一句话结论”提示框的第一句（带公式时改用“快速导读”里“问题”一段的第一句），显示在列表、搜索结果和分享卡片里。
+- 英文摘要在 `scripts/summaries-en.json` 里，按“专题/编号”一条，英文界面显示它。新增笔记或某篇的中文摘要变了，导入结束时会列出需要补英文的编号；没补的那几篇英文界面照旧显示中文摘要。总览报告（编号 00）的摘要写在 `COLLECTIONS` 的 `overviewSummaries` 里。
 - 图片会转成 WebP 并限制最大宽度，双链会换成站内链接（指向未导入笔记的只保留文字）。
 
 ### 发布幻灯片或海报
@@ -120,16 +122,17 @@ pdf: <专题名>/talk.pdf
 
 ### 首页栏目
 
-首页由并列的栏目组成（现在是"大厂技术报告"和"论文解读"），每栏下面是该栏的专题卡片。栏目在 `src/site.config.ts` 的 `sections` 里定义，增删改名都在那里；顶栏入口会跟着变。专题用 `topic.md` 里的 `section` 字段决定归到哪一栏。
+首页由并列的栏目组成（现在是"大厂技术报告"和"论文解读"），每栏下面是该栏的专题卡片。卡片下面的“最近更新”列出最近改动的 6 篇，每个专题最多 3 篇，数量在 `src/pages/index.astro` 开头改。栏目在 `src/site.config.ts` 的 `sections` 里定义，增删改名都在那里；顶栏入口会跟着变。专题用 `topic.md` 里的 `section` 字段决定归到哪一栏。
 
 ### 搜索与筛选
 
-- 顶栏的搜索按钮（或按 `/`、`Ctrl/⌘+K`）搜索所有文章的标题、标签、摘要和正文；多个词用空格隔开表示都要包含。网址加 `?q=关键词` 可以直接打开搜索结果。索引在构建时生成（`src/pages/search.json.ts`），不需要额外服务。
+- 顶栏的搜索按钮（或按 `/`、`Ctrl/⌘+K`）搜索所有文章的标题、标签、摘要和正文；多个词用空格隔开表示都要包含。网址加 `?q=关键词` 可以直接打开搜索结果。索引在构建时生成，不需要额外服务；分成标题摘要和正文两个文件，前者很小、打开搜索框就能搜，正文随后在后台加载（`src/lib/search-index.ts`）。
 - 专题页顶部的按钮按文章的 `tags` 筛选；“全部文章”页按类型筛选。
+- 专题页的“分组”可以把列表按分类（文章的第一个标签）或原文年份（取自 `paper.venue` 里的年份）分段显示，默认是系列顺序。
 
 ### 阅读辅助
 
-文章页里：点图片放大（再点或按 Esc 关闭）；鼠标移到二、三级标题上会出现 `#`，点一下复制该小节的链接；代码块右上角有复制按钮。代码在 `src/components/ProseExtras.astro`。
+文章页里：点图片放大（再点或按 Esc 关闭）；鼠标移到二、三级标题上会出现 `#`，点一下复制该小节的链接；代码块右上角有复制按钮。代码在 `src/components/ProseExtras.astro`。页面顶部有阅读进度条，滚过一屏后右下角出现回到顶部按钮（`src/components/ScrollAids.astro`）。
 
 ### 站点地图与分享图
 
@@ -140,7 +143,7 @@ pdf: <专题名>/talk.pdf
 
 - 文字：`src/i18n/ui.ts`
 - 配色和字体：`src/styles/tokens.css`
-- 顶栏导航项：`src/components/Header.astro` 里的 `nav` 数组
+- 顶栏导航项：`src/components/Header.astro` 里的 `nav` 数组（手机上和打开原文对照栏时，导航收进右上角的菜单按钮）
 
 ## 启用留言（giscus）
 

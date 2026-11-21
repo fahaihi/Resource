@@ -2,7 +2,8 @@
 title: Parallel Scaling Law for Language Models
 type: report
 order: 15
-summary: 要让语言模型变强，主流有两条路。
+summary: "There are two mainstream ways to make a language model stronger: more parameters, which costs memory, or more thinking tokens at inference, which costs time and needs RL and special data."
+summaryZh: 要让语言模型变强，主流有两条路。一是加参数，代价是显存；二是推理时多生成思考词元，代价是时间，而且需要强化学习和专门数据。
 date: 2026-10-21
 lang: zh
 tags:

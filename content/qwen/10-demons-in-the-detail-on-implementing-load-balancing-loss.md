@@ -2,7 +2,8 @@
 title: "Demons in the Detail: On Implementing Load Balancing Loss for Training Specialized Mixture-of-Expert Models"
 type: report
 order: 10
-summary: 负载均衡损失“在哪个范围内统计”是一个被普遍忽略、但影响很大的实现细节：微批次范围等于逐序列均衡，会压制专家分工；改到全局批次只需同步一个很短的向量，就能稳定提升预训练效果。
+summary: "The scope over which the load-balancing loss is computed is an overlooked detail with a large effect: micro-batch scope suppresses expert specialization, while global-batch scope needs only a short synced vector and reliably helps pre-training."
+summaryZh: 负载均衡损失“在哪个范围内统计”是一个被普遍忽略、但影响很大的实现细节：微批次范围等于逐序列均衡，会压制专家分工；改到全局批次只需同步一个很短的向量，就能稳定提升预训练效果。
 date: 2026-10-21
 lang: zh
 tags:

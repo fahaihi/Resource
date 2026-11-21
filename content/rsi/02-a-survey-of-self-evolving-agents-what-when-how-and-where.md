@@ -2,7 +2,8 @@
 title: "A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence"
 type: paper
 order: 2
-summary: 作者把自进化智能体定义为“依据自身轨迹或反馈，持久修改自己的参数、上下文、工具集或结构拓扑的智能体”…
+summary: The authors define a self-evolving agent as one that, based on its own trajectories or feedback, persistently modifies its parameters, context, toolset or structural topology.
+summaryZh: 作者把自进化智能体定义为“依据自身轨迹或反馈，持久修改自己的参数、上下文、工具集或结构拓扑的智能体”…
 date: 2026-11-17
 lang: zh
 tags: []

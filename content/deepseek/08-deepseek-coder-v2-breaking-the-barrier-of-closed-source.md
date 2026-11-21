@@ -2,7 +2,8 @@
 title: "DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence"
 type: report
 order: 8
-summary: Coder-V2 的价值不在新方法，而在一条可复制的配方：拿一个通用 MoE 基座的中间 checkpoint…
+summary: "Coder-V2's value is not a new method but a reproducible recipe: start from an intermediate checkpoint of a general MoE base model and continue training on code."
+summaryZh: Coder-V2 的价值不在新方法，而在一条可复制的配方：拿一个通用 MoE 基座的中间 checkpoint…
 date: 2026-10-18
 lang: zh
 tags:

@@ -2,7 +2,8 @@
 title: "Stabilizing Reinforcement Learning with LLMs: Formulation and Practices"
 type: paper
 order: 37
-summary: 本文最有用的是一个思考框架：每个词元的概率比都可以看成“训推差异 × 策略陈旧”，按词元的目标只有在这两项都接近 1 时才在优化真正的整条回答奖励。
+summary: "Most useful is a way of thinking: each token's probability ratio is training–inference discrepancy times policy staleness, and the token-level objective optimizes the true whole-response reward only when both are near 1."
+summaryZh: 本文最有用的是一个思考框架：每个词元的概率比都可以看成“训推差异 × 策略陈旧”，按词元的目标只有在这两项都接近 1 时才在优化真正的整条回答奖励。
 date: 2026-10-21
 lang: zh
 tags:

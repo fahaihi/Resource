@@ -2,7 +2,8 @@
 title: Learning to summarize from human feedback
 type: paper
 order: 12
-summary: 这篇论文证明了：在一个难以自动评分的生成任务上，“人比较 → 奖励模型 → PPO + 参考 KL”能明显胜过规模大 10 倍的监督模型，前提是标注质量真正可控…
+summary: Shows that on a generation task that is hard to score automatically, "human comparisons → reward model → PPO with reference KL" clearly beats a supervised model 10x larger, provided label quality is truly controlled.
+summaryZh: 这篇论文证明了：在一个难以自动评分的生成任务上，“人比较 → 奖励模型 → PPO + 参考 KL”能明显胜过规模大 10 倍的监督模型，前提是标注质量真正可控…
 date: 2026-10-20
 lang: zh
 tags:

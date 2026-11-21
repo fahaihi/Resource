@@ -2,7 +2,8 @@
 title: "QUADS: Stabilizing NVFP4 Reinforcement Learning for MoE via QUantization-error Alignment across Dual Sides"
 type: report
 order: 29
-summary: QUADS 的思路清楚：能对齐的误差（权重）在训练端对齐，对不齐的误差（激活）在生成端补偿。
+summary: "QUADS has a clear idea: errors that can be aligned (weights) are aligned on the training side; errors that cannot (activations) are compensated on the generation side."
+summaryZh: QUADS 的思路清楚：能对齐的误差（权重）在训练端对齐，对不齐的误差（激活）在生成端补偿。
 date: 2026-10-21
 lang: zh
 tags:

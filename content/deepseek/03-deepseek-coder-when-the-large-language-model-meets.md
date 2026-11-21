@@ -2,7 +2,8 @@
 title: "DeepSeek-Coder: When the Large Language Model Meets Programming - The Rise of Code Intelligence"
 type: report
 order: 3
-summary: DeepSeek-Coder 是一份"数据工程 + 训练配方"报告：仓库级拼接、FIM 50%、16K 上下文、作者重跑基线后的全面领先。
+summary: "DeepSeek-Coder is a data-engineering and training-recipe report: repository-level concatenation, 50% FIM, 16K context, and a clear lead over baselines the authors re-ran."
+summaryZh: DeepSeek-Coder 是一份"数据工程 + 训练配方"报告：仓库级拼接、FIM 50%、16K 上下文、作者重跑基线后的全面领先。
 date: 2026-10-17
 lang: zh
 tags:

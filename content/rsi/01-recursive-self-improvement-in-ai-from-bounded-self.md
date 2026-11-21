@@ -2,7 +2,8 @@
 title: "Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops"
 type: paper
 order: 1
-summary: 这篇综述用“改进对象 × 闭环程度”的 4×3 网格替代了混乱的 self-X 术语，并把自我评估单列为承重类别。
+summary: This survey replaces the tangle of self-X terms with a 4×3 grid of improvement target by degree of loop closure, and singles out self-evaluation as a load-bearing category.
+summaryZh: 这篇综述用“改进对象 × 闭环程度”的 4×3 网格替代了混乱的 self-X 术语，并把自我评估单列为承重类别。
 date: 2026-11-17
 lang: zh
 tags: []

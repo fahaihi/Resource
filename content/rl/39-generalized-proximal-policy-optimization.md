@@ -2,7 +2,8 @@
 title: "Generalized Proximal Policy Optimization: Unifying LLM RL Algorithms from the Perspective of Divergence"
 type: paper
 order: 39
-summary: 本文最值得带走的是一个看裁剪规则的统一视角：任何裁剪区间都可以问两个问题，一是它在约束哪种“距离”（决定区间的形状，比如上下是否对称、离 1 越远阻力是否越大）…
+summary: "The takeaway is a unified way to read clipping rules: for any clipping interval, ask which notion of distance it constrains — which determines the interval's shape — among other questions."
+summaryZh: 本文最值得带走的是一个看裁剪规则的统一视角：任何裁剪区间都可以问两个问题，一是它在约束哪种“距离”（决定区间的形状，比如上下是否对称、离 1 越远阻力是否越大）…
 date: 2026-10-21
 lang: zh
 tags:

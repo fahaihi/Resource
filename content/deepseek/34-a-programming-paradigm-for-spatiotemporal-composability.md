@@ -2,7 +2,8 @@
 title: A Programming Paradigm for Spatiotemporal Composability
 type: report
 order: 34
-summary: 这篇论文的价值在于把“插件热插拔”这件工程上靠经验的事情，变成了一个有清晰定义和定理的模型，最重要的结论是合流性：动态历史不留痕迹…
+summary: Turns plugin hot-swapping, usually handled by engineering experience, into a model with clear definitions and theorems; the key result is confluence — dynamic history leaves no trace.
+summaryZh: 这篇论文的价值在于把“插件热插拔”这件工程上靠经验的事情，变成了一个有清晰定义和定理的模型，最重要的结论是合流性：动态历史不留痕迹…
 date: 2026-10-19
 lang: zh
 tags:

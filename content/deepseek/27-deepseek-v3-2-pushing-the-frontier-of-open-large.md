@@ -2,7 +2,8 @@
 title: "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models"
 type: report
 order: 27
-summary: 本文最有价值的部分不是基准分数，而是一套能直接搬用的后训练工程细节：GRPO 的无偏 KL、负样本离策略屏蔽、MoE 路由回放、采样截断掩码回放…
+summary: "The most valuable part is not benchmark scores but reusable post-training engineering details: unbiased KL for GRPO, off-policy masking of negatives, MoE routing replay and sampling-mask replay."
+summaryZh: 本文最有价值的部分不是基准分数，而是一套能直接搬用的后训练工程细节：GRPO 的无偏 KL、负样本离策略屏蔽、MoE 路由回放、采样截断掩码回放…
 date: 2026-10-19
 lang: zh
 tags:

@@ -12,7 +12,7 @@
  *   - [[双链]] 换成站内链接（指向没导入的笔记时只保留文字）
  *   - 图片转成 WebP 放到 content/<专题>/assets/
  *   - 去掉 DROP_SECTIONS 里列出的章节
- *   - 从「一句话结论」提示框取第一句作为摘要
+ *   - 从「一句话结论」提示框取第一句作为中文摘要，英文摘要取自 scripts/summaries-en.json
  *
  * Obsidian 是源头：重新运行会覆盖 content/<专题>/ 下带编号的文章和 assets/，
  * 所以修改内容请改 Obsidian 里的笔记再重新导入。不带编号的文件（如 topic.md）不会被动。
@@ -55,6 +55,10 @@ const COLLECTIONS = [
     type: 'paper',
     overviews: { '00': 'RL Algorithms for LLMs: Evolution and Timeline' },
     overviewSummaries: { '00': 'RL 基础算法专项 39 篇的总览：按八类分组，并按时间线串起从经典策略梯度到大模型推理强化学习的演进。' },
+    pdfs: {                 // 原文不在 arXiv 时，右侧对照阅读用的地址（必须是允许被内嵌的页面）
+      '01': 'https://people.cs.umass.edu/~barto/courses/cs687/williams92simple.pdf',
+      '36': 'https://thinkingmachines.ai/blog/on-policy-distillation/',
+    },
   },
   {
     topic: 'rsi',
@@ -64,6 +68,12 @@ const COLLECTIONS = [
     overviewSummaries: { '00': '7 篇递归自我改进综述的横向比较：统一术语、演进时间线、对比矩阵、评测可比性审计，以及一致、冲突与证据缺口。' },
   },
 ];
+
+/**
+ * 英文摘要：scripts/summaries-en.json，按「专题/编号」存一条 { zh, en }。
+ * zh 是写英文时对应的中文摘要；笔记改动后中文摘要变了，这里的英文就不再使用，并在导入时提示需要更新。
+ */
+const SUMMARIES_EN = JSON.parse(fs.readFileSync(new URL('./summaries-en.json', import.meta.url), 'utf8'));
 
 /** 不公开的章节（按二级标题里的文字匹配）。想公开就从这里删掉。 */
 const DROP_SECTIONS = ['与我的研究的连接', '后续行动'];
@@ -186,7 +196,12 @@ const extractSummary = (body) => {
     const m = body.match(new RegExp(`^> \\[![a-zA-Z]+\\][^\\n]*${title}[^\\n]*\\n((?:>.*\\n?)+)`, 'm'));
     return m ? m[1].replace(/^> ?/gm, '') : '';
   };
-  const firstSentence = (t) => (t.match(/^[^。！？]+[。！？]/) ?? [t])[0];
+  // 第一句太短（如"本文最有价值的是两件事。"）说明不了内容，就连下一句一起取
+  const firstSentence = (t) => {
+    const one = (t.match(/^[^。！？]+[。！？]/) ?? [t])[0];
+    if (one.length >= 24) return one;
+    return (t.match(/^[^。！？]+[。！？][^。！？]+[。！？]/) ?? [one])[0];
+  };
   const problem = (callout('快速导读').match(/\*\*问题\*\*[：:]\s*([^\n]+)/) ?? [])[1] ?? '';
   let text = callout('一句话结论').replace(/\s*\n\s*/g, '');
   // 第一句里带公式的不适合当摘要，改用「问题」那一段
@@ -221,8 +236,17 @@ const buildFrontmatter = (data, note, col, body) => {
     fm.type = col.type;
     fm.order = Number(note.num);
   }
-  const summary = note.isOverview ? col.overviewSummaries?.[note.num] : extractSummary(body);
-  if (summary) fm.summary = summary;
+  const summaryZh = note.isOverview ? col.overviewSummaries?.[note.num] : extractSummary(body);
+  if (summaryZh) {
+    const en = SUMMARIES_EN[`${col.topic}/${note.num}`];
+    if (en?.zh === summaryZh) {
+      fm.summary = en.en;
+      fm.summaryZh = summaryZh;
+    } else {
+      fm.summary = summaryZh; // 没有对应的英文摘要：中英文界面都显示中文
+      staleSummaries.push(`${col.topic}/${note.num}`);
+    }
+  }
   fm.date = date;
   if (data.updated && String(data.updated).slice(0, 10) !== date) fm.updated = String(data.updated).slice(0, 10);
   fm.lang = 'zh';
@@ -238,6 +262,7 @@ const buildFrontmatter = (data, note, col, body) => {
     if (authors) fm.paper.authors = authors;
     if (venue) fm.paper.venue = venue;
     if (url) fm.paper.url = url;
+    if (col.pdfs?.[note.num]) fm.paper.pdf = col.pdfs[note.num];
   }
   return fm;
 };
@@ -250,6 +275,7 @@ const sequenceNote = (data) => {
   return `> [!note] 系列位置 ${m[1].replace(/\s+/g, ' ')}\n> ${m[2].trim().replace(/\n/g, '\n> ')}\n\n`;
 };
 
+const staleSummaries = [];
 let totalNotes = 0, totalImages = 0, bytesIn = 0, bytesOut = 0;
 
 for (const { col, src, notes } of selected) {
@@ -303,3 +329,6 @@ for (const { col, src, notes } of selected) {
 
 const mb = (n) => (n / 1048576).toFixed(1) + ' MB';
 console.log(`完成：${totalNotes} 篇笔记，${totalImages} 张图（${mb(bytesIn)} → ${mb(bytesOut)}）`);
+if (staleSummaries.length) {
+  console.log(`以下 ${staleSummaries.length} 篇没有可用的英文摘要（新增，或中文摘要已变），需要更新 scripts/summaries-en.json：\n  ${staleSummaries.join(' ')}`);
+}

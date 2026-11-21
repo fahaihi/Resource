@@ -2,7 +2,8 @@
 title: "START: Self-taught Reasoner with Tools"
 type: report
 order: 12
-summary: 本文的核心发现是：长推理模型其实会写代码、会看执行结果，只是不会主动开口调用；替它“开个头”就能稳定唤出这种能力，再把成功轨迹蒸回模型里。
+summary: "The core finding: long-reasoning models can already write code and read execution results but do not call tools unprompted; starting the call for them reliably elicits the ability, which is then distilled back in."
+summaryZh: 本文的核心发现是：长推理模型其实会写代码、会看执行结果，只是不会主动开口调用；替它“开个头”就能稳定唤出这种能力，再把成功轨迹蒸回模型里。
 date: 2026-10-21
 lang: zh
 tags:

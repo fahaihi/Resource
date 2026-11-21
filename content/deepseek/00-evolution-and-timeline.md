@@ -3,7 +3,8 @@ title: "DeepSeek Series: Evolution and Timeline"
 titleZh: DeepSeek 专项：演进与时间线报告
 type: survey
 order: -1
-summary: DeepSeek 专项 36 篇的总览：时间线、全量清单与分类、各条技术线，以及只有代码没有论文的开源事件。
+summary: "Overview of the 36-paper DeepSeek series: timeline, full list with categories, the main technical lines, and open-source releases that shipped code without a paper."
+summaryZh: DeepSeek 专项 36 篇的总览：时间线、全量清单与分类、各条技术线，以及只有代码没有论文的开源事件。
 date: 2026-10-17
 updated: 2026-10-19
 lang: zh

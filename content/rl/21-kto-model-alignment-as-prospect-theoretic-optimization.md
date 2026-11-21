@@ -2,7 +2,8 @@
 title: "KTO: Model Alignment as Prospect Theoretic Optimization"
 type: paper
 order: 21
-summary: KTO 把对齐写成“让每个好回答的隐式奖励高过参考点、每个差回答低过参考点”，参考点取策略相对参考模型的 KL，价值用会饱和的 sigmoid；这样不需要成对数据…
+summary: KTO casts alignment as pushing each good response's implicit reward above a reference point and each bad one below it, with a saturating sigmoid value — no paired data needed.
+summaryZh: KTO 把对齐写成“让每个好回答的隐式奖励高过参考点、每个差回答低过参考点”，参考点取策略相对参考模型的 KL，价值用会饱和的 sigmoid；这样不需要成对数据…
 date: 2026-10-20
 lang: zh
 tags:

@@ -2,7 +2,8 @@
 title: Policy Gradient Methods for Reinforcement Learning with Function Approximation
 type: paper
 order: 2
-summary: P01 的 REINFORCE 能求出策略梯度，但它把整段的回报一股脑分给每一步，噪声大、学得慢；而当时主流的“先学价值函数、再贪心选动作”的做法，在函数近似下连收敛都保证不了。
+summary: REINFORCE yields a policy gradient but credits the whole return to every step, so it is noisy and slow; meanwhile the then-dominant value-function-then-greedy approach has no convergence guarantee under function approximation.
+summaryZh: P01 的 REINFORCE 能求出策略梯度，但它把整段的回报一股脑分给每一步，噪声大、学得慢；而当时主流的“先学价值函数、再贪心选动作”的做法，在函数近似下连收敛都保证不了。
 date: 2026-10-20
 lang: zh
 tags:
