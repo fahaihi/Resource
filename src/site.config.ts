@@ -49,9 +49,9 @@ export const site = {
    */
   giscus: {
     repo: 'fahaihi/Resource',
-    repoId: '',
+    repoId: 'R_kgDOV9pdsg',
     category: 'Announcements',
-    categoryId: '',
+    categoryId: 'DIC_kwDOV9pdss4DMEcV',
   },
 
   /**
