@@ -62,7 +62,7 @@ export const site = {
    * "Allow adding visitor counts on your website" 才会显示数字。
    */
   goatcounter: {
-    code: '',
+    code: 'huisun',
     showViews: true,
   },
 } as const;
