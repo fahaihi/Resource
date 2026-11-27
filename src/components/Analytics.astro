@@ -3,8 +3,10 @@
 import { site } from '../site.config';
 const { code, showViews } = site.goatcounter;
 const host = `https://${code}.goatcounter.com`;
+// 官方 count.js（ISC 许可）放在本站 public/gc.js：gc.zgo.at 在部分网络下访问不到。
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/gc.js`;
 ---
-{code && <script is:inline data-goatcounter={`${host}/count`} async src="https://gc.zgo.at/count.js"></script>}
+{code && <script is:inline data-goatcounter={`${host}/count`} async src={src}></script>}
 {code && showViews && (
   <script is:inline define:vars={{ host }}>
     document.querySelectorAll('[data-views]').forEach(function (el) {
