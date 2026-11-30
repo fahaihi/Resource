@@ -37,7 +37,7 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
 ) : (
   <div class="post-list-wrap" data-other-en={ui.otherGroup.en} data-other-zh={ui.otherGroup.zh}>
     {canGroup && (
-      <div class="views">
+      <div class="view-switch">
         <span><T {...ui.groupBy} /></span>
         <span class="seg">
           <button class="view" type="button" data-mode="" aria-pressed="true"><T {...ui.seriesOrder} /></button>

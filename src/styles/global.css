@@ -182,8 +182,8 @@ a.topic-card:hover .tc-arrow { color: var(--bg); background: var(--accent); tran
 .chip .n { margin-left: 5px; font-size: 11px; opacity: .65; font-variant-numeric: tabular-nums; }
 
 /* 分组方式（专题页）：系列顺序 / 分类 / 年份 */
-.views { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; font-size: 13px; color: var(--hint); }
-.views .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--card); }
+.view-switch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; font-size: 13px; color: var(--hint); }
+.view-switch .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--card); }
 .view { font: 500 13px/1.5 var(--sans); padding: 4px 12px; border: 0; background: none; color: var(--muted); cursor: pointer; }
 .view + .view { border-left: 1px solid var(--rule); }
 .view:hover { color: var(--text); }

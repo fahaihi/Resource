@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 90" fill="none">
+  <!-- 模型（中间的点）外面包着一层 harness（括号和循环箭头） -->
+  <g stroke="#1e3a8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 20H18V70H30"/>
+    <path d="M62 20H74V70H62"/>
+    <path d="M34 45H52M45 37L53 45L45 53" stroke="#3b82f6"/>
+  </g>
+  <text x="96" y="62" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="46" letter-spacing="0.5" fill="#1e3a8a">Harness</text>
+</svg>
