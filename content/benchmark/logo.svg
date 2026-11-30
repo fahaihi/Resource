@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 90" fill="none">
+  <!-- 三根高低不同的柱子加一条刻度线：评测与对比 -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 72H80" stroke="#1e3a8a" stroke-width="6"/>
+    <path d="M26 64V46M47 64V24M68 64V36" stroke="#1e3a8a" stroke-width="10"/>
+    <path d="M14 30H80" stroke="#3b82f6" stroke-width="4" stroke-dasharray="2 9"/>
+  </g>
+  <text x="102" y="62" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="46" letter-spacing="0.5" fill="#1e3a8a">Benchmark</text>
+</svg>

@@ -104,6 +104,8 @@ npm run import -- <Obsidian 库>/paper-reading qwen rl  # 只导入指定专题
 
 - 重新导入会覆盖 `content/<专题>/` 下带编号的文章和 `assets/`，所以要改内容请改 Obsidian 里的笔记再导入；`topic.md`、`logo.png` 和不带编号的文章不会被动。
 - 笔记里的"与我的研究的连接""后续行动"两节默认不公开，进度清单也不导入。要调整，改 `scripts/import-notes.mjs` 开头的 `DROP_SECTIONS` 和 `SKIP_FILES`。
+- 某个合集公开前要改写的措辞（比如去掉"内部"字样），写在该合集的 `replacements` 里，每条是 `[原文, 改成]`。
+- 正文里的美元金额（`$7,200 not $6,000`）导入时会自动转义，避免成对的 `$` 被当成公式。
 - 新增一个合集：在脚本开头的 `COLLECTIONS` 里加一项，并先建好对应的 `content/<专题>/topic.md`。
 - 中文摘要自动取“一句话结论”提示框的第一句（带公式时改用“快速导读”里“问题”一段的第一句），显示在列表、搜索结果和分享卡片里。
 - 英文摘要在 `scripts/summaries-en.json` 里，按“专题/编号”一条，英文界面显示它。新增笔记或某篇的中文摘要变了，导入结束时会列出需要补英文的编号；没补的那几篇英文界面照旧显示中文摘要。总览报告（编号 00）的摘要写在 `COLLECTIONS` 的 `overviewSummaries` 里。

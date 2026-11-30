@@ -67,6 +67,34 @@ const COLLECTIONS = [
     overviews: { '00': 'RSI Surveys: Evolution and Comparison' },
     overviewSummaries: { '00': '7 篇递归自我改进综述的横向比较：统一术语、演进时间线、对比矩阵、评测可比性审计，以及一致、冲突与证据缺口。' },
   },
+  {
+    topic: 'benchmark',
+    folder: 'Benchmark专题',
+    type: 'paper',
+    overviews: { '00': 'LLM Benchmarks: Overview and Comparison' },
+    overviewSummaries: { '00': 'Benchmark 专题 56 篇的总览：按十类分组逐篇记录每个基准测什么、现在被打到多少分、有哪些已知问题，并按类别给出跨篇总结。' },
+    replacements: [         // 公开前改写的措辞：[原文, 改成]，逐条在正文里做文字替换
+      ['一张内部模型评测总表', '一张模型评测总表'],
+      ['进度见 进度清单。', ''],
+      ['内部跑这四列时', '自己跑这四列时'],
+      ['内部评测很可能', '总表的评测很可能'],
+      ['内部总表列名', '总表列名'],
+      ['如果内部脚本', '如果评测脚本'],
+      ['如果内部评测机器更快', '如果评测机器更快'],
+      ['如果内部用的不是', '如果总表用的不是'],
+      ['同一套内部工具和框架', '同一套工具和框架'],
+      ['内部评测如果能控制工具', '自己评测时如果能控制工具'],
+      ['应当是内部自己跑的', '应当是制表方自己跑的'],
+      ['内部不可能大量重复测', '也不可能大量重复测'],
+      ['内部自测和官网不能混排', '自测和官网不能混排'],
+      ['内部只能跑公开 300 题', '自己跑只能用公开 300 题'],
+      ['内部自测只能用公开的 300 题', '自测只能用公开的 300 题'],
+      ['内部如果换了别的判分模型', '如果换了别的判分模型'],
+      ['内部沙箱如果断网', '沙箱如果断网'],
+      ['内部自己跑的只可能是公开题', '自己跑的只可能是公开题'],
+      ['内部如果自己跑', '如果自己跑'],
+    ],
+  },
 ];
 
 /**
@@ -158,6 +186,24 @@ const convertWikilinks = (body, selfTopic) =>
     const href = hit.topic === selfTopic ? `../${hit.slug}/` : `../../${hit.topic}/${hit.slug}/`;
     return `[${text}](${href})`;
   });
+
+/**
+ * 美元金额（"$7,200 not $6,000"）里成对的 $ 会被当成公式定界符，这里给它们加上反斜杠。
+ * 只处理"$ 后面紧跟数字、到下一个 $ 之前没有任何公式写法"的情况，真正的公式不动。
+ */
+const escapeCurrency = (body) => {
+  let inFence = false;
+  return body.split('\n').map((line) => {
+    if (/^(?:> ?)*\s*(```|~~~)/.test(line)) inFence = !inFence;
+    if (inFence || !line.includes('$')) return line;
+    return line.replace(/(?<![\\$\w])\$(?=\d)([^$\n]*)/g, (all, rest, at, whole) => {
+      const closed = whole[at + all.length] === '$';
+      const mathy = /[\\^_=+<>{}|]/.test(rest);
+      const prose = /[一-鿿　，。；、"”]|[A-Za-z]{3,}|\s$/.test(rest);
+      return !mathy && (!closed || prose) ? `\\$${rest}` : all;
+    });
+  }).join('\n');
+};
 
 /** 去掉 DROP_SECTIONS 里的二级章节（到下一个二级标题为止）。 */
 const dropSections = (body) => {
@@ -251,7 +297,7 @@ const buildFrontmatter = (data, note, col, body) => {
   if (data.updated && String(data.updated).slice(0, 10) !== date) fm.updated = String(data.updated).slice(0, 10);
   fm.lang = 'zh';
   // 分类标签：取 zotero/<合集>/<分类> 里与本合集同名的那一个
-  const prefix = `zotero/${col.folder.replace(/专项$/, '')}/`;
+  const prefix = `zotero/${col.folder.replace(/专[项题]$/, '')}/`;
   fm.tags = (data.tags ?? []).filter((t) => typeof t === 'string' && t.startsWith(prefix)).map((t) => t.slice(prefix.length));
   if (!note.isOverview) {
     const url = isUrl(data.source) ? data.source : data.arxiv ? `https://arxiv.org/abs/${data.arxiv}` : undefined;
@@ -294,6 +340,8 @@ for (const { col, src, notes } of selected) {
     let body = stripH1(rawBody);
     body = dropSections(body);
     body = convertWikilinks(body, col.topic);
+    for (const [from, to] of col.replacements ?? []) body = body.split(from).join(to);
+    body = escapeCurrency(body);
     // 图片：记下要转换的文件，并把链接改成 .webp
     body = body.replace(/(!\[[^\]]*\]\()(<?)([^)>\s]+\.(?:png|jpe?g))(>?)/gi, (all, pre, lt, p, gt) => {
       if (/^https?:/.test(p)) return all;

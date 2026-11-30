@@ -478,5 +478,233 @@
  "rsi/07": {
   "zh": "论文把 open-endedness 定义为\"观察者眼中产物序列同时满足 novelty（固定历史下越往后越难预测）与 learnability（历史越长越好预测）\"…",
   "en": "Defines open-endedness as a sequence of artifacts that an observer finds both novel (harder to predict further out given a fixed history) and learnable (easier to predict given a longer history)."
+ },
+ "benchmark/00": {
+  "zh": "Benchmark 专题 56 篇的总览：按十类分组逐篇记录每个基准测什么、现在被打到多少分、有哪些已知问题，并按类别给出跨篇总结。",
+  "en": "Overview of the 56-benchmark series: ten categories, with a per-benchmark record of what it measures, where scores stand today and its known problems, plus cross-benchmark takeaways for each category."
+ },
+ "benchmark/01": {
+  "zh": "MathArena 的价值不在某一套题，而在\"比赛刚结束就测\"这个时间差；评测总表里的 AIME25、HMMT Feb 2025 两列对现在的模型已经没有这个时间差…",
+  "en": "MathArena's value lies not in any one problem set but in testing right after a competition ends; for the AIME25 and HMMT Feb 2025 columns that time gap no longer exists for current models…"
+ },
+ "benchmark/02": {
+  "zh": "这篇论文的主张是\"基准会过期，要靠持续换题的平台\"，它自己的数据就是证明：Apex 发布 9 个月后被宣布不再续作，ArXivMath 发布 7 个月后被迫整体加难…",
+  "en": "The paper argues that benchmarks expire and need a platform that keeps swapping in new problems, and its own data prove it: Apex was retired 9 months after release and ArXivMath had to be made harder after 7…"
+ },
+ "benchmark/03": {
+  "zh": "这篇论文给出了目前最常被引用的奥赛级证明题基准，证明题这一半有区分度、判分认真；短答案题这一半到 2026 年底已被打到 90% 上下，加上答案表本身有约 2% 的错…",
+  "en": "The most-cited olympiad-level proof benchmark: the proof half still discriminates and is graded carefully, while the short-answer half is near 90% by late 2026 and its answer key has about 2% errors…"
+ },
+ "benchmark/04": {
+  "zh": "GPQA 的价值在于它的造题流程和\"专家—外行差距\"这个难度定义；作为一个排名用的分数，Diamond 集在 2026 年已经到顶…",
+  "en": "GPQA's value is its question-writing pipeline and its expert-versus-non-expert definition of difficulty; as a ranking score, the Diamond set hit its ceiling in 2026…"
+ },
+ "benchmark/05": {
+  "zh": "MMLU-Pro 用\"筛掉简单题、补计算题、选项扩到 10 个\"把 MMLU 的寿命延长了大约两年，现在头部又挤在 87%–92%；它题量大、抽样误差小，适合看学科短板…",
+  "en": "MMLU-Pro extended MMLU's life by about two years by filtering easy questions, adding computation and widening to 10 options; top models now cluster at 87–92%, but its size makes it good for spotting subject-level weaknesses…"
+ },
+ "benchmark/06": {
+  "zh": "MMLU-Redux 最有用的是它给出的那份逐题标签和\"错误集中在少数科目\"这个事实；它本身不是一把新尺子，论文也没规定怎么用它打分…",
+  "en": "What MMLU-Redux really offers is per-question error labels and the fact that errors concentrate in a few subjects; it is not a new yardstick, and the paper never specifies how to score with it…"
+ },
+ "benchmark/07": {
+  "zh": "HLE 用\"模型答对就不收\"的办法造出了一套开局只有个位数的题，两年不到头部已到 60%–75%；现在读它的分数…",
+  "en": "HLE kept only questions that models got wrong, so scores started in single digits; within two years the top is at 60–75%, and reading its scores today…"
+ },
+ "benchmark/08": {
+  "zh": "这篇论文的主要贡献是把“答错要扣分”做成了一个被广泛引用的榜单指标；它的题库质量和判分可靠性都缺少独立证据，读分数时要同时看准确率、答错占比和题量带来的误差，不能只看一个总分。",
+  "en": "The paper's main contribution is turning \"wrong answers cost points\" into a widely cited leaderboard metric; question quality and grading reliability lack independent evidence, so read accuracy, error rate and sample-size error together rather than one total."
+ },
+ "benchmark/09": {
+  "zh": "CritPt 的题目质量和判分设计在科学类基准里是最扎实的一档，但\"能撑很久\"的预测只撑了一年多：同一批 70 道题，按论文的无工具协议今天最高约 36%…",
+  "en": "CritPt has some of the most solid questions and grading among science benchmarks, but its prediction of lasting a long time held for just over a year: on the same 70 problems, the best no-tool score is now about 36%…"
+ },
+ "benchmark/10": {
+  "zh": "SciCode 的设计思路（科研代码、拆步、执行判分）是科学类里和代码方向最贴近的，但它的测试用例质量撑不起后来两年的使用强度：官方榜停在 2025 年 2 月…",
+  "en": "SciCode's design (research code, step decomposition, execution-based grading) is the closest of the science benchmarks to coding work, but its test cases have not held up to two years of heavy use: the official leaderboard stopped in February 2025…"
+ },
+ "benchmark/11": {
+  "zh": "这是科学类八个基准里唯一按\"智能体在终端里干活\"来考的，任务质量管理比 SciCode 严得多，但它是一把还在变的尺子：0.1 版固定 70 题，仓库里已经有 96 题…",
+  "en": "The only one of the eight science benchmarks that tests an agent working in a terminal, with much stricter task quality control than SciCode, but it is still a moving yardstick: v0.1 fixes 70 tasks while the repo already has 96…"
+ },
+ "benchmark/12": {
+  "zh": "AdvancedIF 把指令遵循的评测从\"脚本数逗号\"推进到\"人写细则、模型判分\"，题目贴近真实对话；但它的分数建立在一个与人类只有七成一致的判分模型和\"全对才得分\"的规则上…",
+  "en": "AdvancedIF moves instruction-following evaluation from scripted checks to human-written rubrics judged by a model, with realistic conversations; but its scores rest on a judge that agrees with humans only about 70% of the time and an all-or-nothing rule…"
+ },
+ "benchmark/13": {
+  "zh": "IFBench 证明了一件事：IFEval 的高分很大一部分是对着 25 个模板练出来的。",
+  "en": "IFBench shows one thing: a large share of high IFEval scores comes from training against its 25 templates."
+ },
+ "benchmark/14": {
+  "zh": "IFEval 的价值在于把\"指令遵循\"变成了不需要裁判的自动评测，这个思路影响了后面所有同类工作；作为一列分数，它今天只能当及格线，95 分以上的差别既在抽样误差内…",
+  "en": "IFEval's value is that it made instruction following automatically checkable without a judge, shaping all later work; as a score it is now only a pass line, and differences above 95 are within sampling error…"
+ },
+ "benchmark/15": {
+  "zh": "MultiChallenge 的\"每题一个是非题、裁判只看最终回复\"是个好用的判分设计，四类难点也选得准；但它是一个对着特定模型筛出来的 273 题小集…",
+  "en": "MultiChallenge's design of one yes/no question per item, judged on the final reply only, works well and its four challenge types are well chosen; but it is a small 273-item set filtered against specific models…"
+ },
+ "benchmark/16": {
+  "zh": "MT-Bench-101 留下的东西是 13 个任务的分类法和\"每轮打分取最低\"的汇总方式；作为一列分数，它量的是\"在别人写好的理想历史上接一句话\"的能力，现在已经饱和…",
+  "en": "What MT-Bench-101 leaves behind is a 13-task taxonomy and the min-over-turns aggregation; as a score it measures continuing an ideal, pre-written history, and it is now saturated…"
+ },
+ "benchmark/17": {
+  "zh": "LongMemEval 把\"长期记忆\"拆成五种能力并配了可调长度的历史，题目是人工把关的，设计扎实；但它的 S 档如今任何头部模型的上下文都装得下…",
+  "en": "LongMemEval splits long-term memory into five abilities with adjustable history length and human-checked questions, a solid design; but its S setting now fits inside any top model's context window…"
+ },
+ "benchmark/18": {
+  "zh": "MMMLU 的价值在于\"同一批题、14 种语言、人工翻译\"，适合看一个模型在各语言之间的落差；作为绝对分数，高资源语言已经贴近底本自身的噪声上限…",
+  "en": "MMMLU's value is the same questions in 14 human-translated languages, good for seeing a model's gap across languages; as an absolute score, high-resource languages are already near the noise ceiling of the source set…"
+ },
+ "benchmark/19": {
+  "zh": "MMLU-ProX 是目前语言最多、难度还没饱和的平行知识题，适合看\"同一个模型换语言掉多少\"；但它是机翻加抽检，绝对分数对提示、抽取规则和输出上限很敏感…",
+  "en": "MMLU-ProX is the unsaturated parallel knowledge benchmark with the most languages, good for measuring how much a model drops when the language changes; but it is machine-translated with spot checks, and absolute scores are sensitive to prompts, answer extraction and output limits…"
+ },
+ "benchmark/20": {
+  "zh": "INCLUDE 是目前少数“不靠翻译”的多语言知识基准，价值在于题目来源，而不在于它的地区标签或跨语言排名；用它的总分可以，但要写清楚子集、抽样比例和判分方式…",
+  "en": "INCLUDE is one of the few multilingual knowledge benchmarks not built by translation; its value is where the questions come from, not its regional labels or cross-language rankings. The total score is usable if the subset, sampling rate and grading are stated…"
+ },
+ "benchmark/21": {
+  "zh": "MGSM 是一个很小、很早、已经被做满的多语言算术基准，它今天的用处是做回归检查（某种语言有没有明显掉分），不适合再用来给头部模型排名；总表里这一列相差 2 分以内的数字不要解读。",
+  "en": "MGSM is a small, early and now saturated multilingual arithmetic benchmark; today it is useful as a regression check for a language dropping, not for ranking top models, and differences within 2 points should not be interpreted."
+ },
+ "benchmark/22": {
+  "zh": "MaXIFE 把指令遵循评测扩到了 23 种语言，题目平行、判分自动，这是它的用处；但它的规则判分器写得很死，译文和数据也有没修的错…",
+  "en": "MaXIFE extends instruction-following evaluation to 23 languages with parallel items and automatic grading, which is its use; but its rule-based checker is rigid and the translations and data contain unfixed errors…"
+ },
+ "benchmark/23": {
+  "zh": "WMT24++ 是一份质量不错、覆盖 55 种语言的平行翻译测试集，数据本身可以放心用；但它的“分数”完全取决于用哪个自动指标、哪个子集、拿哪份译文当参考，这三样现在各家都不一样…",
+  "en": "WMT24++ is a good-quality parallel translation test set covering 55 languages, and the data can be trusted; but its score depends entirely on which automatic metric, subset and reference translation are used, and these now differ across labs…"
+ },
+ "benchmark/24": {
+  "zh": "Arena-Hard 的贡献是“怎么从真实提问里自动筛出有区分度的题”这套方法和三个衡量基准质量的指标；它的分数本身是“某个裁判眼里对某个基线的加权胜率”，换裁判、换基线…",
+  "en": "Arena-Hard contributes a method for automatically selecting discriminative prompts from real queries and three measures of benchmark quality; the score itself is a weighted win rate against one baseline in one judge's eyes, and changing the judge or baseline…"
+ },
+ "benchmark/25": {
+  "zh": "Creative Writing v3 是一个“裁判模型眼里谁写得好”的相对排名，适合看大致梯队和读样文，不适合拿某个具体分数做跨时间、跨来源的比较。",
+  "en": "Creative Writing v3 is a relative ranking of who writes well in the eyes of judge models; it is fine for rough tiers and for reading samples, not for comparing a specific score across time or sources."
+ },
+ "benchmark/26": {
+  "zh": "SimpleQA Verified 是 SimpleQA 的一个更干净、更小的子集，测的是模型凭记忆答冷门事实的能力；差 5 分以上可以信，差 3 分以内不要解读。",
+  "en": "SimpleQA Verified is a cleaner, smaller subset of SimpleQA that tests recall of obscure facts from memory; differences above 5 points can be trusted, and those within 3 should not be interpreted."
+ },
+ "benchmark/27": {
+  "zh": "CoSER 的数据集比它的评测更有价值；CoSER 分数只能在“同一个裁判、同一批次”里比高低，换了裁判连名次都会翻。",
+  "en": "CoSER's dataset is worth more than its evaluation; CoSER scores can only be compared within the same judge and the same batch, and changing the judge can flip even the ranking."
+ },
+ "benchmark/28": {
+  "zh": "RoleBench 是一份早期的角色扮演合成训练数据，评测部分只是顺带的；它的分数只能在同一套脚本、同一批模型里比，而且奖励的是“学过同类数据”，不是角色扮演能力本身。",
+  "en": "RoleBench is an early synthetic role-play training set whose evaluation is a by-product; its scores are comparable only within the same scripts and models, and they reward having trained on similar data rather than role-play ability itself."
+ },
+ "benchmark/29": {
+  "zh": "AA-LCR 是一份小而实用的“10 万 token 多文档算数题”，2025 年能拉开模型差距，现在头部已经饱和；读它的分数先问是哪一版，差 7 分以内不要解读。",
+  "en": "AA-LCR is a small, practical set of 100K-token multi-document reasoning questions that separated models in 2025 and is now saturated at the top; ask which version a score comes from, and do not interpret gaps within 7 points."
+ },
+ "benchmark/30": {
+  "zh": "LongBench v2 是目前题材最宽、判分最干净的长上下文选择题库，但只有 503 题，分数极度依赖“截断到多长”这个设置；差 5 分以内不要解读…",
+  "en": "LongBench v2 is the long-context multiple-choice set with the widest coverage and cleanest grading, but it has only 503 questions and scores depend heavily on the truncation length; do not interpret gaps within 5 points…"
+ },
+ "benchmark/31": {
+  "zh": "GDP.pdf 是一份小而刁钻的“读专业 PDF、按清单交付”的题库，题目是照着前沿模型的错处挑的；它的分数先取决于谁跑的、怎么喂的 PDF、谁当裁判，其次才是模型…",
+  "en": "GDP.pdf is a small, tricky set of tasks that require reading professional PDFs and delivering against a checklist, chosen where frontier models fail; its score depends first on who ran it, how the PDFs were fed in and who judged, and only then on the model…"
+ },
+ "benchmark/32": {
+  "zh": "MRCR 用“在一堆长得很像的文章里数出第 N 篇并背出来”这一个动作测长上下文，题目便宜、可以无限加长；但 128K 这一档已经接近做满…",
+  "en": "MRCR tests long context with one action: find the N-th of many near-identical passages and reproduce it; items are cheap and can be lengthened without limit, but the 128K bucket is nearly maxed out…"
+ },
+ "benchmark/33": {
+  "zh": "GraphWalks 是一道便宜、答案可以用程序核对的长上下文题，128K 以内的 BFS 已经做满；它的主要问题不在题目本身，而在“同一个名字下面有好几个版本”…",
+  "en": "GraphWalks is a cheap long-context task whose answers can be checked by program, and BFS within 128K is solved; its main problem is not the task but that several versions share the same name…"
+ },
+ "benchmark/34": {
+  "zh": "RULER 是一把便宜的尺子，量的是“128K 以内捞针、追链、数词会不会随长度掉分”；到 2026 年这一段头部模型都在 95 分上下，尺子本身的读数上限也就在这里。",
+  "en": "RULER is a cheap yardstick for whether retrieval, chain-following and counting degrade with length up to 128K; by 2026 top models sit around 95 here, which is also about where the yardstick itself tops out."
+ },
+ "benchmark/35": {
+  "zh": "SWE-Bench Pro 原版把“改代码基准应该更大更难”这件事做对了，但题目描述和隐藏测试之间的缝、镜像里留着的未来提交、能联网的沙箱…",
+  "en": "The original SWE-Bench Pro was right that coding benchmarks should be larger and harder, but gaps between task descriptions and hidden tests, future commits left in the images and sandboxes with network access…"
+ },
+ "benchmark/36": {
+  "zh": "DeepSWE 把“原创题目、大补丁、行为测试”这条路线做成了一个能把前沿模型拉开差距的基准，题目设计值得借鉴；但它的判分器在 v1.1 上被独立审查查出两个方向的漏洞…",
+  "en": "DeepSWE turns original tasks, large patches and behavioural tests into a benchmark that separates frontier models, and its task design is worth borrowing; but an independent audit of v1.1 found flaws in its grader in both directions…"
+ },
+ "benchmark/37": {
+  "zh": "SWE-Atlas QnA 量的是\"把一个大项目跑起来、看清它运行时到底怎么回事、再写成一份完整说明\"的能力，题目本身有分量；但它的分数是\"裁判模型读答案、逐条对清单\"读出来的…",
+  "en": "SWE-Atlas QnA measures getting a large project running, understanding its runtime behaviour and writing it up completely, and the tasks are substantial; but its scores come from a judge model checking answers against a rubric…"
+ },
+ "benchmark/38": {
+  "zh": "Terminal-Bench 2.0 把\"在终端里把一件事做成\"变成了一套可重复的评测，题目种类和难度都够分量；但它的分数同时取决于模型、脚手架、机器资源和外部网站还在不在…",
+  "en": "Terminal-Bench 2.0 makes \"getting something done in a terminal\" a repeatable evaluation with varied, hard tasks; but its score depends at once on the model, the harness, machine resources and whether external sites still exist…"
+ },
+ "benchmark/39": {
+  "zh": "这篇论文是 Terminal-Bench 2.1 的\"修订说明书\"，最有用的两个结论是\"基准要像软件一样发版本、留变更记录\"和\"时限等资源预算是测量定义的一部分\"…",
+  "en": "This paper is the change log for Terminal-Bench 2.1; its two most useful conclusions are that benchmarks should be versioned and documented like software, and that time limits and other resource budgets are part of the measurement definition…"
+ },
+ "benchmark/40": {
+  "zh": "这篇论文把\"按题目发布日期切时间窗\"变成了代码评测的常规做法，方法本身站得住；但总表里的 LCB V6 现在是一份 2025 年 4 月封存的静态题集，官方榜单最高 87.3…",
+  "en": "The paper made date-windowed evaluation standard practice for code benchmarks, and the method holds up; but LCB v6 is now a static set frozen in April 2025, with the official leaderboard topping out at 87.3…"
+ },
+ "benchmark/41": {
+  "zh": "OJBench 用现成的高难度竞赛题和官方测试数据，做出了一个在 2025 年确实能拉开差距的题集；但它是一份不再变动的公开题集，官方榜单一年半里只更新过一次…",
+  "en": "OJBench uses existing hard competition problems with official test data and did separate models in 2025; but it is a public set that no longer changes, and its official leaderboard was updated only once in a year and a half…"
+ },
+ "benchmark/42": {
+  "zh": "ArtifactsBench 把\"代码渲染出来好不好\"变成了一个可以自动打的分，题量大、覆盖面广；但这个分数是一个多模态模型读着代码和三张静态截图给出的印象分，换裁判版本就漂移…",
+  "en": "ArtifactsBench turns \"does the rendered code look and work well\" into an automatic score with large, broad coverage; but the score is a multimodal model's impression from the code and three static screenshots, and it drifts when the judge version changes…"
+ },
+ "benchmark/43": {
+  "zh": "BrowseComp 用\"倒着出题\"的办法造出了一批在 2025 年确实很难的搜索题，但它把搜索系统完全留给使用者自己搭，题目又放在公开网络上…",
+  "en": "BrowseComp wrote questions backwards from answers to build search tasks that were truly hard in 2025, but it leaves the search system entirely to the user and its questions sit on the public web…"
+ },
+ "benchmark/44": {
+  "zh": "WideSearch 把\"大批量、零差错地收集信息\"单独拿出来量，任务形式和三层指标设计得清楚；但它的搜索工具没有公开，标准答案表公开可下载，官方榜单停在论文那一版…",
+  "en": "WideSearch isolates large-scale, zero-error information gathering, with a clear task format and three-level metrics; but its search tools are not public, the answer tables can be downloaded, and the official leaderboard stopped at the paper's version…"
+ },
+ "benchmark/45": {
+  "zh": "DeepSearchQA 把\"名单要找全、不能多报\"变成了可以打分的东西，四分类的判法也比单个准确率信息多；但它只规定了题和判分提示词，不规定搜索环境…",
+  "en": "DeepSearchQA makes \"find the complete list without over-reporting\" gradable, and its four-way verdict is more informative than a single accuracy; but it specifies only the questions and the judge prompt, not the search environment…"
+ },
+ "benchmark/46": {
+  "zh": "DeepResearch Bench II 把长报告评测从\"模型凭感觉打分\"改成了\"逐条核对九千多个具体事实和论点\"，判分因此可查可验；代价是每道题只认一篇源文章的内容…",
+  "en": "DeepResearch Bench II replaces impression-based grading of long reports with item-by-item checks of over nine thousand facts and claims, making grading auditable; the cost is that each task only credits content from one source article…"
+ },
+ "benchmark/47": {
+  "zh": "WebArena Verified 把一个老基准的判分从\"看着像对\"改成了\"请求发对了、JSON 填对了才算对\"，方向是对的，数据和工具也确实能用…",
+  "en": "WebArena Verified changes an old benchmark's grading from \"looks right\" to \"the right request was sent and the JSON is filled in correctly\", which is the right direction, and the data and tools do work…"
+ },
+ "benchmark/48": {
+  "zh": "τ-Knowledge 考的是\"自己翻文档找规定、找工具、再照着办完事\"，这件事现在最强的模型在标准设置下也只能做对一半多一点（官方榜 55.2）；但它只有 97 道题…",
+  "en": "τ-Knowledge tests finding rules and tools in documents and then completing the task accordingly; the best models manage just over half under the standard setting (55.2 on the official leaderboard), but it has only 97 tasks…"
+ },
+ "benchmark/49": {
+  "zh": "AutomationBench 把\"办公自动化做没做成\"变成了一组可以用程序检查的最终状态，这个判法干净、便宜、值得学；但它的分数尺子握在出题方手里而且一直在动…",
+  "en": "AutomationBench turns \"was the office automation actually done\" into programmatically checkable end states, a clean and cheap approach worth learning from; but the scoring yardstick is held by the task author and keeps moving…"
+ },
+ "benchmark/50": {
+  "zh": "EnterpriseOps-Gym 把\"连续改数据库、同时守规矩\"的办公任务做成了能用程序判分的环境，\"给人写的计划能涨二三十点\"这个实验很有说服力；但它的检查是手写 SQL…",
+  "en": "EnterpriseOps-Gym builds program-graded environments for office tasks that modify databases while obeying policies, and the experiment where human-written plans add 20–30 points is convincing; but its checks are hand-written SQL…"
+ },
+ "benchmark/51": {
+  "zh": "这是一个查过程、不只看结果的通用智能体基准，设计思路清楚，通用题的分数也还没到顶；但读分数时要先分清是哪一组题、哪一个指标，而且论文、代码、榜单三处有几项对不上。",
+  "en": "A general agent benchmark that audits the process, not just the result, with a clear design and general-task scores not yet at ceiling; but first work out which task group and metric a score refers to, and the paper, code and leaderboard disagree in several places."
+ },
+ "benchmark/52": {
+  "zh": "这是通义千问团队开发 Qwen3.6-Plus 时的内部评测，开源后成了一份 100 题的 OpenClaw 基准；数据和代码都能读到，但没有论文、榜单不再更新…",
+  "en": "This was the Qwen team's internal evaluation while developing Qwen3.6-Plus, later open-sourced as a 100-task OpenClaw benchmark; data and code are readable, but there is no paper and the leaderboard is no longer updated…"
+ },
+ "benchmark/53": {
+  "zh": "这是上海人工智能实验室做的一个 60 题的 OpenClaw 长任务基准，现在还在维护，官方榜单最高 67.2%；数据公开得很彻底，但题目少、每题只跑一次…",
+  "en": "A 60-task OpenClaw long-horizon benchmark from Shanghai AI Laboratory, still maintained, with a top official score of 67.2%; the data are thoroughly public, but there are few tasks and each is run only once…"
+ },
+ "benchmark/54": {
+  "zh": "这是人民大学和几家做表格智能体的公司合出的财务表格基准，还在维护，官方榜单最高 54.51%（一个产品级智能体），离饱和很远；但「整题全对」这个指标对判分细节极其敏感…",
+  "en": "A financial spreadsheet benchmark from Renmin University and several spreadsheet-agent companies, still maintained, with a top official score of 54.51% (a product-level agent) and far from saturated; but the all-correct metric is extremely sensitive to grading details…"
+ },
+ "benchmark/55": {
+  "zh": "这是法律科技公司 Harvey 开源的法律长任务基准，还在活跃维护，官方自己不设榜；all-pass 远没饱和，逐条通过率已经接近封顶。",
+  "en": "An open-source long-horizon legal benchmark from the legal-tech company Harvey, actively maintained with no official leaderboard; the all-pass rate is far from saturated while the per-item pass rate is already near its ceiling."
+ },
+ "benchmark/56": {
+  "zh": "这是 OpenAI 做的职业任务基准，题目质量高，但原始指标靠专家人工盲比，外人复现不了；官方榜单已关停，OpenAI 自己转去了不公开的下一代。",
+  "en": "OpenAI's benchmark of professional tasks has high-quality items, but its original metric relies on blind expert comparison that outsiders cannot reproduce; the official leaderboard is closed and OpenAI has moved to a non-public successor."
  }
 }
