@@ -50,6 +50,14 @@ const COLLECTIONS = [
     },
   },
   {
+    topic: 'kimi',
+    folder: 'Kimi专项',
+    type: 'report',
+    overviews: { '00': 'Kimi Series: Evolution and Timeline' },
+    overviewSummaries: { '00': 'Kimi 专项 16 篇的总览：一条旗舰主干加五条支线，逐篇记录核心贡献与继承关系的时间线，以及跨篇总结。' },
+    replacements: [['进度见 进度清单。', '']],
+  },
+  {
     topic: 'rl',
     folder: 'RL基础算法专项',
     type: 'paper',

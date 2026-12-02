@@ -706,5 +706,73 @@
  "benchmark/56": {
   "zh": "这是 OpenAI 做的职业任务基准，题目质量高，但原始指标靠专家人工盲比，外人复现不了；官方榜单已关停，OpenAI 自己转去了不公开的下一代。",
   "en": "OpenAI's benchmark of professional tasks has high-quality items, but its original metric relies on blind expert comparison that outsiders cannot reproduce; the official leaderboard is closed and OpenAI has moved to a non-public successor."
+ },
+ "kimi/00": {
+  "zh": "Kimi 专项 16 篇的总览：一条旗舰主干加五条支线，逐篇记录核心贡献与继承关系的时间线，以及跨篇总结。",
+  "en": "Overview of the 16-paper Kimi series: one flagship trunk plus five side lines, a timeline recording each paper's core contribution and lineage, and a cross-paper summary."
+ },
+ "kimi/01": {
+  "zh": "这是月之暗面和清华合写的 Kimi 线上推理平台的系统论文，本专项里时间最早的一篇；它的价值在架构思路和那份公开的真实请求记录，实验数字只能当方向看，不能当倍数引用。",
+  "en": "A systems paper on Kimi's production inference platform, co-written by Moonshot AI and Tsinghua and the earliest in this series; its value lies in the architectural ideas and the released trace of real requests, while the experimental numbers show direction only and should not be quoted as multipliers."
+ },
+ "kimi/02": {
+  "zh": "这是月之暗面第一份模型技术报告，也是第一份把「推理模型怎么用强化学习训出来」写成完整流程的公开报告，和 DeepSeek-R1 的论文同一天上 arXiv…",
+  "en": "Moonshot AI's first model technical report, and the first public report to write up how a reasoning model is trained with reinforcement learning as a complete pipeline; it appeared on arXiv the same day as the DeepSeek-R1 paper…"
+ },
+ "kimi/03": {
+  "zh": "MoBA 是一个不加参数、可以随时开关的块稀疏注意力，论文证明了它能让一百万词元的输入读得更快而不明显掉点；但它在论文里的实际形态是「读输入时的加速器」，不是全注意力的完整替代…",
+  "en": "MoBA is a block-sparse attention that adds no parameters and can be switched on or off at any time; the paper shows it reads million-token inputs faster without a clear loss in quality, but in practice it serves as an accelerator for reading input, not a full replacement for full attention…"
+ },
+ "kimi/04": {
+  "zh": "这篇报告把 Muon 从「小模型竞速的技巧」推进到了「可以训一个完整模型的优化器」，两处改动简单且有消融支撑；但「省一半算力」只在小规模稠密模型上被测过，大模型上的优势幅度…",
+  "en": "This report takes Muon from a small-model speedrun trick to an optimizer that can train a complete model, with two simple changes backed by ablations; but the claim of halving compute was only tested on small dense models, and the size of the advantage on large models…"
+ },
+ "kimi/05": {
+  "zh": "这是月之暗面第一份完整的开源模型技术报告，把 Moonlight、Muon、k1.5 的强化学习三样东西接成了一条从预训练到长思考的流水线，训练配方写得具体、可参照…",
+  "en": "Moonshot AI's first complete technical report for an open-source model, joining Moonlight, Muon and k1.5's reinforcement learning into one pipeline from pretraining to long thinking, with a concrete training recipe that others can follow…"
+ },
+ "kimi/06": {
+  "zh": "这篇证明了「长思考加只看编译结果的强化学习」这条路在形式化证明上走得通，不用外部搜索就把 miniF2F 推过了 80%；配方里几个防止训练崩掉的细节（格式过滤、随机丢弃负样本…",
+  "en": "This paper shows that long thinking plus reinforcement learning on compiler results alone works for formal proving, pushing miniF2F past 80% without external search; several details in the recipe that keep training from collapsing (format filtering, randomly dropping negative samples…"
+ },
+ "kimi/07": {
+  "zh": "K2 是这个专项里第一份把预训练、数据、架构、微调、强化学习、基础设施全写出来的旗舰报告，配方具体，尤其是代码方向的强化学习环境和防遗忘的做法很有参考价值；但它是一份「做了什么…",
+  "en": "K2 is the first flagship report in this series to cover pretraining, data, architecture, fine-tuning, reinforcement learning and infrastructure in full; the recipe is concrete, and the RL environments for coding and the measures against forgetting are especially useful, but it is a report of what was done…"
+ },
+ "kimi/08": {
+  "zh": "这篇把代码修复的中期训练、冷启动、强化学习三步完整走了一遍，并且用一组设计得不错的对照说明「先在单轮可验证的任务上训，再转多轮智能体」能省下大量智能体数据；但它证明的是省数据…",
+  "en": "This paper walks through all three steps for code repair — mid-training, cold start and reinforcement learning — and uses a well-designed set of controls to show that training first on single-turn verifiable tasks and then moving to multi-turn agents saves a large amount of agent data; but what it proves is data savings…"
+ },
+ "kimi/09": {
+  "zh": "这是一次少见的、在 480 亿参数和 1.4 万亿词元规模上做的同条件架构对照，它可信地说明「三层线性配一层标准注意力」可以做到质量不掉、长上下文明显更省…",
+  "en": "A rare same-condition architecture comparison at the scale of 48 billion parameters and 1.4 trillion tokens; it credibly shows that three linear layers per standard attention layer can keep quality while making long contexts markedly cheaper…"
+ },
+ "kimi/10": {
+  "zh": "这个基准把「自动配环境加写复现测试」当成一件独立的事来量，题目新、语言全、判分全自动，测出来的大图景可信：现在的模型只能配成三分之一左右，框架的影响比模型大…",
+  "en": "This benchmark measures automatic environment setup plus writing reproduction tests as a task in its own right; the problems are new, the languages are broad and scoring is fully automatic, and the big picture is credible: current models succeed on only about a third, and the framework matters more than the model…"
+ },
+ "kimi/11": {
+  "zh": "这份报告最有价值的是三个可以直接借用的做法（只更新指挥者的并行智能体训练、按「最长分支」计步的时间度量、交替加预算约束来压缩推理长度），以及一个开放权重的多模态智能体模型…",
+  "en": "The most valuable parts of this report are three practices that can be borrowed directly (parallel-agent training that updates only the orchestrator, a time metric that counts steps along the longest branch, and alternating budget constraints to shorten reasoning), plus an open-weight multimodal agent model…"
+ },
+ "kimi/12": {
+  "zh": "把残差连接从等权相加改成按层加权平均，在小模型上的收益稳定可信（五个规模每个都降约 0.02），工程上用分块把开销压到可以接受…",
+  "en": "Replacing equal-weight residual addition with a per-layer weighted average gives a stable and credible gain on small models (about 0.02 lower at each of five scales), and grouping layers into blocks keeps the engineering overhead acceptable…"
+ },
+ "kimi/13": {
+  "zh": "这篇最有价值的是一个观察和一个指标：混合注意力让「每秒产出多少缓存」降了一个量级，预填充和解码因此可以不在同一个机房；但它是一篇立场加估算性质的短文，案例数字出自公式推演…",
+  "en": "The most valuable parts of this paper are one observation and one metric: hybrid attention cuts the amount of cache produced per second by an order of magnitude, so prefill and decode no longer need to share a datacenter; but it is a short position-and-estimate paper, and the case-study numbers come from formulas…"
+ },
+ "kimi/14": {
+  "zh": "K3 是这个专项里零件最多的一篇：它证明了线性注意力混合架构、加权残差和近千个专家的稀疏网络可以一起放大到近三万亿参数并训出一个接近第一梯队的开放模型…",
+  "en": "K3 has the most parts of any paper in this series: it shows that a hybrid linear-attention architecture, weighted residuals and a sparse network of nearly a thousand experts can be scaled together to almost three trillion parameters and yield an open model close to the top tier…"
+ },
+ "kimi/15": {
+  "zh": "这篇能确认的只有一件事：同一个底座只加后训练，带工具的智能体任务可以追到和三家闭源旗舰互有胜负的位置；但它没给任何方法细节，不带工具的推理和知识题仍然明显落后…",
+  "en": "Only one thing can be confirmed here: with the same base and post-training alone, tool-using agent tasks can reach a position that trades wins with three closed flagship models; but it gives no method details, and reasoning and knowledge questions without tools still lag clearly…"
+ },
+ "kimi/16": {
+  "zh": "这是一个判分可靠、题目很难的研究型基准，「Astra 在证明上遥遥领先、猜想赛道基本全零」这两点可以信；但综合分里第三名到第八名的次序不稳，它依赖重复次数…",
+  "en": "A research-level benchmark with reliable scoring and very hard problems; two findings can be trusted — Astra is far ahead on proofs, and the conjecture track is almost all zeros — but the order from third to eighth place in the overall score is unstable, since it depends on the number of repeats…"
  }
 }
