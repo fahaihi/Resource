@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 90" fill="none">
+  <!-- 一段代码（尖括号）外面套着一个回到自身的循环箭头 -->
+  <g stroke="#1e3a8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 33A28 28 0 1 0 72 52" stroke="#3b82f6"/>
+    <path d="M58 30L69 34L72 22" stroke="#3b82f6"/>
+    <path d="M38 36L29 45L38 54"/>
+    <path d="M52 36L61 45L52 54"/>
+  </g>
+  <text x="96" y="62" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="44" letter-spacing="0.5" fill="#1e3a8a">Code RSI</text>
+</svg>

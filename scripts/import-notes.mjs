@@ -11,7 +11,7 @@
  *   - 笔记的 frontmatter 换成本站字段（标题、原文信息、系列编号等）
  *   - [[双链]] 换成站内链接（指向没导入的笔记时只保留文字）
  *   - 图片转成 WebP 放到 content/<专题>/assets/
- *   - 去掉 DROP_SECTIONS 里列出的章节
+ *   - 去掉 DROP_SECTIONS 里列出的章节（二级或三级标题）
  *   - 从「一句话结论」提示框取第一句作为中文摘要，英文摘要取自 scripts/summaries-en.json
  *
  * Obsidian 是源头：重新运行会覆盖 content/<专题>/ 下带编号的文章和 assets/，
@@ -74,6 +74,17 @@ const COLLECTIONS = [
     type: 'paper',
     overviews: { '00': 'RSI Surveys: Evolution and Comparison' },
     overviewSummaries: { '00': '7 篇递归自我改进综述的横向比较：统一术语、演进时间线、对比矩阵、评测可比性审计，以及一致、冲突与证据缺口。' },
+  },
+  {
+    topic: 'code-rsi',
+    folder: 'Code-RSI专题',
+    type: 'paper',
+    overviews: { '00': 'Code RSI: Evolution and Timeline' },
+    overviewSummaries: { '00': 'Code RSI 专题 38 篇的总览：按改权重的 Reasoning 线和改 harness 的 Agent 线分组，逐篇记录核心贡献与继承关系的时间线，以及跨篇总结。' },
+    replacements: [
+      ['进度见 进度清单。', ''],
+      ['### 3.10 没有答案的问题', '### 3.9 没有答案的问题'],   // 3.9「与我的研究的连接」不公开，后一节顺延
+    ],
   },
   {
     topic: 'benchmark',
@@ -139,7 +150,7 @@ const NOTE_RE = /^\d{4}-\d{2}-\d{2}-(\d{2}[a-z]?)-(.+)\.md$/;
 const GENERATED_RE = /^\d{2}[a-z]?-.+\.md$/;
 
 const slugify = (s) => {
-  const words = s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  const words = s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
   let out = '';
   for (const w of words) {
     if (out && (out + '-' + w).length > 56) break;
@@ -213,14 +224,15 @@ const escapeCurrency = (body) => {
   }).join('\n');
 };
 
-/** 去掉 DROP_SECTIONS 里的二级章节（到下一个二级标题为止）。 */
+/** 去掉 DROP_SECTIONS 里的章节（二级或三级标题，到下一个同级或更高级的标题为止）。 */
 const dropSections = (body) => {
   const out = [];
-  let dropping = false, inFence = false;
+  let dropLevel = 0, inFence = false;
   for (const line of body.split('\n')) {
     if (/^(```|~~~)/.test(line)) inFence = !inFence;
-    if (!inFence && /^## /.test(line)) dropping = DROP_SECTIONS.some((s) => line.includes(s));
-    if (!dropping) out.push(line);
+    const level = inFence ? 0 : (line.match(/^(#{2,3}) /)?.[1].length ?? 0);
+    if (level && (!dropLevel || level <= dropLevel)) dropLevel = DROP_SECTIONS.some((s) => line.includes(s)) ? level : 0;
+    if (!dropLevel) out.push(line);
   }
   return out.join('\n');
 };

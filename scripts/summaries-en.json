@@ -774,5 +774,161 @@
  "kimi/16": {
   "zh": "这是一个判分可靠、题目很难的研究型基准，「Astra 在证明上遥遥领先、猜想赛道基本全零」这两点可以信；但综合分里第三名到第八名的次序不稳，它依赖重复次数…",
   "en": "A research-level benchmark with reliable scoring and very hard problems; two findings can be trusted — Astra is far ahead on proofs, and the conjecture track is almost all zeros — but the order from third to eighth place in the overall score is unstable, since it depends on the number of repeats…"
+ },
+ "code-rsi/00": {
+  "zh": "Code RSI 专题 38 篇的总览：按改权重的 Reasoning 线和改 harness 的 Agent 线分组，逐篇记录核心贡献与继承关系的时间线，以及跨篇总结。",
+  "en": "Overview of the 38-paper Code RSI series: grouped into the reasoning line that changes weights and the agent line that changes the harness, with a timeline recording each paper's core contribution and lineage, and a cross-paper summary."
+ },
+ "code-rsi/01": {
+  "zh": "这篇立住的是一个存在性结论：足够强的模型能写出调用自己、并能改进自己的搜索代码；它没有立住「循环会一直涨」，手里只有 4 轮、1 个任务的曲线…",
+  "en": "This paper establishes an existence result: a strong enough model can write search code that calls itself and improves itself; it does not establish that the loop keeps climbing, since all it has is a curve over 4 rounds on 1 task…"
+ },
+ "code-rsi/02": {
+  "zh": "这篇立住的是「让模型用代码写新的智能体结构，再按分数存档、反复参考」这条路能跑通，并且在数学和阅读理解上能搜到明显强于几种手写结构的方案…",
+  "en": "What this paper establishes: having the model write new agent structures as code, then archiving them by score and reusing them as references, is a workable path, and on math and reading comprehension it finds designs clearly stronger than several hand-written ones…"
+ },
+ "code-rsi/03": {
+  "zh": "这篇立住的是一个工程上的存在性结论：智能体可以在运行时读到并改写自己的全部代码，包括做改进的那一段，而且多数时候不会把自己改崩；它没有立住「改进能力越改越强」…",
+  "en": "This paper establishes an engineering existence result: an agent can read and rewrite all of its own code at runtime, including the part that does the improving, and most of the time it does not break itself; it does not establish that the ability to improve gets stronger with each rewrite…"
+ },
+ "code-rsi/04": {
+  "zh": "这篇立住的是一个干净的理论框架：不靠外部反馈的自我改进，能做到的事情是把「多采样再挑」的计算提前摊到训练里，上限是模型自己最认可的那个回答…",
+  "en": "This paper establishes a clean theoretical framework: self-improvement without external feedback amounts to moving the computation of sampling many answers and picking one into training, and its ceiling is the answer the model itself rates highest…"
+ },
+ "code-rsi/05": {
+  "zh": "这篇立住的是：用「自己写的代码在自己写的测试上跑通」当过滤条件，做一轮监督微调加 DPO，能让一个 8B 模型在写代码和预测测试输出上都明显变好；它没有立住「循环」：第二…",
+  "en": "What this paper establishes: using \"my own code passes my own tests\" as a filter for one round of supervised fine-tuning plus DPO makes an 8B model clearly better at both writing code and predicting test outputs; it does not establish a loop: the second…"
+ },
+ "code-rsi/06": {
+  "zh": "这篇立住的是：不搭执行环境，只用「和人写的补丁像不像」当奖励，就能把一个 70B 开源模型训到能在真实仓库修 bug 的水平，并且比同一批数据上的监督微调高约 5 个点…",
+  "en": "What this paper establishes: without building an execution environment, a reward based only on similarity to the human-written patch can train a 70B open model to fix bugs in real repositories, about 5 points above supervised fine-tuning on the same data…"
+ },
+ "code-rsi/07": {
+  "zh": "这篇立住的是：一个编码智能体确实能动手改自己的工具和提示词，并在同一批题上把分数改上去；它没有立住的是「自我指涉带来复利」…",
+  "en": "What this paper establishes: a coding agent really can edit its own tools and prompts and raise its score on the same set of problems; what it does not establish is that self-reference yields compounding gains…"
+ },
+ "code-rsi/08": {
+  "zh": "这篇立住的是：让模型自己出「预测 Python 会算出什么」这类题、用解释器自动给答案，在这上面做强化学习，能把一个没做过指令微调的底座模型的数学和编码分数明显拉上去…",
+  "en": "What this paper establishes: letting the model pose its own \"predict what this Python computes\" problems, with the interpreter supplying answers automatically, and doing reinforcement learning on them clearly raises the math and coding scores of a base model that was never instruction-tuned…"
+ },
+ "code-rsi/09": {
+  "zh": "这篇立住的是：留一个存档、允许从不是最好的旧版本分叉，比「只留最新的」和「只从最好的改」明显要好，而且它第一次在真实编码智能体上做了「改进者固定」的对照…",
+  "en": "What this paper establishes: keeping an archive and allowing branches from older versions that are not the best works clearly better than keeping only the latest or editing only the best, and it ran the first fixed-improver control on a real coding agent…"
+ },
+ "code-rsi/10": {
+  "zh": "这篇立住的是：在带工具和数据库的环境里，让模型把题写成「指令加验收代码加示例解法加反例」，再用执行去核对这几样东西互相对得上，能把「没做成却判成功」的情况基本消掉…",
+  "en": "What this paper establishes: in environments with tools and databases, having the model write each task as an instruction plus verification code plus an example solution plus failure cases, and using execution to check that these agree with one another, nearly eliminates cases judged successful that did not actually succeed…"
+ },
+ "code-rsi/11": {
+  "zh": "这篇立住的是：给测试设计一个「既要放过正确代码、又要拦住错误代码」的奖励，比只看「是否放过正确代码」要好，而且训练出来的小模型可以拿去给别的模型当测试员…",
+  "en": "What this paper establishes: a reward that asks tests both to pass correct code and to block wrong code works better than one that only checks whether correct code passes, and the small model trained this way can serve as a tester for other models…"
+ },
+ "code-rsi/12": {
+  "zh": "这篇立住的是：把「写测试并执行」做进多轮强化学习，训练后的模型在推理时多给几轮确实能再改对几道题，而且按轮给奖励比只给最终结果略好…",
+  "en": "What this paper establishes: with writing and running tests built into multi-turn reinforcement learning, the trained model does fix a few more problems when given extra turns at inference, and per-turn rewards are slightly better than rewarding only the final result…"
+ },
+ "code-rsi/13": {
+  "zh": "这篇立住的是：在 817 个带测试的真实仓库任务上做一遍「采样、过滤、微调」，能把一个通用模型在简化流程下的修复率从 9% 提到 20% 出头…",
+  "en": "What this paper establishes: one pass of sampling, filtering and fine-tuning on 817 real repository tasks with tests can raise a general model's repair rate under a simplified pipeline from 9% to just over 20%…"
+ },
+ "code-rsi/14": {
+  "zh": "这篇立住的是：只要人能把「好不好」写成一段可执行的打分程序，固定的模型加固定的进化循环就能在几千次尝试内改出超过人类纪录的程序，而且结果可验算；它没有立住…",
+  "en": "What this paper establishes: as long as people can write \"how good is it\" as an executable scoring program, a fixed model plus a fixed evolutionary loop can, within a few thousand attempts, produce programs that beat human records, with results that can be checked; what it does not establish…"
+ },
+ "code-rsi/15": {
+  "zh": "这篇立住的是：只按最终答案给奖励时，靠「多采一倍、在答对的轨迹里偏向干净的」这一步筛选，能把答对轨迹里的工具报错率从一成左右压到百分之几，并且让回答短一半…",
+  "en": "What this paper establishes: when only the final answer is rewarded, a selection step that samples twice as many trajectories and favors the clean ones among the correct can cut the tool-error rate in correct trajectories from around ten percent to a few percent and halve response length…"
+ },
+ "code-rsi/16": {
+  "zh": "这是对 DGM 外层搜索规则的一次改写：把「按自己分数挑父节点」换成「按家族合计通过率挑」，再把评测拆细、并行化；它改的是人写的、固定不变的那一层…",
+  "en": "A rewrite of DGM's outer search rule: it replaces choosing parents by their own score with choosing by the pass rate summed over their descendants, then makes evaluation finer-grained and parallel; what it changes is the fixed, human-written layer…"
+ },
+ "code-rsi/17": {
+  "zh": "这是一篇提示词工程：让模型在解题时自己写辅助脚本，在四个强模型上稳定多做对 3 到 5 个点；它把这件事叫作「自我进化」，但没有跨题积累、没有选择信号、弱模型上反而大幅变差…",
+  "en": "This is prompt engineering: letting the model write its own helper scripts while solving gives a steady 3 to 5 more points on four strong models; it calls this self-evolution, but nothing accumulates across problems, there is no selection signal, and weak models get much worse…"
+ },
+ "code-rsi/18": {
+  "zh": "把「多数投票当标准答案」的自我训练和代码解释器接在一起，三轮下来在数学基准上比「底座加工具」多 5 分；裁判始终是模型自己的多数意见，外部信息只有代码的执行结果…",
+  "en": "It combines self-training that uses the majority vote as the reference answer with a code interpreter; after three rounds it is 5 points above base-plus-tools on math benchmarks; the judge is always the model's own majority opinion, and the only external information is the result of executing code…"
+ },
+ "code-rsi/19": {
+  "zh": "这是一个做得扎实的人工设计脚手架，在 SWE-Bench-Pro 上比同模型的极简脚手架多约 50 道题；它声称脚手架是元智能体自动调出来的…",
+  "en": "A solidly built, hand-designed scaffold that solves about 50 more problems on SWE-Bench-Pro than a minimal scaffold with the same model; it claims the scaffold was tuned automatically by a meta-agent…"
+ },
+ "code-rsi/20": {
+  "zh": "不给问题描述和测试说明、只给真实仓库，自己造题自己修的强化学习能做到和用人工数据的强化学习差不多好，这一点证据是够的；「比人工数据更好」只有单次运行里一两个标准误的差距支持…",
+  "en": "Given only real repositories, with no issue descriptions or test specifications, reinforcement learning that creates and fixes its own bugs can do about as well as reinforcement learning on human data, and the evidence for this is sufficient; \"better than human data\" rests on a gap of one or two standard errors in a single run…"
+ },
+ "code-rsi/21": {
+  "zh": "让两个父节点互相看对方的改动和失败记录，在这一次运行里比各改各的走得快，这个方向说得通；但这篇的证据是两条单次运行的曲线，领先在一个基准上来自一次跳跃…",
+  "en": "Letting two parents see each other's changes and failure records moved faster in this one run than having each work alone, and the direction makes sense; but the evidence is two single-run curves, and on one benchmark the lead comes from a single jump…"
+ },
+ "code-rsi/22": {
+  "zh": "这个基准的任务定义干净、违规记录写得坦率，值得当作「智能体做训练」这类评测的样板来读；但它目前量到的主要是智能体能不能教会基座模型按格式答题…",
+  "en": "The benchmark's task definition is clean and its record of rule violations is candid, so it is worth reading as a template for evaluating agents that do training; but what it measures so far is mainly whether an agent can teach a base model to answer in the required format…"
+ },
+ "code-rsi/23": {
+  "zh": "「让改进者自己也能被改」在非编程任务上确实有用，而且练出来的改进者能搬到新任务上，这一点有 5 次重复支持；但它比较的是「进化 100 轮的改进者」对「一行提示词的改进者」…",
+  "en": "Letting the improver itself be improved does help on non-coding tasks, and the resulting improver transfers to new tasks, backed by 5 repeated runs; but it compares an improver evolved for 100 rounds against an improver that is a one-line prompt…"
+ },
+ "code-rsi/24": {
+  "zh": "「给优化器看完整日志比看分数和摘要好得多」这个结论有消融支持，方向可信；但三个任务里和代码最相关的那个，提升只有一两道题，还是在搜索用的同一批题上量出来的…",
+  "en": "The conclusion that showing the optimizer full logs works far better than showing scores and summaries is backed by ablations and the direction is credible; but on the task most relevant to code, the gain is only one or two problems, measured on the same problems used for search…"
+ },
+ "code-rsi/25": {
+  "zh": "自动改框架在这个基准上大概带来了 5 分左右的真实提升，方向可信；但论文报的 7.3 分取的是噪声序列里的最大值…",
+  "en": "Automatic harness editing probably brought a real gain of about 5 points on this benchmark, and the direction is credible; but the 7.3 points the paper reports is the maximum of a noisy sequence…"
+ },
+ "code-rsi/26": {
+  "zh": "「让模型写出题程序而不是写题」是一个干净、可检查的设计，在三个底座上方向一致地略有提升，方向可信；但提升只有两三分、单次训练、近半来自噪声大的基准…",
+  "en": "Having the model write problem-generating programs instead of problems is a clean, checkable design that gives small gains in the same direction on three base models, and the direction is credible; but the gain is only two or three points, from single training runs, with nearly half coming from a noisy benchmark…"
+ },
+ "code-rsi/27": {
+  "zh": "把「谁来改」和「谁来用」分开量，是这个专题一直缺的一种实验，方向对；「成绩主要由做题的模型决定、弱模型用不好技能」这两点有比较实的证据…",
+  "en": "Measuring \"who edits\" separately from \"who uses\" is an experiment this series had been missing, and the direction is right; two points have fairly solid evidence — results are mainly determined by the model solving the task, and weak models make poor use of skills…"
+ },
+ "code-rsi/28": {
+  "zh": "「同一个偏弱的模型自己提改动、靠回归测试把关也能涨」这个方向成立，和上一篇「改框架的模型强弱关系不大」互相印证；但涨幅里混着起点缺基准约定、收下规则的噪声棘轮…",
+  "en": "The direction holds that the same fairly weak model can propose its own changes and still improve with regression tests as the gate, which agrees with the previous paper's finding that the strength of the editing model matters little; but the gain is mixed with a starting point that lacked benchmark conventions and a noise ratchet in the acceptance rule…"
+ },
+ "code-rsi/29": {
+  "zh": "「在智能体任务上做自蒸馏训练，小模型能涨 4 到 7 分」可信；但这篇想证明的是「训的是用记忆的能力」，而它自己的数据显示涨幅的大头在不带记忆时就已经拿到…",
+  "en": "That self-distillation on agent tasks lifts small models by 4 to 7 points is credible; but the paper sets out to prove that what is trained is the ability to use memory, while its own data show most of the gain is already there without memory…"
+ },
+ "code-rsi/30": {
+  "zh": "「评测者可以换，但要分期冻结、由固定的人工标注题把关、换届后旧分作废」这套办法设计清楚，消融也显示不换评测者时做题人会把评审刷到全收；但它在编码上带来的领先只有两三道题、单次运行…",
+  "en": "The scheme is clearly designed — evaluators may be replaced, but are frozen in terms, gated by a fixed set of human-labeled problems, with old scores voided after each change — and ablations show that without replacing evaluators the solver games the reviewer into accepting everything; but its lead on coding is only two or three problems in a single run…"
+ },
+ "code-rsi/31": {
+  "zh": "「只靠单元测试的自对弈训久了会在人写的 bug 上掉分」这个现象在曲线上看得清楚，加一小批目标来源的样本能稳住并在模型错误上多修不少；但为什么掉、锚是通过什么起作用的，证据不够…",
+  "en": "The curves clearly show that self-play relying only on unit tests loses ground on human-written bugs when trained for long, and adding a small batch of samples from the target source stabilizes it and fixes many more model-made errors; but there is not enough evidence on why it drops or how the anchor works…"
+ },
+ "code-rsi/32": {
+  "zh": "这篇把专题里一直在问的那个对照做出来了：起点框架不动、同一道题多做几遍用测试挑，在 Terminal-Bench 上就有 82.0，比改 5 轮框架的 79.0 还高一点。",
+  "en": "This paper runs the control the series kept asking for: leaving the starting harness unchanged, attempting each problem several times and picking by tests already reaches 82.0 on Terminal-Bench, slightly above the 79.0 from five rounds of harness editing."
+ },
+ "code-rsi/33": {
+  "zh": "把「动手改框架的模型」本身拿去做强化学习，在同分布的三个基准上确实比固定的大模型编辑器管用，9B 的工程师赢了 GPT-5.5；但它没有回答这份本领能不能带到新环境…",
+  "en": "Applying reinforcement learning to the model that edits the harness does beat a fixed large-model editor on three in-distribution benchmarks, with a 9B engineer beating GPT-5.5; but it does not answer whether this skill carries over to new environments…"
+ },
+ "code-rsi/34": {
+  "zh": "论文提出「搭框架、训模型、再搭框架」的循环，但只做了第一步的一个枚举实验，赢家领先 2 道题且换基准后消失；它留下的有用东西是「同题不同框架的成对轨迹」这个数据构造思路…",
+  "en": "The paper proposes a loop of building the harness, training the model, then building the harness again, but runs only an enumeration experiment for the first step, where the winner leads by 2 problems and the lead vanishes on another benchmark; the useful thing it leaves is a way to construct data: paired trajectories on the same problem under different harnesses…"
+ },
+ "code-rsi/35": {
+  "zh": "这是 Harness 线里评测做得最规整的一篇：题目按组切成三份、测试只测一次、基线重跑、优化重跑一遍。",
+  "en": "The most carefully evaluated paper in the harness line: problems are split by group into three parts, the test set is used once, baselines are rerun, and the optimization is run a second time."
+ },
+ "code-rsi/36": {
+  "zh": "这篇是安全方向的论文，但它测到的东西对自我改进循环有普遍意义：智能体写进自己技能库的内容，有相当一部分是从检索到的旧条目里照搬的结构，库对这些内容没有任何把关…",
+  "en": "A security paper, but what it measures matters for self-improvement loops in general: a considerable share of what an agent writes into its own skill library is structure copied from retrieved older entries, and the library applies no check at all to this content…"
+ },
+ "code-rsi/37": {
+  "zh": "让模型看着成绩自己改框架，在它没见过的题上平均只多对约 3 道（每百题），大约是它自己看到的涨幅的三分之一；它自己宣布的终版，九次里只有两次是留出题上最好的那一版。",
+  "en": "Letting a model edit its harness while watching its scores yields on average only about 3 more correct per hundred on problems it has not seen, roughly a third of the gain it sees itself; the final version it declares is the best one on held-out problems in only two of nine runs."
+ },
+ "code-rsi/38": {
+  "zh": "把前沿模型做后训练的过程录下来、筛干净、教给一个 35B 的开源模型，它在作者自己的评测环境里追平了作者跑的 GPT-5.5；标题里的「递归自我改进」没有发生…",
+  "en": "Recording frontier models doing post-training, filtering the recordings, and teaching them to a 35B open model lets it match the authors' own GPT-5.5 runs in the authors' evaluation environment; the recursive self-improvement in the title did not happen…"
  }
 }
