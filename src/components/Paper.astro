@@ -1,0 +1,44 @@
+---
+// 阅读背景色：白（默认）/ 米黄 / 豆沙绿 / 浅灰 / 夜间。选择存在 localStorage 的 paper，
+// 由 Base.astro 开头的内联脚本在首屏前套用；配色在 styles/tokens.css 的 [data-paper]。
+const papers = [
+  { id: 'white', color: '#ffffff', en: 'White', zh: '白色' },
+  { id: 'sepia', color: '#f6efdc', en: 'Sepia', zh: '米黄' },
+  { id: 'green', color: '#cce8cf', en: 'Green', zh: '豆沙绿' },
+  { id: 'grey', color: '#e9e9e6', en: 'Grey', zh: '浅灰' },
+  { id: 'night', color: '#17181b', en: 'Night', zh: '夜间' },
+];
+---
+<div class="paper">
+  <button class="lang paper-btn" id="paper-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Reading background / 阅读背景色" title="Reading background / 阅读背景色">
+    <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15c1.2 0 1.8-.8 1.8-1.7 0-1-.9-1.3-.9-2.3 0-.9.7-1.5 1.6-1.5h1.7a3.3 3.3 0 0 0 3.3-3.3C17.5 5.2 14.1 2.5 10 2.5Z"/><circle cx="6.4" cy="9.6" r=".9" fill="currentColor"/><circle cx="8.6" cy="6.2" r=".9" fill="currentColor"/><circle cx="12.6" cy="6.4" r=".9" fill="currentColor"/></svg>
+  </button>
+  <div class="paper-pop" id="paper-pop" hidden>
+    {papers.map((p) => (
+      <button type="button" data-paper-id={p.id} aria-pressed="false" title={`${p.en} / ${p.zh}`} aria-label={`${p.en} / ${p.zh}`}>
+        <span class="sw" style={`background:${p.color}`}></span>
+      </button>
+    ))}
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var h = document.documentElement, btn = document.getElementById('paper-btn'), pop = document.getElementById('paper-pop');
+    var mark = function () {
+      var cur = h.dataset.paper || 'white';
+      pop.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.paperId === cur)); });
+    };
+    var open = function (on) { pop.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+    btn.addEventListener('click', function () { mark(); open(pop.hidden); });
+    pop.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var p = b.dataset.paperId;
+      if (p === 'white') { delete h.dataset.paper; delete h.dataset.theme; }
+      else { h.dataset.paper = p; h.dataset.theme = p === 'night' ? 'dark' : 'light'; }
+      try { p === 'white' ? localStorage.removeItem('paper') : localStorage.setItem('paper', p); } catch (err) {}
+      mark();
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.paper')) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+  })();
+</script>

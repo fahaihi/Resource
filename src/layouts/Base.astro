@@ -46,6 +46,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         var h = document.documentElement, l = new URLSearchParams(location.search).get('lang');
         try { l = l || localStorage.getItem('lang'); } catch (e) {}
         if (l === 'zh') { h.dataset.lang = 'zh'; h.lang = 'zh-CN'; document.title = h.dataset.titleZh; }
+        // 阅读背景色（components/Paper.astro）
+        var p = null; try { p = localStorage.getItem('paper'); } catch (e) {}
+        if (/^(sepia|green|grey|night)$/.test(p)) { h.dataset.paper = p; h.dataset.theme = p === 'night' ? 'dark' : 'light'; }
       })();
     </script>
     <slot name="head" />

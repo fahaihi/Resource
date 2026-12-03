@@ -30,3 +30,21 @@
   --shadow: none; --shadow-lift: 0 10px 28px rgba(0, 0, 0, .45);
   color-scheme: dark;
 }
+
+/* 阅读背景色（components/Paper.astro）。--paper-tint 是盖在 PDF 上的同色滤层。 */
+:root[data-paper='sepia'] {
+  --bg: #f6efdc; --card: #fbf6e8; --chip: #ece3cb;
+  --rule: #e0d5b8; --rule-soft: #e9dfc6; --accent-soft: #ece4cf;
+  --text: #33291c; --muted: #5c5140; --hint: #94886f; --paper-tint: #f6efdc;
+}
+:root[data-paper='green'] {
+  --bg: #cce8cf; --card: #d8eeda; --chip: #bcdcc0;
+  --rule: #a9cfae; --rule-soft: #b9d9bd; --accent-soft: #bfdfc7;
+  --text: #1c2b1f; --muted: #40523f; --hint: #6f8a72; --paper-tint: #cce8cf;
+}
+:root[data-paper='grey'] {
+  --bg: #e9e9e6; --card: #f1f1ee; --chip: #dcdcd8;
+  --rule: #cfcfca; --rule-soft: #d9d9d4; --accent-soft: #dcdfe8;
+  --hint: #80858f; --paper-tint: #e9e9e6;
+}
+:root[data-paper='night'] { --paper-tint: #b9bcc2; }

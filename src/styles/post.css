@@ -149,7 +149,13 @@
 .pdf-bar .pdf-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .pdf-bar a, .pdf-bar button { flex: none; font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
 .pdf-bar a:hover, .pdf-bar button:hover { color: var(--accent); }
+.pdf-frame { flex: 1; min-height: 0; position: relative; display: flex; }
 .pdf-pane iframe { flex: 1; width: 100%; border: 0; background: var(--chip); }
+/* 阅读背景色：PDF 内容改不了，盖一层同色的正片叠底，白纸就变成同样的底色 */
+.pdf-frame::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: var(--paper-tint, transparent); mix-blend-mode: multiply;
+}
 .pdf-handle { position: absolute; top: 0; bottom: 0; left: -6px; width: 12px; cursor: col-resize; z-index: 1; touch-action: none; }
 .pdf-handle::after {
   content: ''; position: absolute; top: 50%; left: 4px; width: 4px; height: 44px; margin-top: -22px;

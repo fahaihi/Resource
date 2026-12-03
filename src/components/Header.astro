@@ -2,6 +2,7 @@
 /** 顶栏：品牌、导航、搜索、语言切换。窄屏上导航收进右侧的菜单按钮。栏目入口来自 site.config.ts 的 sections，其余导航项在下面的 nav 数组里增删。 */
 import T from './T.astro';
 import Search from './Search.astro';
+import Paper from './Paper.astro';
 import { site } from '../site.config';
 import { ui } from '../i18n/ui';
 import { url, sectionUrl } from '../lib/url';
@@ -24,6 +25,7 @@ const here = Astro.url.pathname;
       ))}
     </nav>
     <Search />
+    <Paper />
     <button class="lang" id="lang-btn" type="button" aria-label="Switch language"><T {...ui.langButton} /></button>
     <button class="nav-btn" id="nav-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label={`${ui.menu.en} / ${ui.menu.zh}`}>
       <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>

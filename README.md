@@ -134,7 +134,7 @@ pdf: <专题名>/talk.pdf
 
 ### 阅读辅助
 
-文章页里：点图片放大（再点或按 Esc 关闭）；鼠标移到二、三级标题上会出现 `#`，点一下复制该小节的链接；代码块右上角有复制按钮。代码在 `src/components/ProseExtras.astro`。页面顶部有阅读进度条，滚过一屏后右下角出现回到顶部按钮（`src/components/ScrollAids.astro`）。
+文章页里：点图片放大（再点或按 Esc 关闭）；鼠标移到二、三级标题上会出现 `#`，点一下复制该小节的链接；代码块右上角有复制按钮。代码在 `src/components/ProseExtras.astro`。顶栏的调色板按钮可以换阅读背景色（白、米黄、豆沙绿、浅灰、夜间），默认白色，浏览器会记住；右侧对照的原文 PDF 会盖一层同色滤层一起变（`src/components/Paper.astro`，配色在 `tokens.css` 的 `[data-paper]`）。页面顶部有阅读进度条，滚过一屏后右下角出现回到顶部按钮（`src/components/ScrollAids.astro`）。
 
 ### 站点地图与分享图
 
