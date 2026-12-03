@@ -55,7 +55,7 @@ const COLLECTIONS = [
     type: 'report',
     overviews: { '00': 'Kimi Series: Evolution and Timeline' },
     overviewSummaries: { '00': 'Kimi 专项 16 篇的总览：一条旗舰主干加五条支线，逐篇记录核心贡献与继承关系的时间线，以及跨篇总结。' },
-    replacements: [['进度见 进度清单。', '']],
+    replacements: [['进度见 进度清单。', ''], ['### 3.6 给后来读的人的顺序建议', '### 3.5 给后来读的人的顺序建议']],
   },
   {
     topic: 'rl',
@@ -123,7 +123,7 @@ const COLLECTIONS = [
 const SUMMARIES_EN = JSON.parse(fs.readFileSync(new URL('./summaries-en.json', import.meta.url), 'utf8'));
 
 /** 不公开的章节（按二级标题里的文字匹配）。想公开就从这里删掉。 */
-const DROP_SECTIONS = ['与我的研究的连接', '后续行动'];
+const DROP_SECTIONS = ['与我的研究的连接', '对我的研究最有用', '后续行动'];
 
 /** 不导入的文件 */
 const SKIP_FILES = ['进度清单.md'];
