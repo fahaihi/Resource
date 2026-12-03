@@ -60,6 +60,16 @@
    "color": "blue",
    "note": "",
    "created": "2026-12-03T08:34:11.088Z"
+  },
+  {
+   "id": "mx7av2lb8ex1",
+   "exact": "I 没有下标，一直是同一个",
+   "prefix": "在环境里的得分。ADAS这一类：πt+1​=I(πt​,rt​)",
+   "suffix": "。GödelAgent：πt+1​,It+1​=It​(πt​,",
+   "pos": 1700,
+   "color": "blue",
+   "note": "",
+   "created": "2026-12-03T08:35:36.287Z"
   }
  ]
 }
