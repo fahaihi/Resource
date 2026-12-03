@@ -14,6 +14,7 @@ import ProseExtras from '../../components/ProseExtras.astro';
 import ScrollAids from '../../components/ScrollAids.astro';
 import Mermaid from '../../components/Mermaid.astro';
 import Comments from '../../components/Comments.astro';
+import Annotations from '../../components/Annotations.astro';
 import { ui, typeLabels } from '../../i18n/ui';
 import { sectionUrl, topicUrl, postUrl, fileUrl, fmtDate, paperPdfUrl } from '../../lib/url';
 import { getTopics, getPosts, getTopicPosts, topicOf, slugOf, sectionOf } from '../../lib/content';
@@ -81,6 +82,7 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 
       <ProseExtras />
       <ScrollAids />
       <Mermaid />
+      <Annotations id={post.id} />
       <Comments />
     </article>
     {hasToc && <Toc headings={headings} />}

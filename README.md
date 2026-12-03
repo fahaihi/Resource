@@ -160,6 +160,25 @@ pdf: <专题名>/talk.pdf
 2. 把子域名填到 `src/site.config.ts` 的 `goatcounter.code`，push。
 3. 要在页面上显示阅读数：GoatCounter 后台 Settings 勾选 **Allow adding visitor counts on your website**。
 
+## 划线批注
+
+每篇文章都可以高亮文字、插入批注。批注所有人可见，只有站长能写。
+
+- 数据存在仓库里：`annotations/<专题>/<文章>.json`，每篇一个文件。构建时内嵌进页面，访客直接看到。
+- 站长在网页上保存时，浏览器直接调 GitHub API 往 `main` 提交一次（提交信息 `notes: <专题>/<文章>`），随后自动重新部署，别人约 1–2 分钟后能看到。
+- 定位靠「原文片段 + 前后文」，文章改动后找不到位置的批注会在列表里标出，不会丢。
+
+**第一次使用（每个浏览器一次）**
+
+1. 打开 <https://github.com/settings/personal-access-tokens/new>，建一个 fine-grained token：Repository access 只选 `fahaihi/Resource`，Permissions 里 Contents 设为 Read and write，其余不动。
+2. 在任意文章页点右下角铅笔按钮（或文末的 Annotations 链接）→ 站长登录 → 粘贴 token。
+
+token 只存在该浏览器的 localStorage 里，不进仓库。换浏览器再粘贴一次即可。
+
+**用法**：选中文字 → 点颜色圆点高亮，或点「批注」写一段话。点已有高亮可改色、改批注、删除。
+
+**注意**：批注会直接往 `main` 提交，本地推送前先 `git pull --rebase`。
+
 ## 本地预览
 
 需要 Node.js 22 以上。

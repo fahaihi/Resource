@@ -1,0 +1,501 @@
+---
+/**
+ * 划线批注：在正文里高亮一段文字，并可以附一条笔记。所有读者都能看到，只有站长能写。
+ *
+ * 存储：仓库里的 annotations/<专题>/<文章>.json，每篇文章一个文件。
+ *   - 读者：批注在构建时写进页面，不发额外请求。
+ *   - 站长：在浏览器里填一次 GitHub 令牌（只存在这个浏览器的 localStorage 里），
+ *     之后选中文字就会出现工具条；每次改动通过 GitHub 接口提交到仓库，
+ *     提交会触发重新部署，一两分钟后其他读者就能看到。
+ *
+ * 定位：记下高亮的原文和前后各一小段文字，打开页面时在正文里重新找到它；
+ * 原文改到找不到时，这条批注只出现在批注列表里，并标明"原文已改动"。
+ * 样式在 styles/post.css 末尾。用法见 README 的"划线批注"一节。
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { site } from '../site.config';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const repo = site.repo.replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
+const file = `annotations/${id}.json`;
+
+let items: unknown[] = [];
+const local = path.join(process.cwd(), file);
+if (fs.existsSync(local)) {
+  try { items = JSON.parse(fs.readFileSync(local, 'utf8')).items ?? []; }
+  catch (e) { throw new Error(`${file} 不是合法的 JSON：${e}`); }
+}
+const inline = JSON.stringify(items).replace(/</g, '\\u003c');
+---
+<div class="anno-foot" id="anno-foot">
+  <button type="button" id="anno-open"></button>
+</div>
+<button type="button" class="anno-fab" id="anno-fab" hidden>
+  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3z"/><path d="M11.5 5.5l3 3"/></svg>
+  <span id="anno-count"></span>
+</button>
+<div class="anno-bar" id="anno-bar" hidden></div>
+<div class="anno-pop" id="anno-pop" hidden></div>
+<aside class="anno-panel" id="anno-panel" hidden></aside>
+<div class="anno-toast" id="anno-toast" hidden></div>
+<script type="application/json" id="anno-data" set:html={inline}></script>
+<script is:inline define:vars={{ repo, file }}>
+  (function () {
+    var prose = document.querySelector('.prose');
+    if (!prose) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var bar = $('anno-bar'), pop = $('anno-pop'), panel = $('anno-panel'), fab = $('anno-fab'), toastEl = $('anno-toast');
+    var TOKEN_KEY = 'resource-notes-token';
+    var COLORS = ['yellow', 'green', 'blue', 'pink'];
+    var SKIP = '.anchor,.copy-btn,.katex-mathml,script,style,svg,pre[data-language="mermaid"],.mermaid-fig';
+    var CONTEXT = 32, MAX_LEN = 3000;
+    var API = 'https://api.github.com/repos/' + repo + '/contents/' + file;
+
+    var zh = function () { return document.documentElement.dataset.lang === 'zh'; };
+    var t = function (en, cn) { return zh() ? cn : en; };
+    var el = function (tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    };
+
+    var items = [];
+    try { items = JSON.parse($('anno-data').textContent) || []; } catch (e) {}
+    var token = null;
+    try { token = localStorage.getItem(TOKEN_KEY); } catch (e) {}
+    var sha = null;          // 仓库里这个文件当前的版本，写入时要带上
+    var removed = {};        // 本次打开页面后删掉的批注，合并远端内容时用
+    var draft = null;        // 正在写、还没保存的批注
+    var located = {};        // 批注 id → 是否在正文里找到了位置
+
+    /* ---------- 正文文字索引：去掉空白后的字符串，和每个字符所在的文字节点 ---------- */
+    var index = function () {
+      var w = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          return n.parentElement && !n.parentElement.closest(SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        },
+      });
+      var nodes = [], chars = [], ni = [], of = [], n;
+      while ((n = w.nextNode())) {
+        var s = n.nodeValue, i = nodes.length;
+        nodes.push(n);
+        for (var j = 0; j < s.length; j++) {
+          if (/\s/.test(s[j])) continue;
+          chars.push(s[j]); ni.push(i); of.push(j);
+        }
+      }
+      return { nodes: nodes, text: chars.join(''), ni: ni, of: of };
+    };
+    var squash = function (s) { return (s || '').replace(/\s+/g, ''); };
+
+    /** 在索引里找一条批注的位置，返回 [起, 止)；找不到返回 null。 */
+    var locate = function (ix, it) {
+      var exact = squash(it.exact), pre = squash(it.prefix), suf = squash(it.suffix);
+      if (!exact) return null;
+      var best = -1, bestScore = -1, bestDist = Infinity, p = ix.text.indexOf(exact);
+      while (p !== -1) {
+        var score = 0, k = 0;
+        while (k < pre.length && p - 1 - k >= 0 && ix.text[p - 1 - k] === pre[pre.length - 1 - k]) k++;
+        score += k; k = 0;
+        var q = p + exact.length;
+        while (k < suf.length && ix.text[q + k] === suf[k]) k++;
+        score += k;
+        var dist = Math.abs(p - (it.pos || 0));
+        if (score > bestScore || (score === bestScore && dist < bestDist)) { best = p; bestScore = score; bestDist = dist; }
+        p = ix.text.indexOf(exact, p + 1);
+      }
+      return best === -1 ? null : [best, best + exact.length];
+    };
+
+    var wrap = function (ix, span, it) {
+      var groups = [], cur = null;
+      for (var k = span[0]; k < span[1]; k++) {
+        if (!cur || cur.i !== ix.ni[k]) { cur = { i: ix.ni[k], s: ix.of[k], e: ix.of[k] + 1 }; groups.push(cur); }
+        else cur.e = ix.of[k] + 1;
+      }
+      groups.forEach(function (g) {
+        var r = document.createRange();
+        r.setStart(ix.nodes[g.i], g.s); r.setEnd(ix.nodes[g.i], g.e);
+        var m = el('mark', 'anno c-' + (COLORS.indexOf(it.color) >= 0 ? it.color : COLORS[0]) + (it.note ? ' has-note' : ''));
+        m.dataset.anno = it.id;
+        r.surroundContents(m);
+      });
+    };
+
+    var all = function () { return draft ? items.concat([draft]) : items; };
+
+    /** 重画正文里的全部高亮。 */
+    var paint = function () {
+      prose.querySelectorAll('mark.anno').forEach(function (m) {
+        var p = m.parentNode;
+        while (m.firstChild) p.insertBefore(m.firstChild, m);
+        p.removeChild(m); p.normalize();
+      });
+      located = {};
+      all().forEach(function (it) {
+        var ix = index(), span = locate(ix, it);
+        located[it.id] = !!span;
+        if (span) wrap(ix, span, it);
+      });
+      refreshChrome();
+    };
+
+    var sorted = function () {
+      var order = {};
+      prose.querySelectorAll('mark.anno').forEach(function (m, i) { if (!(m.dataset.anno in order)) order[m.dataset.anno] = i; });
+      return items.slice().sort(function (a, b) {
+        var x = a.id in order ? order[a.id] : 1e9, y = b.id in order ? order[b.id] : 1e9;
+        return x - y;
+      });
+    };
+
+    /* ---------- 小部件 ---------- */
+    var toastTimer;
+    var toast = function (msg, bad) {
+      toastEl.textContent = msg; toastEl.classList.toggle('bad', !!bad); toastEl.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.hidden = true; }, bad ? 6000 : 1800);
+    };
+
+    var refreshChrome = function () {
+      var n = items.length;
+      fab.hidden = !(n || token);
+      $('anno-count').textContent = n ? String(n) : '';
+      fab.title = t('Annotations', '批注');
+      $('anno-open').textContent = token
+        ? t('Annotations: ' + n + ' · signed in', '批注 ' + n + ' 条 · 已登录')
+        : n ? t(n + ' annotation' + (n > 1 ? 's' : '') + ' on this page', '本页有 ' + n + ' 条批注') : t('Annotations', '批注');
+      if (!panel.hidden) renderPanel();
+    };
+
+    var place = function (box, rect, below) {
+      box.hidden = false;
+      var w = box.offsetWidth, h = box.offsetHeight, pad = 8;
+      var left = Math.max(pad, Math.min(rect.left + rect.width / 2 - w / 2, document.documentElement.clientWidth - w - pad));
+      var top = below || rect.top - h - pad < 0 ? rect.bottom + pad : rect.top - h - pad;
+      box.style.left = left + scrollX + 'px';
+      box.style.top = top + scrollY + 'px';
+    };
+
+    var dots = function (current, pick) {
+      var box = el('span', 'anno-dots');
+      COLORS.forEach(function (c) {
+        var b = el('button', 'anno-dot c-' + c + (c === current ? ' on' : ''));
+        b.type = 'button'; b.title = c; b.setAttribute('aria-label', c);
+        b.addEventListener('click', function () { pick(c); });
+        box.appendChild(b);
+      });
+      return box;
+    };
+
+    /* ---------- 选中文字后的工具条（只有登录后才出现） ---------- */
+    var selectionIn = function () {
+      var s = getSelection();
+      if (!s || s.isCollapsed || !s.rangeCount) return null;
+      var r = s.getRangeAt(0);
+      if (!prose.contains(r.commonAncestorContainer)) return null;
+      return r;
+    };
+
+    /** 把当前选区换成一条批注的定位信息。 */
+    var capture = function (r) {
+      var ix = index(), a = -1, b = -1;
+      for (var k = 0; k < ix.text.length; k++) {
+        var node = ix.nodes[ix.ni[k]];
+        if (!r.intersectsNode(node)) continue;
+        var s = node === r.startContainer ? r.startOffset : 0;
+        var e = node === r.endContainer ? r.endOffset : node.nodeValue.length;
+        if (ix.of[k] < s || ix.of[k] >= e) continue;
+        if (a === -1) a = k;
+        b = k + 1;
+      }
+      if (a === -1) return null;
+      // 展示用的原文保留空格：从首个字符所在位置取到末个字符
+      var first = ix.nodes[ix.ni[a]], last = ix.nodes[ix.ni[b - 1]], rr = document.createRange();
+      rr.setStart(first, ix.of[a]); rr.setEnd(last, ix.of[b - 1] + 1);
+      var exact = ix.text.slice(a, b);
+      var shown = rr.toString().replace(/\s+/g, ' ').trim();
+      // 选区里夹着被跳过的内容（如公式的隐藏副本）时，展示文字和定位文字对不上，就用定位文字
+      if (squash(shown) !== exact) shown = exact;
+      return {
+        exact: shown,
+        prefix: ix.text.slice(Math.max(0, a - CONTEXT), a),
+        suffix: ix.text.slice(b, b + CONTEXT),
+        pos: a,
+      };
+    };
+
+    var newId = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+
+    var create = function (color, withNote) {
+      var r = selectionIn();
+      if (!r) return;
+      var rect = r.getBoundingClientRect(), c = capture(r);
+      getSelection().removeAllRanges(); bar.hidden = true;
+      if (!c) return;
+      if (c.exact.length > MAX_LEN) { toast(t('Selection is too long to annotate.', '选中的文字太长，请分段批注。'), true); return; }
+      var now = new Date().toISOString();
+      var it = { id: newId(), exact: c.exact, prefix: c.prefix, suffix: c.suffix, pos: c.pos, color: color, note: '', created: now };
+      if (withNote) { draft = it; paint(); openPop(it.id, rect); }
+      else { items.push(it); paint(); save(t('Highlight saved', '高亮已保存')); }
+    };
+
+    var showBar = function () {
+      if (!token || !pop.hidden) { bar.hidden = true; return; }
+      var r = selectionIn();
+      if (!r) { bar.hidden = true; return; }
+      bar.textContent = '';
+      bar.appendChild(dots(null, function (c) { create(c, false); }));
+      var b = el('button', 'anno-btn', t('Note', '批注'));
+      b.type = 'button';
+      b.addEventListener('click', function () { create(COLORS[0], true); });
+      bar.appendChild(b);
+      var rects = r.getClientRects();
+      place(bar, rects.length ? rects[0] : r.getBoundingClientRect(), matchMedia('(hover: none)').matches);
+    };
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); }); // 点工具条时不丢选区
+    document.addEventListener('mouseup', function (e) { if (!bar.contains(e.target)) setTimeout(showBar, 0); });
+    document.addEventListener('touchend', function () { setTimeout(showBar, 250); });
+    document.addEventListener('keyup', function (e) { if (e.shiftKey || e.key === 'Shift') showBar(); });
+    document.addEventListener('selectionchange', function () { if (!selectionIn()) bar.hidden = true; });
+
+    /* ---------- 点高亮后的气泡 ---------- */
+    var fmt = function (iso) { return (iso || '').slice(0, 10); };
+    var closePop = function () {
+      if (pop.hidden) return;
+      pop.hidden = true;
+      if (draft) { draft = null; paint(); }
+    };
+    var openPop = function (id, rect) {
+      var it = all().filter(function (x) { return x.id === id; })[0];
+      if (!it) return;
+      pop.textContent = '';
+      if (token) {
+        var ta = el('textarea');
+        ta.value = it.note || ''; ta.rows = 4;
+        ta.placeholder = t('Write a note (optional)…', '写点批注（可留空）…');
+        pop.appendChild(ta);
+        var row = el('div', 'anno-row');
+        row.appendChild(dots(it.color, function (c) {
+          it.color = c;
+          row.querySelectorAll('.anno-dot').forEach(function (d) { d.classList.toggle('on', d.classList.contains('c-' + c)); });
+          prose.querySelectorAll('mark.anno').forEach(function (m) {
+            if (m.dataset.anno !== it.id) return;
+            COLORS.forEach(function (x) { m.classList.remove('c-' + x); });
+            m.classList.add('c-' + c);
+          });
+        }));
+        var del = el('button', 'anno-btn danger', it === draft ? t('Cancel', '取消') : t('Delete', '删除'));
+        del.type = 'button';
+        del.addEventListener('click', function () {
+          if (it === draft) { closePop(); return; }
+          if (!confirm(t('Delete this annotation?', '删除这条批注？'))) return;
+          items = items.filter(function (x) { return x.id !== it.id; });
+          removed[it.id] = 1;
+          pop.hidden = true; paint(); save(t('Deleted', '已删除'));
+        });
+        var ok = el('button', 'anno-btn primary', t('Save', '保存'));
+        ok.type = 'button';
+        var commit = function () {
+          it.note = ta.value.trim();
+          if (it === draft) { items.push(it); draft = null; } else it.updated = new Date().toISOString();
+          pop.hidden = true; paint(); save(t('Saved', '已保存'));
+        };
+        ok.addEventListener('click', commit);
+        ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) commit(); });
+        row.appendChild(del); row.appendChild(ok);
+        pop.appendChild(row);
+        place(pop, rect, true);
+        ta.focus();
+      } else {
+        if (!it.note) return; // 读者点没有笔记的高亮，不弹东西
+        pop.appendChild(el('div', 'anno-note', it.note));
+        pop.appendChild(el('div', 'anno-date', fmt(it.updated || it.created)));
+        place(pop, rect, true);
+      }
+    };
+    prose.addEventListener('click', function (e) {
+      var m = e.target.closest && e.target.closest('mark.anno');
+      if (!m || selectionIn()) return;
+      if (e.target.closest('a')) return;
+      e.stopPropagation();
+      if (!pop.hidden) closePop();
+      openPop(m.dataset.anno, m.getBoundingClientRect());
+    });
+    document.addEventListener('click', function (e) {
+      if (!pop.hidden && !pop.contains(e.target) && !bar.contains(e.target)) closePop();
+      if (!panel.hidden && !panel.contains(e.target) && !fab.contains(e.target) && !$('anno-foot').contains(e.target) && !pop.contains(e.target)) panel.hidden = true;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!pop.hidden) closePop(); else panel.hidden = true;
+    });
+
+    /* ---------- 批注列表与登录 ---------- */
+    var jump = function (id) {
+      var m = prose.querySelector('mark.anno[data-anno="' + id + '"]');
+      if (!m) return;
+      if (matchMedia('(max-width: 720px)').matches) panel.hidden = true;
+      m.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var ms = prose.querySelectorAll('mark.anno[data-anno="' + id + '"]');
+      ms.forEach(function (x) { x.classList.add('flash'); });
+      setTimeout(function () { ms.forEach(function (x) { x.classList.remove('flash'); }); }, 1600);
+    };
+
+    var renderPanel = function () {
+      panel.textContent = '';
+      var head = el('div', 'anno-head');
+      head.appendChild(el('strong', null, t('Annotations', '批注') + (items.length ? ' · ' + items.length : '')));
+      var x = el('button', 'anno-x', '✕');
+      x.type = 'button'; x.setAttribute('aria-label', 'Close');
+      x.addEventListener('click', function () { panel.hidden = true; });
+      head.appendChild(x);
+      panel.appendChild(head);
+
+      var list = el('div', 'anno-list');
+      if (!items.length) list.appendChild(el('p', 'anno-empty', token
+        ? t('Select text in the article to highlight it or add a note.', '在正文里选中一段文字，就可以高亮或写批注。')
+        : t('No annotations on this page yet.', '这一页还没有批注。')));
+      sorted().forEach(function (it) {
+        var b = el('button', 'anno-item c-' + (COLORS.indexOf(it.color) >= 0 ? it.color : COLORS[0]));
+        b.type = 'button';
+        b.appendChild(el('span', 'anno-quote', it.exact.length > 120 ? it.exact.slice(0, 120) + '…' : it.exact));
+        if (it.note) b.appendChild(el('span', 'anno-note', it.note));
+        if (!located[it.id]) b.appendChild(el('span', 'anno-lost', t('The original text has changed; position not found.', '原文已改动，找不到位置。')));
+        b.addEventListener('click', function () {
+          if (located[it.id]) jump(it.id);
+          else if (token && confirm(t('Delete this annotation?', '删除这条批注？'))) {
+            items = items.filter(function (y) { return y.id !== it.id; });
+            removed[it.id] = 1; paint(); save(t('Deleted', '已删除'));
+          }
+        });
+        list.appendChild(b);
+      });
+      panel.appendChild(list);
+
+      var foot = el('div', 'anno-auth');
+      if (token) {
+        foot.appendChild(el('span', null, t('Signed in on this browser.', '这个浏览器已登录，可以写批注。')));
+        var out = el('button', 'anno-link', t('Sign out', '退出'));
+        out.type = 'button';
+        out.addEventListener('click', function () {
+          token = null; sha = null;
+          try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+          bar.hidden = true; closePop(); refreshChrome();
+        });
+        foot.appendChild(out);
+      } else {
+        var det = el('details');
+        det.appendChild(el('summary', null, t('Owner sign-in', '站长登录')));
+        var p = el('p');
+        p.appendChild(document.createTextNode(t(
+          'Only the site owner can write. Paste a GitHub fine-grained token for ' + repo + ' with "Contents: Read and write". It is stored only in this browser. ',
+          '只有站长能写批注。粘贴一个 GitHub 细粒度令牌：仓库只选 ' + repo + '，权限 Contents 设为 Read and write。令牌只保存在这个浏览器里。')));
+        var a = el('a', null, t('Create a token', '去生成令牌'));
+        a.href = 'https://github.com/settings/personal-access-tokens/new'; a.target = '_blank'; a.rel = 'noopener';
+        p.appendChild(a);
+        det.appendChild(p);
+        var form = el('form');
+        var inp = el('input');
+        inp.type = 'password'; inp.placeholder = 'github_pat_…'; inp.autocomplete = 'off'; inp.spellcheck = false;
+        var go = el('button', 'anno-btn primary', t('Sign in', '登录'));
+        go.type = 'submit';
+        form.appendChild(inp); form.appendChild(go);
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var v = inp.value.trim();
+          if (!v) return;
+          go.disabled = true;
+          fetch('https://api.github.com/repos/' + repo, { headers: headers(v), cache: 'no-store' }).then(function (r) {
+            if (!r.ok) throw new Error(r.status === 401 ? t('The token is invalid or expired.', '令牌无效或已过期。') : 'HTTP ' + r.status);
+            token = v;
+            try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {}
+            toast(t('Signed in', '已登录'));
+            return pull();
+          }).catch(function (err) { toast(t('Sign-in failed: ', '登录失败：') + err.message, true); })
+            .then(function () { go.disabled = false; refreshChrome(); });
+        });
+        det.appendChild(form);
+        foot.appendChild(det);
+      }
+      panel.appendChild(foot);
+    };
+    var togglePanel = function () {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) renderPanel();
+    };
+    fab.addEventListener('click', togglePanel);
+    $('anno-open').addEventListener('click', togglePanel);
+    document.addEventListener('langchange', refreshChrome);
+
+    /* ---------- 读写仓库 ---------- */
+    var headers = function (tok) {
+      return { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    };
+    var encode = function (s) {
+      var bytes = new TextEncoder().encode(s), bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    };
+    var decode = function (b64) {
+      var bin = atob(b64.replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    };
+    /** 读仓库里的最新内容，返回批注数组（文件不存在时是空数组），同时记下版本。 */
+    var fetchRemote = function () {
+      return fetch(API + '?ref=main&_=' + Date.now(), { headers: headers(token), cache: 'no-store' }).then(function (r) {
+        if (r.status === 404) { sha = null; return []; }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { sha = j.sha; return JSON.parse(decode(j.content)).items || []; });
+      });
+    };
+    /** 登录状态下打开页面：用仓库里的最新内容替换构建时写进页面的那份（部署有一两分钟延迟）。 */
+    var pull = function () {
+      return fetchRemote().then(function (remote) { items = remote; paint(); })
+        .catch(function (e) { toast(t('Could not load the latest annotations: ', '读取最新批注失败：') + e.message, true); });
+    };
+    var put = function () {
+      return fetch(API, {
+        method: 'PUT', headers: headers(token),
+        body: JSON.stringify({
+          message: 'notes: ' + file.replace(/^annotations\//, '').replace(/\.json$/, ''),
+          content: encode(JSON.stringify({ version: 1, items: items }, null, 1) + '\n'),
+          sha: sha || undefined, branch: 'main',
+        }),
+      });
+    };
+    var queue = Promise.resolve();
+    var save = function (okMsg) {
+      queue = queue.then(function () {
+        return put().then(function (r) {
+          if (r.status !== 409 && r.status !== 422) return r;
+          // 仓库里的文件比手上的新（比如在另一个浏览器里改过）：取回来，合并后再写一次
+          return fetchRemote().then(function (remote) {
+            var mine = {};
+            items.forEach(function (x) { mine[x.id] = 1; });
+            remote.forEach(function (x) { if (!mine[x.id] && !removed[x.id]) items.push(x); });
+            paint();
+            return put();
+          });
+        }).then(function (r) {
+          if (!r.ok) {
+            var why = r.status === 401 ? t('the token is invalid or expired', '令牌无效或已过期')
+              : r.status === 403 || r.status === 404 ? t('the token cannot write to this repository (needs Contents: Read and write)', '令牌没有这个仓库的写权限（需要 Contents: Read and write）')
+              : 'HTTP ' + r.status;
+            throw new Error(why);
+          }
+          return r.json().then(function (j) { sha = j.content.sha; toast(okMsg); });
+        });
+      }).catch(function (e) {
+        toast(t('Not saved: ', '没有保存成功：') + e.message + t(' Reload the page before trying again.', '。请刷新页面后再试。'), true);
+      });
+    };
+
+    paint();
+    if (token) pull();
+  })();
+</script>
