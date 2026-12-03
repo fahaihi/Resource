@@ -1,0 +1,440 @@
+---
+/**
+ * 问 AI：选中正文里的一段文字，直接向大模型提问。只有站长能用。
+ *
+ * 没有后端：浏览器拿站长自己的 API 密钥直接调用模型接口（OpenAI 兼容格式，
+ * Gemini、DeepSeek、Kimi 等都支持）。接口地址、模型、密钥在浮窗的设置里填，
+ * 只存在这个浏览器的 localStorage 里；也可以用批注的密码加密后存进仓库
+ * （见 Annotations.astro 的 annotations/_key.json），换浏览器输密码就一起解锁。
+ *
+ * 每次提问会把整篇文章作为背景发给模型，选中的片段单独标出。
+ * 回答可以存成那段文字的批注（要点一下才存，存了所有读者可见）。
+ * 必须放在 <Annotations /> 之后：选区工具条和存批注都用它开放的 window.__anno。
+ * 样式在 styles/post.css 末尾。用法见 README 的「问 AI」一节。
+ */
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<button type="button" class="anno-fab ai-fab" id="ai-fab" hidden>
+  <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3l1.6 4.4L15 9l-4.4 1.6L9 15l-1.6-4.4L3 9l4.4-1.6z"/><path d="M15.5 13.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>
+</button>
+<aside class="anno-panel ai-panel" id="ai-panel" hidden></aside>
+<script is:inline define:vars={{ title }}>
+  (function () {
+    var prose = document.querySelector('.prose');
+    if (!prose) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var fab = $('ai-fab'), panel = $('ai-panel');
+    var AI_KEY = 'resource-ai-config';
+    var MAX_ARTICLE = 150000;
+    var PRESETS = [
+      ['Gemini', 'https://generativelanguage.googleapis.com/v1beta/openai', 'https://aistudio.google.com/apikey'],
+      ['DeepSeek', 'https://api.deepseek.com', 'https://platform.deepseek.com/api_keys'],
+      ['Kimi', 'https://api.moonshot.cn/v1', 'https://platform.moonshot.cn/console/api-keys'],
+    ];
+
+    var zh = function () { return document.documentElement.dataset.lang === 'zh'; };
+    var t = function (en, cn) { return zh() ? cn : en; };
+    var el = function (tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    };
+    var btn = function (cls, text, fn) {
+      var b = el('button', cls, text);
+      b.type = 'button';
+      b.addEventListener('click', fn);
+      return b;
+    };
+    var anno = function () { return window.__anno; };
+    var toast = function (msg, bad) { if (anno()) anno().toast(msg, bad); };
+
+    var loadCfg = function () {
+      try { var c = JSON.parse(localStorage.getItem(AI_KEY)); return c && c.base && c.key && c.model ? c : null; } catch (e) { return null; }
+    };
+    var cfg = loadCfg();
+    var thread = [];        // { role, content, quote?, question?, error? }
+    var quote = null;       // 待提问的选中片段（capture() 的结果）
+    var busy = null;        // 进行中的请求的 AbortController
+    var view = 'chat';      // 'chat' | 'settings'
+
+    /* ---------- 文章正文（发给模型的背景） ---------- */
+    var articleText = null;
+    var article = function () {
+      if (articleText != null) return articleText;
+      var c = prose.cloneNode(true);
+      c.querySelectorAll('.katex').forEach(function (k) {
+        var a = k.querySelector('annotation');
+        k.replaceWith(document.createTextNode(a ? '$' + a.textContent + '$' : ''));
+      });
+      c.querySelectorAll('.anchor,.copy-btn,script,style,svg,.mermaid-fig,img').forEach(function (n) { n.remove(); });
+      var box = el('div');
+      box.style.cssText = 'position:fixed;left:-99999px;top:0;width:800px;';
+      box.appendChild(c); document.body.appendChild(box);
+      articleText = (c.innerText || c.textContent || '').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAX_ARTICLE);
+      box.remove();
+      return articleText;
+    };
+    var systemPrompt = function () {
+      return '你是一个阅读助手。用户正在读下面这篇文章，会就其中选中的片段提问。\n'
+        + '- 先依据文章内容回答；文章没写的可以用你自己的知识补充，但要说明这部分不是文章里的内容。\n'
+        + '- 直接回答，讲重点，不要客套，不要复述问题。\n'
+        + '- 用用户提问所用的语言回答；用户没写问题文字时，用选中片段的语言。\n'
+        + '- 数学公式用 $...$ 包起来。\n\n'
+        + '文章标题：' + title + '\n\n<article>\n' + article() + '\n</article>';
+    };
+
+    /* ---------- 把模型输出的 Markdown 变成安全的 HTML（先整体转义，再加标记） ---------- */
+    var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var inline = function (s) {
+      var codes = [];
+      s = esc(s).replace(/`([^`\n]+)`/g, function (m, c) { codes.push(c); return '\u0001' + (codes.length - 1) + '\u0001'; });
+      s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[^*\w])\*([^*\s][^*\n]*)\*(?!\w)/g, '$1<em>$2</em>')
+        .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      return s.replace(/\u0001(\d+)\u0001/g, function (m, i) { return '<code>' + codes[+i] + '</code>'; });
+    };
+    var md = function (src) {
+      var lines = src.replace(/\r/g, '').split('\n'), out = [], i = 0, m;
+      var cells = function (l) { return l.trim().replace(/^\||\|$/g, '').split('|'); };
+      while (i < lines.length) {
+        var l = lines[i];
+        if (/^\s*```/.test(l)) {
+          var code = [];
+          for (i++; i < lines.length && !/^\s*```/.test(lines[i]); i++) code.push(lines[i]);
+          i++; out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>');
+        } else if ((m = l.match(/^\s*(#{1,6})\s+(.*)$/))) {
+          out.push('<p class="h">' + inline(m[2]) + '</p>'); i++;
+        } else if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1])) {
+          var h = '<table><thead><tr>' + cells(l).map(function (c) { return '<th>' + inline(c.trim()) + '</th>'; }).join('') + '</tr></thead><tbody>';
+          for (i += 2; i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i]); i++)
+            h += '<tr>' + cells(lines[i]).map(function (c) { return '<td>' + inline(c.trim()) + '</td>'; }).join('') + '</tr>';
+          out.push('<div class="tw">' + h + '</tbody></table></div>');
+        } else if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) {
+          var ordered = /^\s*\d/.test(l), li = [];
+          for (; i < lines.length && (/^\s*([-*+]|\d+[.)])\s+/.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && li.length)); i++) {
+            if (/^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) li.push(lines[i].replace(/^\s*([-*+]|\d+[.)])\s+/, ''));
+            else li[li.length - 1] += ' ' + lines[i].trim();
+          }
+          out.push((ordered ? '<ol>' : '<ul>') + li.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + (ordered ? '</ol>' : '</ul>'));
+        } else if (/^\s*>/.test(l)) {
+          var bq = [];
+          for (; i < lines.length && /^\s*>/.test(lines[i]); i++) bq.push(lines[i].replace(/^\s*>\s?/, ''));
+          out.push('<blockquote>' + inline(bq.join(' ')) + '</blockquote>');
+        } else if (!l.trim()) {
+          i++;
+        } else {
+          var para = [];
+          for (; i < lines.length && lines[i].trim() && !/^\s*(```|#{1,6}\s|>|([-*+]|\d+[.)])\s+)/.test(lines[i]); i++) para.push(lines[i]);
+          out.push('<p>' + para.map(inline).join('<br>') + '</p>');
+        }
+      }
+      return out.join('');
+    };
+
+    /* ---------- 调用模型（流式） ---------- */
+    var url = function (base, path) { return base.replace(/\/+$/, '') + path; };
+    var errorText = function (status, body) {
+      var msg = '';
+      try {
+        var j = JSON.parse(body);
+        if (Array.isArray(j)) j = j[0];
+        msg = (j.error && (j.error.message || j.error)) || j.message || '';
+      } catch (e) { msg = body.slice(0, 200); }
+      var hint = status === 401 || status === 403 ? t('Check the API key.', '请检查密钥是否正确。')
+        : status === 404 ? t('Check the endpoint and the model name.', '请检查接口地址和模型名。')
+        : status === 429 ? t('Rate limit or quota reached.', '触发了限速，或额度用完了。') : '';
+      return 'HTTP ' + status + (msg ? ' · ' + msg : '') + (hint ? ' ' + hint : '');
+    };
+    var send = function (text) {
+      if (busy || !cfg) return;
+      var q = quote; quote = null;
+      var question = text || t('Explain this passage.', '解释这段话。');
+      thread.push({ role: 'user', content: (q ? '选中的片段：\n「' + q.exact + '」\n\n' : '') + question, quote: q, question: question });
+      var reply = { role: 'assistant', content: '', quote: q, question: question, model: cfg.model };
+      thread.push(reply);
+      busy = new AbortController();
+      render();
+      // 出错的那一轮（问题和空回答）不带进后面的对话
+      var messages = [{ role: 'system', content: systemPrompt() }];
+      thread.forEach(function (m, i) {
+        if (m === reply || m.error || (thread[i + 1] && thread[i + 1].error)) return;
+        messages.push({ role: m.role, content: m.content });
+      });
+      fetch(url(cfg.base, '/chat/completions'), {
+        method: 'POST', signal: busy.signal,
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.key },
+        body: JSON.stringify({ model: cfg.model, messages: messages, stream: true }),
+      }).then(function (r) {
+        if (!r.ok) return r.text().then(function (b) { throw new Error(errorText(r.status, b)); });
+        var reader = r.body.getReader(), dec = new TextDecoder(), buf = '';
+        var pump = function () {
+          return reader.read().then(function (x) {
+            if (x.done) return;
+            buf += dec.decode(x.value, { stream: true });
+            var parts = buf.split('\n'); buf = parts.pop();
+            parts.forEach(function (line) {
+              line = line.trim();
+              if (line.indexOf('data:') !== 0) return;
+              var d = line.slice(5).trim();
+              if (!d || d === '[DONE]') return;
+              try {
+                var j = JSON.parse(d), c = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+                if (c) { reply.content += c; paintReply(reply); }
+              } catch (e) {}
+            });
+            return pump();
+          });
+        };
+        return pump();
+      }).catch(function (e) {
+        if (e.name === 'AbortError') { if (!reply.content) reply.stopped = true; return; }
+        reply.error = e.message === 'Failed to fetch'
+          ? t('Network error: the endpoint is unreachable from this network, or it does not allow calls from a web page.', '网络错误：当前网络连不上这个接口，或者它不允许网页直接调用。')
+          : e.message;
+      }).then(function () {
+        if (!reply.content && !reply.error) {
+          if (reply.stopped) { thread.splice(thread.indexOf(reply) - 1, 2); quote = q; }
+          else reply.error = t('The model returned nothing.', '模型没有返回内容。');
+        }
+        busy = null; render();
+      });
+    };
+    /** 流式输出时只更新最后一条回答，不重画整个面板。 */
+    var paintReply = function (reply) {
+      var box = panel.querySelector('.ai-msg.assistant:last-of-type .ai-text');
+      if (!box) return;
+      var list = panel.querySelector('.ai-list'), stick = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+      box.innerHTML = md(reply.content);
+      if (stick) list.scrollTop = list.scrollHeight;
+    };
+
+    /* ---------- 界面 ---------- */
+    var head = function () {
+      var h = el('div', 'anno-head');
+      h.appendChild(el('strong', null, view === 'settings' ? t('AI settings', 'AI 设置') : t('Ask AI', '问 AI')));
+      var tools = el('div', 'ai-tools');
+      if (view === 'chat' && cfg) {
+        var list = cfg.models && cfg.models.length ? cfg.models.slice() : [];
+        if (list.indexOf(cfg.model) < 0) list.unshift(cfg.model);
+        var sel = el('select', 'ai-model');
+        list.forEach(function (m) { var o = el('option', null, m); o.value = m; sel.appendChild(o); });
+        sel.value = cfg.model; sel.title = t('Model', '模型');
+        sel.addEventListener('change', function () {
+          cfg.model = sel.value;
+          try { localStorage.setItem(AI_KEY, JSON.stringify(cfg)); } catch (e) {}
+        });
+        tools.appendChild(sel);
+        var n = btn('anno-x', '↺', function () { if (busy) busy.abort(); thread = []; quote = null; render(); });
+        n.title = t('New chat', '新对话'); tools.appendChild(n);
+        var s = btn('anno-x', '⚙', function () { view = 'settings'; render(); });
+        s.title = t('Settings', '设置'); tools.appendChild(s);
+      }
+      var x = btn('anno-x', '✕', function () { panel.hidden = true; });
+      x.setAttribute('aria-label', t('Close', '关闭'));
+      tools.appendChild(x);
+      h.appendChild(tools);
+      return h;
+    };
+
+    var renderChat = function () {
+      var list = el('div', 'ai-list');
+      if (!thread.length) list.appendChild(el('p', 'anno-empty', t(
+        'Select text in the article and click "Ask AI", or just type a question about this article.',
+        '在正文里选中一段文字，点「问 AI」；也可以直接在下面输入关于这篇文章的问题。')));
+      thread.forEach(function (m) {
+        var box = el('div', 'ai-msg ' + m.role);
+        if (m.role === 'user') {
+          if (m.quote) box.appendChild(el('div', 'ai-quote', m.quote.exact));
+          box.appendChild(el('div', 'ai-q', m.question));
+        } else {
+          var tx = el('div', 'ai-text');
+          if (m.content) tx.innerHTML = md(m.content);
+          else if (!m.error) tx.appendChild(el('span', 'ai-wait', t('Thinking…', '思考中…')));
+          box.appendChild(tx);
+          if (m.error) box.appendChild(el('div', 'ai-err', m.error));
+          if (m.content && !(busy && m === thread[thread.length - 1])) {
+            var row = el('div', 'ai-acts');
+            row.appendChild(btn('anno-link', t('Copy', '复制'), function () {
+              navigator.clipboard.writeText(m.content).then(function () { toast(t('Copied', '已复制')); });
+            }));
+            if (m.quote && m.quote.prefix != null && anno() && anno().signedIn()) {
+              var sv = btn('anno-link', m.saved ? t('Saved', '已存为批注') : t('Save as annotation', '存为批注'), function () {
+                if (m.saved) return;
+                var note = t('AI answer', 'AI 回答') + '（' + m.model + '）\n' + t('Q: ', '问：') + m.question + '\n\n' + m.content.trim();
+                if (anno().addNote(m.quote, note)) { m.saved = true; render(); }
+              });
+              sv.title = t('Visible to all readers once saved', '存了之后所有读者可见');
+              row.appendChild(sv);
+            }
+            box.appendChild(row);
+          }
+        }
+        list.appendChild(box);
+      });
+      panel.appendChild(list);
+
+      var foot = el('div', 'ai-foot');
+      if (quote) {
+        var chip = el('div', 'ai-quote pending', quote.exact);
+        var rm = btn('anno-x', '✕', function () { quote = null; render(); });
+        chip.appendChild(rm);
+        foot.appendChild(chip);
+        var quick = el('div', 'ai-quick');
+        [[t('Explain', '解释'), t('Explain this passage in plain words.', '用大白话解释这段话。')],
+         [t('Example', '举例'), t('Give a concrete worked example for this passage.', '给这段话举一个具体的、带数字的例子。')],
+         [t('Critique', '找问题'), t('What is questionable or missing in this passage?', '这段话有什么站不住脚或者没说清楚的地方？')]]
+          .forEach(function (p) { quick.appendChild(btn('anno-btn', p[0], function () { send(p[1]); })); });
+        foot.appendChild(quick);
+      }
+      var form = el('form', 'ai-form');
+      var ta = el('textarea');
+      ta.rows = 2;
+      ta.placeholder = quote ? t('Ask about the selection… (Enter to send)', '就选中的片段提问…（回车发送）') : t('Ask about this article… (Enter to send)', '就这篇文章提问…（回车发送）');
+      var go = el('button', 'anno-btn primary', busy ? t('Stop', '停止') : t('Send', '发送'));
+      go.type = 'submit';
+      form.appendChild(ta); form.appendChild(go);
+      var submit = function () {
+        if (busy) { busy.abort(); return; }
+        var v = ta.value.trim();
+        if (!v && !quote) return;
+        send(v);
+      };
+      form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+      ta.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); if (!busy) submit(); }
+      });
+      foot.appendChild(form);
+      panel.appendChild(foot);
+      list.scrollTop = list.scrollHeight;
+      if (!busy && matchMedia('(hover: hover)').matches) ta.focus();
+    };
+
+    var renderSettings = function () {
+      var box = el('div', 'ai-set');
+      var c = cfg || { base: PRESETS[0][1], key: '', model: '', models: [] };
+      box.appendChild(el('p', null, t(
+        'Your browser calls the model API directly with your own key. The key stays in this browser unless you fill in the password below.',
+        '浏览器拿你自己的密钥直接调用模型接口。密钥只存在这个浏览器里，除非你填了最下面的密码。')));
+
+      var field = function (label, input) { var l = el('label'); l.appendChild(el('span', null, label)); l.appendChild(input); box.appendChild(l); return input; };
+      var pre = el('select');
+      PRESETS.forEach(function (p) { var o = el('option', null, p[0]); o.value = p[1]; pre.appendChild(o); });
+      var custom = el('option', null, t('Custom', '自定义')); custom.value = ''; pre.appendChild(custom);
+      field(t('Provider', '服务商'), pre);
+      var base = el('input'); base.type = 'url'; base.value = c.base; base.spellcheck = false;
+      field(t('Endpoint', '接口地址'), base);
+      var key = el('input'); key.type = 'password'; key.value = c.key; key.autocomplete = 'off'; key.spellcheck = false;
+      var keyLabel = field(t('API key', '密钥'), key).parentNode;
+      var keyLink = el('a', null, t('Get a key', '去生成密钥')); keyLink.target = '_blank'; keyLink.rel = 'noopener';
+      var keyHint = el('span', null, ' · '); keyHint.appendChild(keyLink);
+      keyLabel.querySelector('span').appendChild(keyHint);
+      var syncPreset = function () {
+        var hit = PRESETS.filter(function (p) { return p[1] === base.value.trim().replace(/\/+$/, ''); })[0];
+        pre.value = hit ? hit[1] : '';
+        keyHint.hidden = !hit; if (hit) keyLink.href = hit[2];
+      };
+      pre.addEventListener('change', function () { if (pre.value) base.value = pre.value; models = []; fill(); syncPreset(); });
+      base.addEventListener('input', syncPreset);
+
+      var models = (c.models || []).slice();
+      var model = el('select');
+      var fill = function (keep) {
+        var cur = keep || model.value || c.model;
+        model.textContent = '';
+        var list = models.slice();
+        if (cur && list.indexOf(cur) < 0) list.unshift(cur);
+        if (!list.length) { var o = el('option', null, t('Click "Load models" first', '先点「获取模型列表」')); o.value = ''; model.appendChild(o); }
+        list.forEach(function (m) { var o = el('option', null, m); o.value = m; model.appendChild(o); });
+        if (cur) model.value = cur;
+      };
+      var row = el('div', 'ai-row');
+      row.appendChild(model);
+      var load = btn('anno-btn', t('Load models', '获取模型列表'), function () {
+        if (!base.value.trim() || !key.value.trim()) return toast(t('Fill in the endpoint and the key first.', '先填接口地址和密钥。'), true);
+        load.disabled = true;
+        fetch(url(base.value.trim(), '/models'), { headers: { Authorization: 'Bearer ' + key.value.trim() } }).then(function (r) {
+          if (!r.ok) return r.text().then(function (b) { throw new Error(errorText(r.status, b)); });
+          return r.json();
+        }).then(function (j) {
+          models = (j.data || []).map(function (m) { return String(m.id).replace(/^models\//, ''); })
+            .filter(function (id) { return !/embed|image|imagen|veo|tts|audio|whisper|aqa|live|robotics|moderation/i.test(id); }).sort();
+          if (!models.length) throw new Error(t('no chat models in the list', '列表里没有可用的对话模型'));
+          fill(models.indexOf(model.value) >= 0 ? model.value : models[0]);
+          toast(t(models.length + ' models loaded — pick one', '拿到 ' + models.length + ' 个模型，请选一个'));
+        }).catch(function (e) {
+          toast(t('Could not load models: ', '获取模型列表失败：') + (e.message === 'Failed to fetch' ? t('endpoint unreachable', '连不上接口') : e.message), true);
+        }).then(function () { load.disabled = false; });
+      });
+      row.appendChild(load);
+      var ml = el('label'); ml.appendChild(el('span', null, t('Default model (switchable in the chat header)', '默认模型（对话窗口顶部可以随时切换）'))); ml.appendChild(row); box.appendChild(ml);
+      fill(); syncPreset();
+
+      var pw = el('input'); pw.type = 'password'; pw.autocomplete = 'current-password';
+      pw.placeholder = t('Optional', '可不填');
+      var canSync = anno() && anno().signedIn();
+      if (canSync) field(t('Annotation password — fill in to also store the key encrypted in the repository, so other browsers unlock it with the password', '批注密码：填了就把密钥加密后一并存进仓库，换浏览器输密码即可'), pw);
+
+      var acts = el('div', 'ai-row end');
+      if (cfg) {
+        acts.appendChild(btn('anno-btn danger', t('Remove', '清除'), function () {
+          if (!confirm(t('Remove the AI settings from this browser?', '清除这个浏览器里的 AI 设置？'))) return;
+          try { localStorage.removeItem(AI_KEY); } catch (e) {}
+          cfg = null; thread = []; view = 'chat'; refresh(); render();
+        }));
+        acts.appendChild(btn('anno-btn', t('Cancel', '取消'), function () { view = 'chat'; render(); }));
+      }
+      var save = btn('anno-btn primary', t('Save', '保存'), function () {
+        var next = { base: base.value.trim().replace(/\/+$/, ''), key: key.value.trim(), model: model.value, models: models };
+        if (!next.base || !next.key) return toast(t('Fill in the endpoint and the key.', '请填接口地址和密钥。'), true);
+        if (!next.model) return toast(t('Load the model list and pick a model.', '请先获取模型列表并选一个模型。'), true);
+        try { localStorage.setItem(AI_KEY, JSON.stringify(next)); } catch (e) {}
+        cfg = next; refresh();
+        var done = function () { view = 'chat'; render(); };
+        if (!pw.value) { toast(t('Saved in this browser', '已保存在这个浏览器')); return done(); }
+        save.disabled = true;
+        anno().syncKey(pw.value).then(function () { toast(t('Saved, and stored encrypted in the repository', '已保存，并加密存进仓库')); done(); })
+          .catch(function (e) { save.disabled = false; toast(t('Saved in this browser, but not stored in the repository: ', '已保存在这个浏览器，但没能存进仓库：') + e.message, true); });
+      });
+      acts.appendChild(save);
+      box.appendChild(acts);
+      panel.appendChild(box);
+    };
+
+    var render = function () {
+      if (panel.hidden) return;
+      if (!cfg) view = 'settings';
+      panel.textContent = '';
+      panel.appendChild(head());
+      if (view === 'settings') renderSettings(); else renderChat();
+    };
+    var open = function (v) {
+      view = v || 'chat';
+      panel.hidden = false;
+      if ($('anno-panel')) $('anno-panel').hidden = true;
+      render();
+    };
+    /** 悬浮球只给站长看：已登录，或这个浏览器里已有 AI 配置。 */
+    var refresh = function () {
+      if (!cfg) cfg = loadCfg();
+      fab.hidden = !(cfg || (anno() && anno().signedIn()));
+      fab.title = t('Ask AI', '问 AI');
+      if (fab.hidden) panel.hidden = true;
+    };
+    fab.addEventListener('click', function () { if (panel.hidden) open('chat'); else panel.hidden = true; });
+    document.addEventListener('anno-change', function () {
+      if (!loadCfg()) cfg = null;
+      refresh();
+    });
+    document.addEventListener('langchange', function () { refresh(); render(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden && !busy) panel.hidden = true; });
+
+    window.__ask = {
+      ready: function () { return !!cfg; },
+      ask: function (q) { quote = q; open('chat'); },
+      settings: function () { open('settings'); },
+    };
+    refresh();
+  })();
+</script>

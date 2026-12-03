@@ -48,7 +48,7 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
     if (!prose) return;
     var $ = function (id) { return document.getElementById(id); };
     var bar = $('anno-bar'), pop = $('anno-pop'), panel = $('anno-panel'), fab = $('anno-fab'), toastEl = $('anno-toast');
-    var TOKEN_KEY = 'resource-notes-token';
+    var TOKEN_KEY = 'resource-notes-token', AI_KEY = 'resource-ai-config';
     var COLORS = ['yellow', 'green', 'blue', 'pink'];
     var SKIP = '.anchor,.copy-btn,.katex-mathml,script,style,svg,pre[data-language="mermaid"],.mermaid-fig';
     var CONTEXT = 32, MAX_LEN = 3000;
@@ -170,6 +170,7 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
         ? t('Annotations: ' + n + ' · signed in', '批注 ' + n + ' 条 · 已登录')
         : n ? t(n + ' annotation' + (n > 1 ? 's' : '') + ' on this page', '本页有 ' + n + ' 条批注') : t('Annotations', '批注');
       if (!panel.hidden) renderPanel();
+      document.dispatchEvent(new CustomEvent('anno-change'));
     };
 
     var place = function (box, rect, below) {
@@ -245,15 +246,30 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
     };
 
     var showBar = function () {
-      if (!token || !pop.hidden) { bar.hidden = true; return; }
+      var ai = window.__ask && window.__ask.ready();
+      if ((!token && !ai) || !pop.hidden) { bar.hidden = true; return; }
       var r = selectionIn();
       if (!r) { bar.hidden = true; return; }
       bar.textContent = '';
-      bar.appendChild(dots(null, function (c) { create(c, false); }));
-      var b = el('button', 'anno-btn', t('Note', '批注'));
-      b.type = 'button';
-      b.addEventListener('click', function () { create(COLORS[0], true); });
-      bar.appendChild(b);
+      if (token) {
+        bar.appendChild(dots(null, function (c) { create(c, false); }));
+        var b = el('button', 'anno-btn', t('Note', '批注'));
+        b.type = 'button';
+        b.addEventListener('click', function () { create(COLORS[0], true); });
+        bar.appendChild(b);
+      }
+      if (ai) {
+        var q = el('button', 'anno-btn', t('Ask AI', '问 AI'));
+        q.type = 'button';
+        q.addEventListener('click', function () {
+          var rr = selectionIn();
+          if (!rr) return;
+          var c = capture(rr) || { exact: rr.toString().replace(/\s+/g, ' ').trim() };
+          getSelection().removeAllRanges(); bar.hidden = true;
+          window.__ask.ask(c);
+        });
+        bar.appendChild(q);
+      }
       var rects = r.getClientRects();
       place(bar, rects.length ? rects[0] : r.getBoundingClientRect(), matchMedia('(hover: none)').matches);
     };
@@ -384,10 +400,16 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
         out.type = 'button';
         out.addEventListener('click', function () {
           token = null; sha = null;
-          try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+          try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(AI_KEY); } catch (e) {}
           bar.hidden = true; closePop(); refreshChrome();
         });
         foot.appendChild(out);
+        if (window.__ask) {
+          var ail = el('button', 'anno-link', t('AI settings', 'AI 设置'));
+          ail.type = 'button';
+          ail.addEventListener('click', function () { window.__ask.settings(); });
+          foot.appendChild(ail);
+        }
         var pdet = el('details');
         pdet.appendChild(el('summary', null, t('Set a password for other browsers', '设置密码（换浏览器时免贴令牌）')));
         pdet.appendChild(el('p', null, t(
@@ -424,9 +446,12 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
           e.preventDefault();
           if (!uinp.value) return;
           ugo.disabled = true;
-          unlock(uinp.value).then(function (v) {
-            token = v;
-            try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {}
+          unlock(uinp.value).then(function (o) {
+            token = o.token;
+            try {
+              localStorage.setItem(TOKEN_KEY, o.token);
+              if (o.ai) localStorage.setItem(AI_KEY, JSON.stringify(o.ai));
+            } catch (e) {}
             toast(t('Signed in', '已登录'));
             return pull();
           }).catch(function (err) { toast(t('Sign-in failed: ', '登录失败：') + err.message, true); })
@@ -468,7 +493,7 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
     };
     var togglePanel = function () {
       panel.hidden = !panel.hidden;
-      if (!panel.hidden) renderPanel();
+      if (!panel.hidden) { renderPanel(); if ($('ai-panel')) $('ai-panel').hidden = true; }
     };
     fab.addEventListener('click', togglePanel);
     $('anno-open').addEventListener('click', togglePanel);
@@ -511,7 +536,9 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
     var storeKey = function (password) {
       var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
       return derive(password, salt, ITER).then(function (key) {
-        return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(token));
+        var ai = null;
+        try { ai = JSON.parse(localStorage.getItem(AI_KEY)); } catch (e) {}
+        return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(JSON.stringify({ token: token, ai: ai })));
       }).then(function (data) {
         var body = JSON.stringify({ version: 1, kdf: 'PBKDF2-SHA256', iterations: ITER, cipher: 'AES-256-GCM', salt: b64(salt), iv: b64(iv), data: b64(data) }, null, 1) + '\n';
         return fetch(KEY_API + '?ref=main&_=' + Date.now(), { headers: headers(token), cache: 'no-store' }).then(function (r) {
@@ -523,19 +550,37 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
         });
       }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); });
     };
-    /** 从仓库取回加密的令牌，用密码解开。 */
-    var unlock = function (password) {
+    /** 读仓库里的加密文件；还没有时返回 null。 */
+    var readKey = function () {
       return fetch(KEY_API + '?ref=main&_=' + Date.now(), { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' }).then(function (r) {
-        if (r.status === 404) throw new Error(t('no password has been set yet; sign in with the token first', '还没设置过密码，请先用令牌登录'));
+        if (r.status === 404) return null;
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      }).then(function (j) {
-        var k = JSON.parse(decode(j.content));
-        return derive(password, unb64(k.salt), k.iterations).then(function (key) {
-          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(k.iv) }, key, unb64(k.data));
-        }).then(function (buf) { return new TextDecoder().decode(buf); },
-          function () { throw new Error(t('wrong password', '密码不对')); });
+        return r.json().then(function (j) { return JSON.parse(decode(j.content)); });
       });
+    };
+    /** 用密码解开加密文件，返回 { token, ai }。早期版本里存的只是令牌本身。 */
+    var openKey = function (password, k) {
+      return derive(password, unb64(k.salt), k.iterations).then(function (key) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(k.iv) }, key, unb64(k.data));
+      }).then(function (buf) {
+        var v = new TextDecoder().decode(buf);
+        try { var o = JSON.parse(v); if (o && o.token) return o; } catch (e) {}
+        return { token: v, ai: null };
+      }, function () { throw new Error(t('wrong password', '密码不对')); });
+    };
+    var unlock = function (password) {
+      return readKey().then(function (k) {
+        if (!k) throw new Error(t('no password has been set yet; sign in with the token first', '还没设置过密码，请先用令牌登录'));
+        return openKey(password, k);
+      });
+    };
+    /** 改了 AI 配置后重新加密保存。密码要和已设的一致；还没设过就当作新设。 */
+    var syncKey = function (password) {
+      if (!token) return Promise.reject(new Error(t('sign in first', '请先登录')));
+      return readKey().then(function (k) {
+        if (k) return openKey(password, k);
+        if (password.length < 12) throw new Error(t('use at least 12 characters', '密码至少 12 位'));
+      }).then(function () { return storeKey(password); });
     };
     /** 读仓库里的最新内容，返回批注数组（文件不存在时是空数组），同时记下版本。 */
     var fetchRemote = function () {
@@ -585,6 +630,21 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
       }).catch(function (e) {
         toast(t('Not saved: ', '没有保存成功：') + e.message + t(' Reload the page before trying again.', '。请刷新页面后再试。'), true);
       });
+    };
+
+    /* ---------- 给「问 AI」（components/AskAI.astro）用的接口 ---------- */
+    window.__anno = {
+      signedIn: function () { return !!token; },
+      toast: toast,
+      syncKey: syncKey,
+      /** 把一段回答存成批注。anchor 是 capture() 的结果。 */
+      addNote: function (anchor, note) {
+        if (!token || !anchor || anchor.prefix == null) return false;
+        if (anchor.exact.length > MAX_LEN) { toast(t('Selection is too long to annotate.', '选中的文字太长，请分段批注。'), true); return false; }
+        items.push({ id: newId(), exact: anchor.exact, prefix: anchor.prefix, suffix: anchor.suffix, pos: anchor.pos, color: 'blue', note: note, created: new Date().toISOString() });
+        paint(); refreshChrome(); save(t('Saved as annotation', '已存为批注'));
+        return true;
+      },
     };
 
     paint();

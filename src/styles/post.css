@@ -277,4 +277,53 @@ mark.anno:hover, mark.anno.flash { background: rgba(var(--c), .6); }
 @media (min-width: 1000px) {
   html.pdf-split .anno-fab, html.pdf-split .anno-panel { right: calc(var(--pdf-w, 50vw) + 20px); }
 }
+
+/* 问 AI（components/AskAI.astro）：悬浮球在批注按钮上方，对话浮窗和批注面板同一位置 */
+.ai-fab { bottom: 120px; padding: 0; color: var(--accent); }
+.ai-panel { bottom: 170px; width: min(440px, calc(100vw - 40px)); height: min(72vh, 660px); max-height: calc(100vh - 190px); }
+.ai-tools { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.ai-model { font: inherit; font-size: 12px; max-width: 170px; padding: 3px 4px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--muted); }
+.ai-list { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
+.ai-msg.user { align-self: flex-end; max-width: 92%; background: var(--chip); border-radius: 10px; padding: 8px 11px; }
+.ai-q { line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-quote { color: var(--muted); font-size: 12.5px; line-height: 1.55; border-left: 3px solid var(--accent); padding-left: 8px; margin-bottom: 6px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ai-quote.pending { position: relative; padding-right: 22px; margin: 0 0 8px; }
+.ai-quote.pending .anno-x { position: absolute; right: 0; top: -2px; }
+.ai-text { line-height: 1.7; overflow-wrap: anywhere; }
+.ai-text > :first-child { margin-top: 0; }
+.ai-text > :last-child { margin-bottom: 0; }
+.ai-text p, .ai-text ul, .ai-text ol, .ai-text pre, .ai-text blockquote, .ai-text .tw { margin: 0 0 9px; }
+.ai-text p.h { font-weight: 650; margin-top: 12px; }
+.ai-text ul, .ai-text ol { padding-left: 20px; }
+.ai-text li { margin: 3px 0; }
+.ai-text code { font: 12px/1.5 var(--mono); background: var(--chip); padding: 1px 4px; border-radius: 4px; }
+.ai-text pre { background: var(--chip); padding: 9px 11px; border-radius: 8px; overflow-x: auto; }
+.ai-text pre code { background: none; padding: 0; }
+.ai-text blockquote { border-left: 3px solid var(--rule); padding-left: 10px; color: var(--muted); }
+.ai-text .tw { overflow-x: auto; }
+.ai-text table { border-collapse: collapse; font-size: 12.5px; }
+.ai-text th, .ai-text td { border: 1px solid var(--rule); padding: 4px 8px; text-align: left; }
+.ai-text a { color: var(--accent); }
+.ai-wait { color: var(--hint); }
+.ai-err { color: var(--warm); font-size: 12.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.ai-acts { display: flex; gap: 14px; margin-top: 6px; font-size: 12px; }
+.ai-acts .anno-link { color: var(--hint); text-decoration: none; }
+.ai-acts .anno-link:hover { color: var(--accent); }
+.ai-foot { border-top: 1px solid var(--rule); padding: 10px 14px; }
+.ai-quick { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.ai-quick .anno-btn { font-size: 12px; padding: 3px 9px; }
+.ai-form { display: flex; gap: 8px; align-items: flex-end; }
+.ai-form textarea { flex: 1; min-width: 0; resize: none; font: inherit; line-height: 1.5; padding: 7px 9px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--text); }
+.ai-form textarea:focus, .ai-set input:focus, .ai-set select:focus { outline: none; border-color: var(--accent); }
+.ai-set { overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.ai-set p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.ai-set label { display: flex; flex-direction: column; gap: 4px; }
+.ai-set label > span { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.ai-set label a { color: var(--accent); }
+.ai-set input, .ai-set select { font: inherit; font-size: 12.5px; min-width: 0; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 7px; background: var(--bg); color: var(--text); }
+.ai-set input { font-family: var(--mono); font-size: 12px; }
+.ai-row { display: flex; gap: 8px; align-items: center; }
+.ai-row select { flex: 1; }
+.ai-row.end { justify-content: flex-end; margin-top: 4px; }
+@media (max-width: 520px) { .ai-panel { bottom: 16px; height: min(80vh, 660px); max-height: calc(100vh - 32px); } }
 @media print { .anno-fab, .anno-foot, .anno-bar, .anno-pop, .anno-panel, .anno-toast { display: none !important; } }
