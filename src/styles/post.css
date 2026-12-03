@@ -339,3 +339,12 @@ mark.anno:hover, mark.anno.flash { background: rgba(var(--c), .6); }
 .ai-row.end { justify-content: flex-end; margin-top: 4px; }
 @media (max-width: 520px) { .ai-panel { bottom: 16px; height: min(80vh, 660px); max-height: calc(100vh - 32px); } }
 @media print { .anno-fab, .anno-foot, .anno-bar, .anno-pop, .anno-panel, .anno-toast { display: none !important; } }
+
+/* 右下角三个悬浮按钮上色：问 AI 实心，批注和回到顶部淡蓝底 */
+.anno-fab, .to-top {
+  background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--card));
+}
+.anno-fab:hover, .to-top:hover { background: color-mix(in srgb, var(--accent) 22%, var(--card)); border-color: var(--accent); }
+.anno-fab.ai-fab { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.anno-fab.ai-fab:hover { background: color-mix(in srgb, var(--accent) 85%, var(--text)); color: var(--bg); }
