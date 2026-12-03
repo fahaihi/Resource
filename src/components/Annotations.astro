@@ -163,7 +163,7 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
 
     var refreshChrome = function () {
       var n = items.length;
-      fab.hidden = !(n || token);
+      fab.hidden = false;
       $('anno-count').textContent = n ? String(n) : '';
       fab.title = t('Annotations', '批注');
       $('anno-open').textContent = token
