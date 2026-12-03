@@ -5,7 +5,8 @@
  * 存储：仓库里的 annotations/<专题>/<文章>.json，每篇文章一个文件。
  *   - 读者：批注在构建时写进页面，不发额外请求。
  *   - 站长：在浏览器里填一次 GitHub 令牌（只存在这个浏览器的 localStorage 里），
- *     之后选中文字就会出现工具条；每次改动通过 GitHub 接口提交到仓库，
+ *     之后选中文字就会出现工具条；可以再设一个密码，令牌加密后存到
+ *     annotations/_key.json，换浏览器时只输密码；每次改动通过 GitHub 接口提交到仓库，
  *     提交会触发重新部署，一两分钟后其他读者就能看到。
  *
  * 定位：记下高亮的原文和前后各一小段文字，打开页面时在正文里重新找到它；
@@ -387,13 +388,55 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
           bar.hidden = true; closePop(); refreshChrome();
         });
         foot.appendChild(out);
+        var pdet = el('details');
+        pdet.appendChild(el('summary', null, t('Set a password for other browsers', '设置密码（换浏览器时免贴令牌）')));
+        pdet.appendChild(el('p', null, t(
+          'The token is encrypted with this password and saved to the repository. On another browser, the password alone signs you in. The encrypted file is public, so use a long password (12+ characters) that you use nowhere else.',
+          '令牌会用这个密码加密后存进仓库。以后换浏览器，只输密码就能登录。加密后的文件是公开的，所以密码要长（至少 12 位），并且不要和别处的密码相同。')));
+        var pform = el('form');
+        var p1 = el('input'), p2 = el('input');
+        p1.type = p2.type = 'password'; p1.autocomplete = p2.autocomplete = 'new-password';
+        p1.placeholder = t('Password', '密码'); p2.placeholder = t('Repeat', '再输一次');
+        var pgo = el('button', 'anno-btn primary', t('Save', '保存'));
+        pgo.type = 'submit';
+        pform.appendChild(p1); pform.appendChild(p2); pform.appendChild(pgo);
+        pform.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (p1.value.length < 12) return toast(t('Use at least 12 characters.', '密码至少 12 位。'), true);
+          if (p1.value !== p2.value) return toast(t('The two passwords differ.', '两次输入不一致。'), true);
+          pgo.disabled = true;
+          storeKey(p1.value).then(function () { toast(t('Password set', '密码已设置')); pdet.open = false; p1.value = p2.value = ''; })
+            .catch(function (err) { toast(t('Could not set the password: ', '设置密码失败：') + err.message, true); })
+            .then(function () { pgo.disabled = false; });
+        });
+        pdet.appendChild(pform);
+        foot.appendChild(pdet);
       } else {
         var det = el('details');
         det.appendChild(el('summary', null, t('Owner sign-in', '站长登录')));
+        var uform = el('form');
+        var uinp = el('input');
+        uinp.type = 'password'; uinp.placeholder = t('Password', '密码'); uinp.autocomplete = 'current-password';
+        var ugo = el('button', 'anno-btn primary', t('Unlock', '解锁'));
+        ugo.type = 'submit';
+        uform.appendChild(uinp); uform.appendChild(ugo);
+        uform.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!uinp.value) return;
+          ugo.disabled = true;
+          unlock(uinp.value).then(function (v) {
+            token = v;
+            try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {}
+            toast(t('Signed in', '已登录'));
+            return pull();
+          }).catch(function (err) { toast(t('Sign-in failed: ', '登录失败：') + err.message, true); })
+            .then(function () { ugo.disabled = false; if (token) refreshChrome(); else uinp.select(); });
+        });
+        det.appendChild(uform);
         var p = el('p');
         p.appendChild(document.createTextNode(t(
-          'Only the site owner can write. Paste a GitHub fine-grained token for ' + repo + ' with "Contents: Read and write". It is stored only in this browser. ',
-          '只有站长能写批注。粘贴一个 GitHub 细粒度令牌：仓库只选 ' + repo + '，权限 Contents 设为 Read and write。令牌只保存在这个浏览器里。')));
+          'First time, or no password set yet: paste a GitHub fine-grained token for ' + repo + ' with "Contents: Read and write". After signing in you can set a password, so other browsers never need the token. ',
+          '第一次使用、还没设过密码：粘贴一个 GitHub 细粒度令牌，仓库只选 ' + repo + '，权限 Contents 设为 Read and write。登录后可以设一个密码，以后换浏览器就不用再贴令牌。')));
         var a = el('a', null, t('Create a token', '去生成令牌'));
         a.href = 'https://github.com/settings/personal-access-tokens/new'; a.target = '_blank'; a.rel = 'noopener';
         p.appendChild(a);
@@ -444,6 +487,55 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
       var bin = atob(b64.replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return new TextDecoder().decode(bytes);
+    };
+    /* ---------- 密码登录：令牌用密码加密后存在仓库的 annotations/_key.json ---------- */
+    var KEY_API = 'https://api.github.com/repos/' + repo + '/contents/annotations/_key.json';
+    var ITER = 600000;
+    var b64 = function (buf) {
+      var bytes = new Uint8Array(buf), bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    };
+    var unb64 = function (s) {
+      var bin = atob(s), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    };
+    var derive = function (password, salt, iter) {
+      return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: iter }, k,
+          { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      });
+    };
+    /** 用密码加密当前令牌，提交到仓库。 */
+    var storeKey = function (password) {
+      var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      return derive(password, salt, ITER).then(function (key) {
+        return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(token));
+      }).then(function (data) {
+        var body = JSON.stringify({ version: 1, kdf: 'PBKDF2-SHA256', iterations: ITER, cipher: 'AES-256-GCM', salt: b64(salt), iv: b64(iv), data: b64(data) }, null, 1) + '\n';
+        return fetch(KEY_API + '?ref=main&_=' + Date.now(), { headers: headers(token), cache: 'no-store' }).then(function (r) {
+          return r.ok ? r.json().then(function (j) { return j.sha; }) : null;
+        }).then(function (old) {
+          var payload = { message: 'notes: update key', branch: 'main', content: encode(body) };
+          if (old) payload.sha = old;
+          return fetch(KEY_API, { method: 'PUT', headers: headers(token), body: JSON.stringify(payload) });
+        });
+      }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); });
+    };
+    /** 从仓库取回加密的令牌，用密码解开。 */
+    var unlock = function (password) {
+      return fetch(KEY_API + '?ref=main&_=' + Date.now(), { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' }).then(function (r) {
+        if (r.status === 404) throw new Error(t('no password has been set yet; sign in with the token first', '还没设置过密码，请先用令牌登录'));
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        var k = JSON.parse(decode(j.content));
+        return derive(password, unb64(k.salt), k.iterations).then(function (key) {
+          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(k.iv) }, key, unb64(k.data));
+        }).then(function (buf) { return new TextDecoder().decode(buf); },
+          function () { throw new Error(t('wrong password', '密码不对')); });
+      });
     };
     /** 读仓库里的最新内容，返回批注数组（文件不存在时是空数组），同时记下版本。 */
     var fetchRemote = function () {

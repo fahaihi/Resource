@@ -168,12 +168,16 @@ pdf: <专题名>/talk.pdf
 - 站长在网页上保存时，浏览器直接调 GitHub API 往 `main` 提交一次（提交信息 `notes: <专题>/<文章>`），随后自动重新部署，别人约 1–2 分钟后能看到。
 - 定位靠「原文片段 + 前后文」，文章改动后找不到位置的批注会在列表里标出，不会丢。
 
-**第一次使用（每个浏览器一次）**
+**第一次使用（只做一次）**
 
 1. 打开 <https://github.com/settings/personal-access-tokens/new>，建一个 fine-grained token：Repository access 只选 `fahaihi/Resource`，Permissions 里 Contents 设为 Read and write，其余不动。
 2. 在任意文章页点右下角铅笔按钮（或文末的 Annotations 链接）→ 站长登录 → 粘贴 token。
 
-token 只存在该浏览器的 localStorage 里，不进仓库。换浏览器再粘贴一次即可。
+3. 在同一个面板里点「设置密码」，设一个至少 12 位的密码。
+
+之后换浏览器不用再碰 token：站长登录 → 输密码 → 解锁。
+
+原理：token 用密码加密（PBKDF2 60 万轮 + AES-256-GCM）后存进 `annotations/_key.json`。这个文件是公开的，安全性全靠密码强度，所以密码要长，且不要和别处的相同。token 本身的权限只有这一个仓库的内容读写。想作废时到 GitHub 删掉该 token，再重新生成、重新设密码即可。明文 token 只存在各浏览器的 localStorage 里。
 
 **用法**：选中文字 → 点颜色圆点高亮，或点「批注」写一段话。点已有高亮可改色、改批注、删除。
 
