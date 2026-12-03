@@ -9,7 +9,7 @@
  *
  * 每次提问会把整篇文章作为背景发给模型，选中的片段单独标出。
  * 回答可以存成那段文字的批注（要点一下才存，存了所有读者可见）。
- * 必须放在 <Annotations /> 之后：选区工具条和存批注都用它开放的 window.__anno。
+ * 必须放在 <Markdown /> 和 <Annotations /> 之后：选区工具条和存批注都用它开放的 window.__anno。
  * 样式在 styles/post.css 末尾。用法见 README 的「问 AI」一节。
  */
 interface Props { title: string }
@@ -85,54 +85,6 @@ const { title } = Astro.props;
         + '文章标题：' + title + '\n\n<article>\n' + article() + '\n</article>';
     };
 
-    /* ---------- 把模型输出的 Markdown 变成安全的 HTML（先整体转义，再加标记） ---------- */
-    var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-    var inline = function (s) {
-      var codes = [];
-      s = esc(s).replace(/`([^`\n]+)`/g, function (m, c) { codes.push(c); return '\u0001' + (codes.length - 1) + '\u0001'; });
-      s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
-        .replace(/(^|[^*\w])\*([^*\s][^*\n]*)\*(?!\w)/g, '$1<em>$2</em>')
-        .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-      return s.replace(/\u0001(\d+)\u0001/g, function (m, i) { return '<code>' + codes[+i] + '</code>'; });
-    };
-    var md = function (src) {
-      var lines = src.replace(/\r/g, '').split('\n'), out = [], i = 0, m;
-      var cells = function (l) { return l.trim().replace(/^\||\|$/g, '').split('|'); };
-      while (i < lines.length) {
-        var l = lines[i];
-        if (/^\s*```/.test(l)) {
-          var code = [];
-          for (i++; i < lines.length && !/^\s*```/.test(lines[i]); i++) code.push(lines[i]);
-          i++; out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>');
-        } else if ((m = l.match(/^\s*(#{1,6})\s+(.*)$/))) {
-          out.push('<p class="h">' + inline(m[2]) + '</p>'); i++;
-        } else if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1])) {
-          var h = '<table><thead><tr>' + cells(l).map(function (c) { return '<th>' + inline(c.trim()) + '</th>'; }).join('') + '</tr></thead><tbody>';
-          for (i += 2; i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i]); i++)
-            h += '<tr>' + cells(lines[i]).map(function (c) { return '<td>' + inline(c.trim()) + '</td>'; }).join('') + '</tr>';
-          out.push('<div class="tw">' + h + '</tbody></table></div>');
-        } else if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) {
-          var ordered = /^\s*\d/.test(l), li = [];
-          for (; i < lines.length && (/^\s*([-*+]|\d+[.)])\s+/.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && li.length)); i++) {
-            if (/^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) li.push(lines[i].replace(/^\s*([-*+]|\d+[.)])\s+/, ''));
-            else li[li.length - 1] += ' ' + lines[i].trim();
-          }
-          out.push((ordered ? '<ol>' : '<ul>') + li.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + (ordered ? '</ol>' : '</ul>'));
-        } else if (/^\s*>/.test(l)) {
-          var bq = [];
-          for (; i < lines.length && /^\s*>/.test(lines[i]); i++) bq.push(lines[i].replace(/^\s*>\s?/, ''));
-          out.push('<blockquote>' + inline(bq.join(' ')) + '</blockquote>');
-        } else if (!l.trim()) {
-          i++;
-        } else {
-          var para = [];
-          for (; i < lines.length && lines[i].trim() && !/^\s*(```|#{1,6}\s|>|([-*+]|\d+[.)])\s+)/.test(lines[i]); i++) para.push(lines[i]);
-          out.push('<p>' + para.map(inline).join('<br>') + '</p>');
-        }
-      }
-      return out.join('');
-    };
-
     /* ---------- 调用模型（流式） ---------- */
     var url = function (base, path) { return base.replace(/\/+$/, '') + path; };
     var errorText = function (status, body) {
@@ -206,7 +158,7 @@ const { title } = Astro.props;
       var box = panel.querySelector('.ai-msg.assistant:last-of-type .ai-text');
       if (!box) return;
       var list = panel.querySelector('.ai-list'), stick = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
-      box.innerHTML = md(reply.content);
+      window.__md.render(box, reply.content);
       if (stick) list.scrollTop = list.scrollHeight;
     };
 
@@ -250,7 +202,7 @@ const { title } = Astro.props;
           box.appendChild(el('div', 'ai-q', m.question));
         } else {
           var tx = el('div', 'ai-text');
-          if (m.content) tx.innerHTML = md(m.content);
+          if (m.content) window.__md.render(tx, m.content);
           else if (!m.error) tx.appendChild(el('span', 'ai-wait', t('Thinking…', '思考中…')));
           box.appendChild(tx);
           if (m.error) box.appendChild(el('div', 'ai-err', m.error));
@@ -412,6 +364,7 @@ const { title } = Astro.props;
     var open = function (v) {
       view = v || 'chat';
       panel.hidden = false;
+      window.__md.load().catch(function () {});
       if ($('anno-panel')) $('anno-panel').hidden = true;
       render();
     };

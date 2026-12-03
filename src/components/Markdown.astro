@@ -1,0 +1,102 @@
+---
+/**
+ * 浏览器里用的小型 Markdown 渲染器，给批注和 AI 回答用（window.__md）。
+ * 支持段落、标题、列表、引用、表格、代码、加粗、斜体、链接，以及公式
+ * （$…$、$$…$$、\(…\)、\[…\]）。公式用 KaTeX 排版，脚本在第一次遇到公式时才加载。
+ * 安全：先把全文转义，再加标记，所以内容里的 HTML 不会生效。
+ * 必须放在 <Annotations /> 和 <AskAI /> 之前。
+ */
+const katexUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/vendor/katex.js';
+---
+<script is:inline define:vars={{ katexUrl }}>
+  (function () {
+    var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    // 代码原样跳过；其余位置找公式。行内 $…$ 要求两个 $ 内侧不是空白、结尾后面不是数字，免得把金额当公式
+    var MATH = /(```[\s\S]*?```|`[^`\n]+`)|\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/g;
+    var inline = function (s) {
+      var codes = [];
+      s = esc(s).replace(/`([^`\n]+)`/g, function (m, c) { codes.push(c); return '\u0001' + (codes.length - 1) + '\u0001'; });
+      s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[^*\w])\*([^*\s][^*\n]*)\*(?!\w)/g, '$1<em>$2</em>')
+        .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      return s.replace(/\u0001(\d+)\u0001/g, function (m, i) { return '<code>' + codes[+i] + '</code>'; });
+    };
+    var tex = function (x) {
+      if (window.katex) {
+        try { return window.katex.renderToString(x.tex, { displayMode: x.display, throwOnError: false }); } catch (e) {}
+      }
+      return '<code class="tex">' + esc(x.display ? '$$' + x.tex + '$$' : '$' + x.tex + '$') + '</code>';
+    };
+    /** Markdown 文本 → HTML 字符串。 */
+    var html = function (src) {
+      var maths = [];
+      src = String(src || '').replace(/\r/g, '').replace(MATH, function (m, code, d1, d2, i1, i2) {
+        if (code != null) return m;
+        var display = d1 != null || d2 != null;
+        var body = d1 != null ? d1 : d2 != null ? d2 : i1 != null ? i1 : i2;
+        maths.push({ tex: body.trim(), display: display });
+        return '\u0002' + (maths.length - 1) + '\u0002';
+      });
+      var lines = src.split('\n'), out = [], i = 0, m;
+      var cells = function (l) { return l.trim().replace(/^\||\|$/g, '').split('|'); };
+      var item = /^\s*([-*+]|\d+[.)])\s+/;
+      while (i < lines.length) {
+        var l = lines[i];
+        if (/^\s*```/.test(l)) {
+          var code = [];
+          for (i++; i < lines.length && !/^\s*```/.test(lines[i]); i++) code.push(lines[i]);
+          i++; out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>');
+        } else if ((m = l.match(/^\s*(#{1,6})\s+(.*)$/))) {
+          out.push('<p class="h">' + inline(m[2]) + '</p>'); i++;
+        } else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) {
+          out.push('<hr>'); i++;
+        } else if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1])) {
+          var h = '<table><thead><tr>' + cells(l).map(function (c) { return '<th>' + inline(c.trim()) + '</th>'; }).join('') + '</tr></thead><tbody>';
+          for (i += 2; i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i]); i++)
+            h += '<tr>' + cells(lines[i]).map(function (c) { return '<td>' + inline(c.trim()) + '</td>'; }).join('') + '</tr>';
+          out.push('<div class="tw">' + h + '</tbody></table></div>');
+        } else if (item.test(l)) {
+          var ordered = /^\s*\d/.test(l), li = [];
+          for (; i < lines.length && (item.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && li.length)); i++) {
+            if (item.test(lines[i])) li.push(lines[i].replace(item, ''));
+            else li[li.length - 1] += ' ' + lines[i].trim();
+          }
+          out.push((ordered ? '<ol>' : '<ul>') + li.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + (ordered ? '</ol>' : '</ul>'));
+        } else if (/^\s*>/.test(l)) {
+          var bq = [];
+          for (; i < lines.length && /^\s*>/.test(lines[i]); i++) bq.push(lines[i].replace(/^\s*>\s?/, ''));
+          out.push('<blockquote>' + inline(bq.join(' ')) + '</blockquote>');
+        } else if (!l.trim()) {
+          i++;
+        } else {
+          var para = [];
+          for (; i < lines.length && lines[i].trim() && !/^\s*(```|#{1,6}\s|>)/.test(lines[i]) && !item.test(lines[i]); i++) para.push(lines[i]);
+          out.push('<p>' + para.map(inline).join('<br>') + '</p>');
+        }
+      }
+      return { html: out.join('').replace(/\u0002(\d+)\u0002/g, function (m, k) { return tex(maths[+k]); }), math: maths.length > 0 };
+    };
+
+    var loading = null;
+    /** 按需加载 KaTeX 脚本。 */
+    var load = function () {
+      if (window.katex) return Promise.resolve();
+      if (!loading) loading = new Promise(function (ok, bad) {
+        var s = document.createElement('script');
+        s.src = katexUrl; s.onload = function () { ok(); }; s.onerror = function () { loading = null; bad(new Error('katex')); };
+        document.head.appendChild(s);
+      });
+      return loading;
+    };
+    /** 把 Markdown 渲染进一个元素；有公式而 KaTeX 还没到时，先显示原文，到了再重排。 */
+    var render = function (box, src) {
+      var r = html(src);
+      box.__src = src;
+      box.innerHTML = r.html;
+      if (r.math && !window.katex) load().then(function () {
+        if (box.__src === src) box.innerHTML = html(src).html;
+      }, function () {});
+    };
+    window.__md = { render: render, load: load, html: function (s) { return html(s).html; } };
+  })();
+</script>

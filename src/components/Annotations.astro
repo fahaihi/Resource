@@ -281,6 +281,12 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
 
     /* ---------- 点高亮后的气泡 ---------- */
     var fmt = function (iso) { return (iso || '').slice(0, 10); };
+    /** 批注内容按 Markdown 排版（含公式）；渲染器没加载时退回纯文本。 */
+    var noteBox = function (note) {
+      var box = el('div', 'anno-note');
+      if (window.__md) { box.classList.add('ai-text'); window.__md.render(box, note); } else box.textContent = note;
+      return box;
+    };
     var closePop = function () {
       if (pop.hidden) return;
       pop.hidden = true;
@@ -294,6 +300,12 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
         var ta = el('textarea');
         ta.value = it.note || ''; ta.rows = 4;
         ta.placeholder = t('Write a note (optional)…', '写点批注（可留空）…');
+        var shown = null;
+        if (it.note) {
+          shown = noteBox(it.note);
+          pop.appendChild(shown);
+          ta.hidden = true;
+        }
         pop.appendChild(ta);
         var row = el('div', 'anno-row');
         row.appendChild(dots(it.color, function (c) {
@@ -323,13 +335,19 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
         };
         ok.addEventListener('click', commit);
         ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) commit(); });
-        row.appendChild(del); row.appendChild(ok);
+        if (shown) {
+          ok.hidden = true;
+          var edit = el('button', 'anno-btn', t('Edit', '编辑'));
+          edit.type = 'button';
+          edit.addEventListener('click', function () { shown.hidden = true; edit.hidden = true; ta.hidden = false; ok.hidden = false; ta.rows = 8; ta.focus(); });
+          row.appendChild(del); row.appendChild(edit); row.appendChild(ok);
+        } else { row.appendChild(del); row.appendChild(ok); }
         pop.appendChild(row);
         place(pop, rect, true);
-        ta.focus();
+        if (!shown) ta.focus();
       } else {
         if (!it.note) return; // 读者点没有笔记的高亮，不弹东西
-        pop.appendChild(el('div', 'anno-note', it.note));
+        pop.appendChild(noteBox(it.note));
         pop.appendChild(el('div', 'anno-date', fmt(it.updated || it.created)));
         place(pop, rect, true);
       }
@@ -380,7 +398,7 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
         var b = el('button', 'anno-item c-' + (COLORS.indexOf(it.color) >= 0 ? it.color : COLORS[0]));
         b.type = 'button';
         b.appendChild(el('span', 'anno-quote', it.exact.length > 120 ? it.exact.slice(0, 120) + '…' : it.exact));
-        if (it.note) b.appendChild(el('span', 'anno-note', it.note));
+        if (it.note) { var nb = noteBox(it.note); nb.classList.add('clamp'); b.appendChild(nb); }
         if (!located[it.id]) b.appendChild(el('span', 'anno-lost', t('The original text has changed; position not found.', '原文已改动，找不到位置。')));
         b.addEventListener('click', function () {
           if (located[it.id]) jump(it.id);
