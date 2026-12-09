@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mxflng2m81gl",
+   "exact": "效用由得分、花费、耗时三项加权",
+   "prefix": "存档、想一个改进点、改自己的Python代码库，产出下一个版本。",
+   "suffix": "。跑了15轮，模型是Sonnet3.5加o3-mini，权重不动",
+   "pos": 208,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-09T03:59:45.694Z"
+  }
+ ]
+}
