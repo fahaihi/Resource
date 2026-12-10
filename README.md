@@ -95,7 +95,7 @@ paper:              # 可选：解读的原文信息，显示在文章顶部
 
 ### 从 Obsidian 导入精读合集
 
-Qwen、DeepSeek、RL、RSI 四个专题里带编号的文章是从 Obsidian 的 `paper-reading` 目录导入的，Obsidian 是源头：
+各专题里带编号的文章是从 Obsidian 的 `paper-reading` 目录导入的，Obsidian 是源头：
 
 ```bash
 npm run import -- <Obsidian 库>/paper-reading          # 导入全部合集
@@ -107,6 +107,8 @@ npm run import -- <Obsidian 库>/paper-reading qwen rl  # 只导入指定专题
 - 某个合集公开前要改写的措辞（比如去掉"内部"字样），写在该合集的 `replacements` 里，每条是 `[原文, 改成]`。
 - 正文里的美元金额（`$7,200 not $6,000`）导入时会自动转义，避免成对的 `$` 被当成公式。
 - 新增一个合集：在脚本开头的 `COLLECTIONS` 里加一项，并先建好对应的 `content/<专题>/topic.md`。
+- 没有合集文件夹的专题（如 MiniMax）：在 `COLLECTIONS` 里用 `standalone` 列出 `paper-reading` 根目录下的单篇笔记，键是系列编号，值是笔记文件名（不带日期和 `.md`）。
+- 某一行不想公开（比如写给自己的备注）：在该合集的 `dropLinesWith` 里填这一行里的一段文字，含它的整行会被去掉。
 - 中文摘要自动取“一句话结论”提示框的第一句（带公式时改用“快速导读”里“问题”一段的第一句），显示在列表、搜索结果和分享卡片里。
 - 英文摘要在 `scripts/summaries-en.json` 里，按“专题/编号”一条，英文界面显示它。新增笔记或某篇的中文摘要变了，导入结束时会列出需要补英文的编号；没补的那几篇英文界面照旧显示中文摘要。总览报告（编号 00）的摘要写在 `COLLECTIONS` 的 `overviewSummaries` 里。
 - 图片会转成 WebP 并限制最大宽度，双链会换成站内链接（指向未导入笔记的只保留文字）。

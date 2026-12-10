@@ -114,6 +114,28 @@ const COLLECTIONS = [
       ['内部如果自己跑', '如果自己跑'],
     ],
   },
+  {
+    topic: 'parallel',
+    folder: '串行转并行专题',
+    type: 'paper',
+    overviews: { '00': 'Serial-to-Parallel Code with LLMs: Evolution and Timeline' },
+    overviewSummaries: { '00': '串行转并行专题的总览（进行中）：大模型把串行代码改写成 OpenMP、MPI、CUDA、SIMD 等并行代码的综述、基准和方法，按八类分组并按时间线逐篇记录核心贡献。' },
+    replacements: [
+      ['逐篇进度见 进度清单。', ''],
+      ['## 5. 备选\n\n见 进度清单 末尾的备选表。', ''],
+    ],
+    dropLinesWith: ['用户提到的并行模型'],   // 含这些文字的整行不公开（连同它前面的空引用行）
+    pdfs: { '02': 'https://proceedings.mlr.press/v162/wen22b/wen22b.pdf' },
+  },
+  {
+    // 没有合集文件夹的专题：把 paper-reading 根目录下的单篇笔记按编号收进来。
+    // standalone 的键是系列编号，值是笔记文件名（不带日期和 .md）；图片在同名的 -assets 文件夹里。
+    topic: 'minimax',
+    type: 'report',
+    standalone: {
+      '01': 'MiniMax-M4-Scaling-Model-Intelligence-Under-Compute-Constraints',
+    },
+  },
 ];
 
 /**
@@ -170,6 +192,18 @@ const isUrl = (s) => typeof s === 'string' && /^https?:\/\/\S+$/.test(s);
 const jobs = [];
 const linkMap = new Map();
 for (const col of COLLECTIONS) {
+  if (col.standalone) {
+    const notes = [];
+    for (const [num, name] of Object.entries(col.standalone)) {
+      const file = fs.readdirSync(vault).find((f) => /^\d{4}-\d{2}-\d{2}-/.test(f) && f.slice(11) === `${name}.md`);
+      if (!file) { console.warn(`${col.topic}: 找不到笔记 ${name}`); continue; }
+      const slug = `${num}-${slugify(name)}`;
+      notes.push({ file, num, slug, isOverview: false });
+      linkMap.set(file.replace(/\.md$/, ''), { topic: col.topic, slug });
+    }
+    jobs.push({ col, src: vault, notes });
+    continue;
+  }
   const dirName = fs.readdirSync(vault).find((d) => d.endsWith(col.folder) && fs.statSync(path.join(vault, d)).isDirectory());
   if (!dirName) {
     console.warn(`跳过 ${col.topic}：在 ${vault} 下找不到以「${col.folder}」结尾的文件夹`);
@@ -269,7 +303,8 @@ const extractSummary = (body) => {
     return (t.match(/^[^。！？]+[。！？][^。！？]+[。！？]/) ?? [one])[0];
   };
   const problem = (callout('快速导读').match(/\*\*问题\*\*[：:]\s*([^\n]+)/) ?? [])[1] ?? '';
-  let text = callout('一句话结论').replace(/\s*\n\s*/g, '');
+  // 开头只交代作者单位的一句（"这篇来自 A、B 和 C。"）不当摘要，从下一句取
+  let text = callout('一句话结论').replace(/\s*\n\s*/g, '').replace(/^这篇(?:来自|出自)[^，。]*。/, '');
   // 第一句里带公式的不适合当摘要，改用「问题」那一段
   if (!text || /[$\\]/.test(firstSentence(text))) text = problem || text;
   text = text
@@ -317,7 +352,7 @@ const buildFrontmatter = (data, note, col, body) => {
   if (data.updated && String(data.updated).slice(0, 10) !== date) fm.updated = String(data.updated).slice(0, 10);
   fm.lang = 'zh';
   // 分类标签：取 zotero/<合集>/<分类> 里与本合集同名的那一个
-  const prefix = `zotero/${col.folder.replace(/专[项题]$/, '')}/`;
+  const prefix = `zotero/${(col.folder ?? col.topic).replace(/专[项题]$/, '')}/`;
   fm.tags = (data.tags ?? []).filter((t) => typeof t === 'string' && t.startsWith(prefix)).map((t) => t.slice(prefix.length));
   if (!note.isOverview) {
     const url = isUrl(data.source) ? data.source : data.arxiv ? `https://arxiv.org/abs/${data.arxiv}` : undefined;
@@ -341,6 +376,9 @@ const sequenceNote = (data) => {
   return `> [!note] 系列位置 ${m[1].replace(/\s+/g, ' ')}\n> ${m[2].trim().replace(/\n/g, '\n> ')}\n\n`;
 };
 
+/** 图片在站内的相对路径：换成 .webp；单篇笔记的「<笔记名>-assets/」统一放到 assets/ 下 */
+const destRel = (rel) => rel.replace(/^[^/]+-assets\//, 'assets/').replace(/\.(png|jpe?g)$/i, '.webp');
+
 const staleSummaries = [];
 let totalNotes = 0, totalImages = 0, bytesIn = 0, bytesOut = 0;
 
@@ -361,6 +399,14 @@ for (const { col, src, notes } of selected) {
     body = dropSections(body);
     body = convertWikilinks(body, col.topic);
     for (const [from, to] of col.replacements ?? []) body = body.split(from).join(to);
+    if (col.dropLinesWith?.length) {
+      const kept = [];
+      for (const line of body.split('\n')) {
+        if (col.dropLinesWith.some((s) => line.includes(s))) { if (/^>\s*$/.test(kept.at(-1) ?? '')) kept.pop(); continue; }
+        kept.push(line);
+      }
+      body = kept.join('\n');
+    }
     body = escapeCurrency(body);
     // 图片：记下要转换的文件，并把链接改成 .webp
     body = body.replace(/(!\[[^\]]*\]\()(<?)([^)>\s]+\.(?:png|jpe?g))(>?)/gi, (all, pre, lt, p, gt) => {
@@ -371,7 +417,7 @@ for (const { col, src, notes } of selected) {
         return all;
       }
       images.add(rel);
-      return `${pre}${lt}./${rel.replace(/\.(png|jpe?g)$/i, '.webp')}${gt}`;
+      return `${pre}${lt}./${destRel(rel)}${gt}`;
     });
     const fm = buildFrontmatter(data, note, col, body);
     const out = `---\n${stringify(fm, { lineWidth: 0 })}---\n\n${sequenceNote(data)}${body.trimEnd()}\n`;
@@ -384,7 +430,7 @@ for (const { col, src, notes } of selected) {
   await Promise.all(Array.from({ length: 8 }, async () => {
     for (let rel; (rel = queue.pop()); ) {
       const from = path.join(src, rel);
-      const to = path.join(dest, rel.replace(/\.(png|jpe?g)$/i, '.webp'));
+      const to = path.join(dest, destRel(rel));
       fs.mkdirSync(path.dirname(to), { recursive: true });
       await sharp(from).resize({ width: IMG_MAX_WIDTH, withoutEnlargement: true }).webp({ quality: IMG_QUALITY }).toFile(to);
       bytesIn += fs.statSync(from).size;

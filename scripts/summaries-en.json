@@ -930,5 +930,45 @@
  "code-rsi/38": {
   "zh": "把前沿模型做后训练的过程录下来、筛干净、教给一个 35B 的开源模型，它在作者自己的评测环境里追平了作者跑的 GPT-5.5；标题里的「递归自我改进」没有发生…",
   "en": "Recording frontier models doing post-training, filtering the recordings, and teaching them to a 35B open model lets it match the authors' own GPT-5.5 runs in the authors' evaluation environment; the recursive self-improvement in the title did not happen…"
+ },
+ "parallel/00": {
+  "zh": "串行转并行专题的总览（进行中）：大模型把串行代码改写成 OpenMP、MPI、CUDA、SIMD 等并行代码的综述、基准和方法，按八类分组并按时间线逐篇记录核心贡献。",
+  "en": "Overview of the serial-to-parallel series (in progress): surveys, benchmarks and methods for LLMs rewriting serial code into OpenMP, MPI, CUDA, SIMD and other parallel code, grouped into eight categories with a timeline of each paper's core contribution."
+ },
+ "parallel/01": {
+  "zh": "这篇综述把 2023 到 2025 年「大模型写并行代码」的工作按用途理了一遍，给出的三条主线可以带着往下读：OpenMP 容易、MPI 难；专用数据比数据量重要…",
+  "en": "This survey sorts 2023–2025 work on LLMs writing parallel code by use, and offers three threads worth carrying forward: OpenMP is easy and MPI is hard; specialized data matters more than data volume…"
+ },
+ "parallel/02": {
+  "zh": "这是用学习方法做串行 C 转 CUDA 的第一篇。",
+  "en": "The first paper to use a learned approach for translating serial C into CUDA."
+ },
+ "parallel/03": {
+  "zh": "这是最早一篇系统地问「大模型会不会写并行代码」的评测，出自橡树岭国家实验室。",
+  "en": "The earliest evaluation to ask systematically whether LLMs can write parallel code, from Oak Ridge National Laboratory."
+ },
+ "parallel/04": {
+  "zh": "这篇来自马里兰大学和劳伦斯利弗莫尔国家实验室，是第一个专门拿并行代码微调出来的生成式模型。",
+  "en": "From the University of Maryland and Lawrence Livermore National Laboratory: the first generative model fine-tuned specifically on parallel code."
+ },
+ "parallel/05": {
+  "zh": "它说明了一件朴素的事：一个专门训练的小分类器先把「能不能并行、属于哪一类」告诉大模型，大模型写出的 OpenMP 指示就更接近人写的。",
+  "en": "It shows something simple: when a small purpose-trained classifier first tells the LLM whether a loop can be parallelized and which pattern it is, the LLM's OpenMP directives come closer to human-written ones."
+ },
+ "parallel/06": {
+  "zh": "它提出的想法有道理：领域任务也许不需要通才模型。",
+  "en": "The idea it proposes is reasonable: domain tasks may not need a generalist model."
+ },
+ "parallel/07": {
+  "zh": "它给这个方向立了第一套真正执行代码的考卷，「并行比串行难一半、MPI 最难、给了串行代码会好很多」这三条结论方向可靠。",
+  "en": "It gives the field its first test suite that actually executes the code, and its three conclusions point the right way: parallel is half again as hard as serial, MPI is hardest, and supplying the serial code helps a lot."
+ },
+ "parallel/08": {
+  "zh": "「让答案出现在依据之后」是个合理的训练数据设计，三种子句的二分类结果也说明小模型微调后能判断循环要不要某个子句。",
+  "en": "Putting the answer after its rationale is a sensible training-data design, and the binary-classification results on three clauses show a small fine-tuned model can judge whether a loop needs a given clause."
+ },
+ "minimax/01": {
+  "zh": "M4 的看点是三处可以直接借鉴的训练做法：对回合数加惩罚来压输出长度、MOPD 里把动量调低、蒸馏先在截短的轨迹上做；模型水平是开源里领先、离闭源头部在编码上还差一大截…",
+  "en": "M4's value lies in three directly reusable training practices: penalizing turn count to curb output length, lowering momentum in MOPD, and distilling on truncated trajectories first; the model leads open-weight peers but still trails the closed frontier on coding by a wide margin…"
  }
 }
