@@ -278,3 +278,24 @@ footer.site .credits a { text-decoration: underline; text-underline-offset: 2px;
 .paper-pop button { padding: 2px; border-radius: 50%; border: 2px solid transparent; background: none; cursor: pointer; }
 .paper-pop button[aria-pressed='true'] { border-color: var(--accent); }
 .paper-pop .sw { display: block; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, .45); }
+
+/* 星级评价（components/Stars.astro）：底下一排淡灰色的星，上面盖一排黄色的，按分数露出一部分 */
+.stars { position: relative; display: inline-block; flex: none; font-size: 15px; line-height: 1; white-space: nowrap; user-select: none; }
+.stars::before, .stars-on::before { content: '★★★★★'; }
+.stars::before { color: color-mix(in srgb, var(--hint) 38%, var(--card)); }
+.stars-on { position: absolute; left: 0; top: 0; overflow: hidden; color: #f5b301; }
+.pi-meta .stars { margin-left: auto; }
+.post-meta .stars { font-size: 18px; }
+html.can-rate .stars[data-edit] { cursor: pointer; }
+.star-filters.none-rated { display: none; }
+html.can-rate .star-filters.none-rated { display: flex; }
+
+/* 站长自己加的标签（components/MyTags.astro） */
+.my-tags { display: contents; }
+.tag.my { color: #a16207; background: color-mix(in srgb, #facc15 16%, var(--card)); border: 1px solid color-mix(in srgb, #facc15 55%, var(--card)); border-radius: 99px; padding: 1px 8px; }
+.tag.my::before { content: none; }
+.tag-add { display: none; font: inherit; font-size: 12px; color: var(--hint); background: none; border: 1px dashed var(--rule); border-radius: 99px; padding: 1px 9px; cursor: pointer; }
+.tag-add:hover { color: var(--accent); border-color: var(--accent); }
+html.can-rate .tag-add:not([hidden]) { display: inline-block; }
+.tag-input { font: inherit; font-size: 13px; width: 220px; max-width: 100%; padding: 2px 9px; border: 1px solid var(--accent); border-radius: 99px; background: var(--bg); color: var(--text); outline: none; }
+.pi-tags:empty, .pi-tags:has(> .my-tags:only-child:empty) { display: none; }

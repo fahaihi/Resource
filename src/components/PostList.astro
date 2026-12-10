@@ -4,21 +4,29 @@
  * （标签少于两种时自动退回按类型）；
  * topics 传入时每条显示所属专题名（用于"最新""全部文章"这类跨专题列表）；
  * group=true 时多一组「分组」按钮，可以把列表按分类（第一个标签）或原文年份分段显示；
+ * stars=true 时每条右上角显示星级评价，并多一行按星级筛选的按钮（有评过的文章或站长登录后才出现）；
  * cols=true 时宽屏下排成两列。英文界面下，中文文章会多一个「中文」标记。
  */
 import T from './T.astro';
+import Stars from './Stars.astro';
+import MyTags from './MyTags.astro';
+import Ratings from './Ratings.astro';
+import { ratingOf, myTagsOf } from '../lib/ratings';
 import { ui, typeLabels } from '../i18n/ui';
 import { postUrl, fmtDate } from '../lib/url';
 import { topicOf, type Post, type Topic } from '../lib/content';
 
-interface Props { posts: Post[]; filter?: 'type' | 'tag'; group?: boolean; topics?: Topic[]; numbered?: boolean; cols?: boolean }
-const { posts, filter, group = false, topics, numbered = false, cols = false } = Astro.props;
+interface Props { posts: Post[]; filter?: 'type' | 'tag'; group?: boolean; topics?: Topic[]; numbered?: boolean; cols?: boolean; stars?: boolean }
+const { posts, filter, group = false, topics, numbered = false, cols = false, stars = false } = Astro.props;
+const anyRated = stars && posts.some((p) => ratingOf(p.id) > 0);
 const count = (keys: string[]) => {
   const m = new Map<string, number>();
   for (const k of keys) m.set(k, (m.get(k) ?? 0) + 1);
   return [...m].map(([key, n]) => ({ key, n }));
 };
-const tags = count(posts.flatMap((p) => p.data.tags)).sort((a, b) => b.n - a.n);
+/** 文章自带的分类标签，加上站长自己加的标签（stars=true 时） */
+const allTags = (p: Post) => [...new Set([...p.data.tags, ...(stars ? myTagsOf(p.id) : [])])];
+const tags = count(posts.flatMap(allTags)).sort((a, b) => b.n - a.n);
 const byTag = filter === 'tag' && tags.length > 1;
 const types = count(posts.map((p) => p.data.type));
 /** 筛选按钮：key 是筛选值，label 是显示文字 */
@@ -26,7 +34,7 @@ const chips = byTag
   ? tags.map((t) => ({ ...t, label: { en: t.key } as { en: string; zh?: string } }))
   : types.map((t) => ({ ...t, label: typeLabels[t.key as keyof typeof typeLabels] as { en: string; zh?: string } }));
 /** 每条文章身上的筛选值，用 | 包起来方便精确匹配 */
-const keysOf = (p: Post) => `|${(byTag ? p.data.tags : [p.data.type]).join('|')}|`;
+const keysOf = (p: Post) => `|${(byTag ? allTags(p) : [p.data.type]).join('|')}|`;
 /** 原文年份：从 paper.venue 里取最后一个四位年份 */
 const yearOf = (p: Post) => (p.data.paper?.venue?.match(/(?:19|20)\d{2}/g) ?? []).pop() ?? '';
 const canGroup = group && tags.length > 1;
@@ -54,11 +62,20 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
         ))}
       </div>
     )}
+    {stars && (
+      <div class:list={['filters', 'star-filters', { 'none-rated': !anyRated }]}>
+        <button class="chip star-chip" type="button" data-min="" aria-pressed="true"><T {...ui.all} /></button>
+        <button class="chip star-chip" type="button" data-min="5" aria-pressed="false">★ 5</button>
+        <button class="chip star-chip" type="button" data-min="4" aria-pressed="false">★ 4+</button>
+        <button class="chip star-chip" type="button" data-min="3" aria-pressed="false">★ 3+</button>
+        <button class="chip star-chip" type="button" data-min="0" aria-pressed="false"><T {...ui.unrated} /></button>
+      </div>
+    )}
     <ul class:list={['post-list', { cols }]}>
       {posts.map((p, i) => {
         const tn = topicName(p);
         return (
-          <li class="post-item" data-keys={keysOf(p)} data-group={p.data.tags[0] ?? ''} data-year={yearOf(p)}>
+          <li class="post-item" data-keys={keysOf(p)} data-group={p.data.tags[0] ?? ''} data-year={yearOf(p)} data-stars={stars ? ratingOf(p.id) : undefined}>
             <a href={postUrl(p.id)}>
               <div class="pi-meta">
                 <time class="date" datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
@@ -66,10 +83,11 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
                 {p.data.lang === 'zh' && <span class="badge i-en" title="Written in Chinese">中文</span>}
                 {p.data.draft && <span class="badge draft">draft</span>}
                 {tn && <span class="pi-topic"><T en={tn.title} zh={tn.titleZh} /></span>}
+                {stars && <Stars id={p.id} />}
               </div>
               <div class="pi-title">{numbered && Number.isInteger(p.data.order) && p.data.order! > 0 && <span class="pi-num">{String(p.data.order).padStart(2, "0")}</span>}<T en={p.data.title} zh={p.data.titleZh} /></div>
               {p.data.summary && <p class="pi-sum"><T en={p.data.summary} zh={p.data.summaryZh} /></p>}
-              {p.data.tags.length > 0 && <div class="pi-tags">{p.data.tags.map((t) => <span class="tag">{t}</span>)}</div>}
+              {(p.data.tags.length > 0 || stars) && <div class="pi-tags">{p.data.tags.map((t) => <span class="tag">{t}</span>)}{stars && <MyTags id={p.id} />}</div>}
             </a>
           </li>
         );
@@ -77,16 +95,19 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
     </ul>
   </div>
 )}
-{(filter || canGroup) && (
+{stars && <Ratings />}
+{(filter || canGroup || stars) && (
   <script is:inline>
     document.querySelectorAll('.post-list-wrap').forEach(function (w) {
       var list = w.querySelector('.post-list'), items = Array.prototype.slice.call(w.querySelectorAll('.post-item'));
-      var chips = w.querySelectorAll('.chip'), views = w.querySelectorAll('.view');
+      var chips = w.querySelectorAll('.chip:not(.star-chip)'), views = w.querySelectorAll('.view'), starChips = w.querySelectorAll('.star-chip');
+      var min = ''; // 星级筛选：''=全部，'0'=没评过的，其余是最低星数
+      var starOk = function (it) { var s = parseFloat(it.dataset.stars) || 0; return min === '' || (min === '0' ? s === 0 : s >= +min); };
       var key = '', mode = ''; // key：当前筛选值；mode：分组方式（''、group、year）
       var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
       var render = function () {
         list.querySelectorAll('.group-head').forEach(function (h) { h.remove(); });
-        items.forEach(function (it) { it.hidden = !!key && it.dataset.keys.indexOf('|' + key + '|') < 0; });
+        items.forEach(function (it) { it.hidden = (!!key && it.dataset.keys.indexOf('|' + key + '|') < 0) || !starOk(it); });
         if (!mode) { items.forEach(function (it) { list.appendChild(it); }); return; }
         var names = [], by = {};
         items.forEach(function (it) { var g = it.dataset[mode] || ''; if (!by[g]) { by[g] = []; names.push(g); } by[g].push(it); });
@@ -109,6 +130,13 @@ const topicName = (p: Post) => topics?.find((t) => t.id === topicOf(p))?.data;
           key = c.dataset.key; render();
         });
       });
+      starChips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          starChips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+          min = c.dataset.min; render();
+        });
+      });
+      document.addEventListener('ratings-change', function () { if (min !== '') render(); });
       views.forEach(function (v) {
         v.addEventListener('click', function () {
           views.forEach(function (x) { x.setAttribute('aria-pressed', String(x === v)); });

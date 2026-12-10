@@ -1,0 +1,10 @@
+---
+/**
+ * 站长自己加的标签（黄色描边，和文章自带的分类标签区分开）。
+ * edit=true 的那个（文章页标题下）站长登录后多一个「+ 标签」按钮。读写逻辑在 Ratings.astro。
+ */
+import { myTagsOf } from '../lib/ratings';
+interface Props { id: string; edit?: boolean }
+const { id, edit = false } = Astro.props;
+---
+<span class="my-tags" data-tags-id={id} data-edit={edit ? '' : undefined}>{myTagsOf(id).map((t) => <span class="tag my">{t}</span>)}</span>

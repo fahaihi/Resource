@@ -1,0 +1,11 @@
+---
+/**
+ * 五颗星。没评价是淡灰色，评过的部分是黄色，可以是半颗。
+ * edit=true 的那个（文章页标题下）站长登录后可以点；列表里的只显示。读写逻辑在 Ratings.astro。
+ */
+import { ratingOf } from '../lib/ratings';
+interface Props { id: string; edit?: boolean }
+const { id, edit = false } = Astro.props;
+const v = ratingOf(id);
+---
+<span class="stars" data-rate-id={id} data-value={v} data-edit={edit ? '' : undefined} role="img" aria-label={`${v} / 5`}><span class="stars-on" style={`width:${v * 20}%`}></span></span>

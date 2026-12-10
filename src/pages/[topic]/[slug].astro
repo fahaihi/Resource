@@ -15,6 +15,9 @@ import ScrollAids from '../../components/ScrollAids.astro';
 import Mermaid from '../../components/Mermaid.astro';
 import Comments from '../../components/Comments.astro';
 import Annotations from '../../components/Annotations.astro';
+import Stars from '../../components/Stars.astro';
+import MyTags from '../../components/MyTags.astro';
+import Ratings from '../../components/Ratings.astro';
 import Markdown from '../../components/Markdown.astro';
 import AskAI from '../../components/AskAI.astro';
 import { ui, typeLabels } from '../../i18n/ui';
@@ -57,6 +60,8 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 
       {d.updated && <span><T {...ui.updated} /> {fmtDate(d.updated)}</span>}
       <ViewCount lead="· " />
       {d.tags.map((t) => <span class="tag">{t}</span>)}
+      <Stars id={post.id} edit />
+      <MyTags id={post.id} edit />
     </div>
   </Hero>
 
@@ -86,6 +91,7 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 
       <Mermaid />
       <Markdown />
       <Annotations id={post.id} />
+  <Ratings />
       <AskAI title={post.data.title} />
       <Comments />
     </article>

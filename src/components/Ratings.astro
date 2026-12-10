@@ -1,0 +1,152 @@
+---
+/**
+ * 星级评价和自加标签的读写。页面上所有 <Stars />、<MyTags /> 共用这一份脚本。
+ * 数据在仓库的 ratings/<专题>.json：{ ratings: { 文章: 4.5 }, tags: { 文章: ["标签"] } }。
+ * - 访客：只看到构建时写进页面的星星和标签。
+ * - 站长（用批注的那个令牌登录后）：打开页面时从仓库读最新的；文章页标题下的星星可以点，
+ *   点哪里就是几星（左半颗算半星），再点一次同样的分数是取消；旁边的「+ 标签」可以增删标签。
+ *   每次改动往 main 提交一次，提交信息是 rating: <专题>/<文章> 或 tags: <专题>/<文章>。
+ */
+import { site } from '../site.config';
+const repo = site.repo.replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
+---
+<script is:inline define:vars={{ repo }}>
+  (function () {
+    var TOKEN_KEY = 'resource-notes-token', token = null, started = false;
+    var zh = function () { return document.documentElement.dataset.lang === 'zh'; };
+    var t = function (en, cn) { return zh() ? cn : en; };
+    var toast = function (msg, bad) { if (window.__anno && window.__anno.toast) window.__anno.toast(msg, bad); else if (bad) alert(msg); };
+    var q = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+    var split = function (id) { var i = id.indexOf('/'); return [id.slice(0, i), id.slice(i + 1)]; };
+
+    /* ---------- 显示 ---------- */
+    var show = function (w, v) { w.firstElementChild.style.width = (v * 20) + '%'; };
+    var setStars = function (w, v) {
+      w.dataset.value = v; show(w, v); w.setAttribute('aria-label', v + ' / 5');
+      var li = w.closest('.post-item'); if (li) li.dataset.stars = v;
+    };
+    var tagsIn = function (box) { return q('.tag.my').filter(function (x) { return x.parentNode === box; }).map(function (x) { return x.textContent; }); };
+    var setTags = function (box, tags) {
+      q('.tag.my').forEach(function (x) { if (x.parentNode === box) x.remove(); });
+      var before = box.querySelector('.tag-add, .tag-input');
+      tags.forEach(function (name) {
+        var s = document.createElement('span'); s.className = 'tag my'; s.textContent = name;
+        box.insertBefore(s, before);
+      });
+    };
+
+    /* ---------- 读写仓库 ---------- */
+    var headers = function () { return { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }; };
+    var encode = function (s) { var b = new TextEncoder().encode(s), bin = ''; for (var i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]); return btoa(bin); };
+    var decode = function (b64) { var bin = atob(b64.replace(/\s/g, '')), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return new TextDecoder().decode(b); };
+    var api = function (topic) { return 'https://api.github.com/repos/' + repo + '/contents/ratings/' + topic + '.json'; };
+    /** 读某个专题的最新数据：{ sha, ratings, tags }，文件还没有时是空的 */
+    var load = function (topic) {
+      return fetch(api(topic) + '?ref=main&_=' + Date.now(), { headers: headers(), cache: 'no-store' }).then(function (r) {
+        if (r.status === 404) return { sha: null, ratings: {}, tags: {} };
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var d = JSON.parse(decode(j.content)); return { sha: j.sha, ratings: d.ratings || {}, tags: d.tags || {} }; });
+      });
+    };
+    var sorted = function (o) { var out = {}; Object.keys(o).sort().forEach(function (k) { out[k] = o[k]; }); return out; };
+    var queue = Promise.resolve();
+    /** 取最新内容 → change(cur) 改一下 → 写回去。别处刚改过（版本对不上）就重来一次。 */
+    var commit = function (topic, message, change) {
+      var attempt = function () {
+        return load(topic).then(function (cur) {
+          change(cur);
+          var body = { version: 1, ratings: sorted(cur.ratings), tags: sorted(cur.tags) };
+          return fetch(api(topic), {
+            method: 'PUT', headers: headers(),
+            body: JSON.stringify({ message: message, content: encode(JSON.stringify(body, null, 1) + '\n'), sha: cur.sha || undefined, branch: 'main' }),
+          });
+        });
+      };
+      var p = queue.then(function () {
+        return attempt().then(function (r) { return r.status === 409 || r.status === 422 ? attempt() : r; }).then(function (r) {
+          if (!r.ok) throw new Error(r.status === 401 ? t('the token is invalid or expired', '令牌无效或已过期')
+            : r.status === 403 || r.status === 404 ? t('the token cannot write to this repository', '令牌没有这个仓库的写权限') : 'HTTP ' + r.status);
+        });
+      });
+      queue = p.catch(function () {});
+      return p;
+    };
+
+    /* ---------- 星星 ---------- */
+    var valueAt = function (w, e) {
+      var r = w.getBoundingClientRect();
+      return Math.min(5, Math.max(0.5, Math.ceil(((e.clientX - r.left) / r.width) * 10) / 2));
+    };
+    var rate = function (w, v) {
+      var p = split(w.dataset.rateId), before = parseFloat(w.dataset.value) || 0;
+      setStars(w, v);
+      commit(p[0], 'rating: ' + w.dataset.rateId, function (cur) { if (v) cur.ratings[p[1]] = v; else delete cur.ratings[p[1]]; })
+        .then(function () { toast(v ? t('Rated ', '已评 ') + v + ' ★' : t('Rating cleared', '已取消评价')); })
+        .catch(function (e) { setStars(w, before); toast(t('Rating not saved: ', '评价没有保存成功：') + e.message, true); });
+    };
+
+    /* ---------- 标签 ---------- */
+    var editTags = function (box, btn) {
+      var p = split(box.dataset.tagsId), before = tagsIn(box);
+      var inp = document.createElement('input');
+      inp.className = 'tag-input'; inp.type = 'text'; inp.value = before.join(', ');
+      inp.placeholder = t('tags, comma separated', '标签，用逗号隔开');
+      btn.hidden = true; box.appendChild(inp); inp.focus();
+      var done = false;
+      var close = function (save) {
+        if (done) return; done = true;
+        var seen = {}, tags = inp.value.split(/[,，、;；]/).map(function (s) { return s.trim().slice(0, 40); })
+          .filter(function (s) { if (!s || seen[s]) return false; seen[s] = 1; return true; }).slice(0, 12);
+        inp.remove(); btn.hidden = false;
+        if (!save || tags.join('\n') === before.join('\n')) return;
+        setTags(box, tags);
+        commit(p[0], 'tags: ' + box.dataset.tagsId, function (cur) { if (tags.length) cur.tags[p[1]] = tags; else delete cur.tags[p[1]]; })
+          .then(function () { toast(t('Tags saved', '标签已保存')); })
+          .catch(function (e) { setTags(box, before); toast(t('Tags not saved: ', '标签没有保存成功：') + e.message, true); });
+      };
+      inp.addEventListener('keydown', function (e) {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'Enter') { e.preventDefault(); close(true); }
+        if (e.key === 'Escape') { e.preventDefault(); close(false); }
+      });
+      inp.addEventListener('blur', function () { close(true); });
+    };
+
+    var start = function () {
+      try { token = localStorage.getItem(TOKEN_KEY); } catch (e) {}
+      document.documentElement.classList.toggle('can-rate', !!token);
+      if (!token || started) return;
+      started = true;
+      // 用仓库里的最新数据替换构建时写进页面的（部署有一两分钟延迟）
+      var topics = {};
+      q('.stars[data-rate-id]').forEach(function (w) { topics[split(w.dataset.rateId)[0]] = 1; });
+      q('.my-tags[data-tags-id]').forEach(function (b) { topics[split(b.dataset.tagsId)[0]] = 1; });
+      Promise.all(Object.keys(topics).map(function (topic) {
+        return load(topic).then(function (cur) {
+          q('.stars[data-rate-id]').forEach(function (w) { var p = split(w.dataset.rateId); if (p[0] === topic) setStars(w, Number(cur.ratings[p[1]]) || 0); });
+          q('.my-tags[data-tags-id]').forEach(function (b) { var p = split(b.dataset.tagsId); if (p[0] === topic) setTags(b, cur.tags[p[1]] || []); });
+        }).catch(function () {});
+      })).then(function () { document.dispatchEvent(new Event('ratings-change')); });
+
+      q('.stars[data-edit]').forEach(function (w) {
+        w.title = t('Click to rate; click the same score again to clear', '点击评分；再点一次相同的分数取消');
+        w.addEventListener('mousemove', function (e) { show(w, valueAt(w, e)); });
+        w.addEventListener('mouseleave', function () { show(w, parseFloat(w.dataset.value) || 0); });
+        w.addEventListener('click', function (e) {
+          if (!token) return;
+          var v = valueAt(w, e);
+          rate(w, v === (parseFloat(w.dataset.value) || 0) ? 0 : v);
+        });
+      });
+      q('.my-tags[data-edit]').forEach(function (box) {
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'tag-add';
+        btn.innerHTML = '<span class="i-en">+ Tag</span><span class="i-zh">+ 标签</span>';
+        btn.addEventListener('click', function () { if (token) editTags(box, btn); });
+        box.appendChild(btn);
+      });
+    };
+    start();
+    document.addEventListener('anno-change', start); // 在文章页登录或退出后
+  })();
+</script>

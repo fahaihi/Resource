@@ -27,5 +27,5 @@ const hasIntro = (topic.body ?? '').trim().length > 0;
     <div class="hero-stats"><span><b>{posts.length}</b> <T {...(posts.length === 1 ? ui.post : ui.posts)} /></span></div>
   </Hero>
   {hasIntro && <div class="prose topic-intro"><Content /></div>}
-  <PostList posts={posts} filter="tag" group numbered />
+  <PostList posts={posts} filter="tag" group numbered stars />
 </Base>
