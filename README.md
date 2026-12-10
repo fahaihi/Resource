@@ -160,6 +160,14 @@ pdf: <专题名>/talk.pdf
 2. 把子域名填到 `src/site.config.ts` 的 `goatcounter.code`，push。
 3. 要在页面上显示阅读数：GoatCounter 后台 Settings 勾选 **Allow adding visitor counts on your website**。
 
+## 访客地图
+
+页脚的「访客地图」链接打开 `/visitors/`：世界地图按国家/地区的访问量着色，下面是排行。GoatCounter 不保存 IP，只有国家/地区。
+
+- 发布时 `scripts/fetch-visitors.mjs` 用 GoatCounter 的 API 拉数据，写到 `src/data/visitors.json`（不进仓库），页面是 `src/pages/visitors.astro`。每天北京时间凌晨 3 点多自动重新发布一次来刷新。
+- 配置（只做一次）：GoatCounter 后台右上角 → API → 新建 token，权限只勾 Read statistics；再到本仓库 Settings → Secrets and variables → Actions → New repository secret，名字填 `GOATCOUNTER_TOKEN`，值粘贴 token。没配时页面显示「暂无数据」。
+- 数字是整个 GoatCounter 账号（主页加本站）的访问量。
+
 ## 划线批注
 
 每篇文章都可以高亮文字、插入批注。批注所有人可见，只有站长能写。

@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 19 * * *'   # 每天北京时间 03:17 重新发布一次，刷新访客地图
 
 permissions:
   contents: read
@@ -25,6 +27,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node scripts/fetch-visitors.mjs
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

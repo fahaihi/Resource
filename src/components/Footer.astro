@@ -12,6 +12,7 @@ const year = new Date().getFullYear();
     <span>© {year} <T {...site.author} /> <ViewCount path="TOTAL" label={ui.totalViews} lead=" · " /></span>
     <span class="links">
       <a href={site.homepage}><T {...ui.homepage} /></a>
+      <a href={url('visitors/')}><T {...ui.visitors} /></a>
       <a href={url('rss.xml')}>RSS</a>
       <a href={site.repo} target="_blank" rel="noopener"><T {...ui.source} /></a>
     </span>

@@ -1,0 +1,109 @@
+---
+/**
+ * 访客地图：按国家/地区统计的访问量（GoatCounter 不保存 IP，只有国家/地区）。
+ * 数据由 scripts/fetch-visitors.mjs 在发布时写到 src/data/visitors.json，每天定时更新一次。
+ */
+import fs from 'node:fs';
+import { geoNaturalEarth1, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-110m.json';
+import iso from 'i18n-iso-countries';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import T from '../components/T.astro';
+import { ui } from '../i18n/ui';
+
+const file = 'src/data/visitors.json';
+const data: { updated?: string; countries: Record<string, number> } =
+  fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { countries: {} };
+const counts = data.countries;
+const total = Object.values(counts).reduce((a, b) => a + b, 0);
+
+// 地图上港澳台与中国大陆同色（按合计着色）；列表里分开列出
+const CN = ['CN', 'HK', 'MO', 'TW'];
+const cnTotal = CN.reduce((a, c) => a + (counts[c] || 0), 0);
+const mapCount = (c: string) => (CN.includes(c) ? cnTotal : counts[c] || 0);
+
+const en = new Intl.DisplayNames(['en'], { type: 'region' });
+const zh = new Intl.DisplayNames(['zh-Hans'], { type: 'region' });
+const special: Record<string, { en: string; zh: string }> = {
+  HK: { en: 'Hong Kong, China', zh: '中国香港' },
+  MO: { en: 'Macao, China', zh: '中国澳门' },
+  TW: { en: 'Taiwan, China', zh: '中国台湾' },
+};
+const name = (c: string) => {
+  if (special[c]) return special[c];
+  try { return { en: en.of(c) || c, zh: zh.of(c) || c }; } catch { return { en: c, zh: c }; }
+};
+
+const max = Math.max(1, ...Object.keys(counts).map(mapCount));
+// 对数分档：访问量差几个数量级时，少的国家也看得出颜色
+const level = (n: number) => (n <= 0 ? 0 : Math.round(18 + 82 * (Math.log(n + 1) / Math.log(max + 1))));
+const fill = (n: number) => (n <= 0 ? 'var(--chip)' : `color-mix(in srgb, var(--accent) ${level(n)}%, var(--chip))`);
+
+const W = 960, H = 480;
+const land = (feature(world as any, (world as any).objects.countries) as any).features.filter((f: any) => f.id !== '010');
+const path = geoPath(geoNaturalEarth1().fitSize([W, H], { type: 'FeatureCollection', features: land } as any));
+const shapes = land.map((f: any) => {
+  const code = iso.numericToAlpha2(String(f.id)) || '';
+  const n = code ? mapCount(code) : 0;
+  const nm = code ? name(CN.includes(code) ? 'CN' : code) : { en: f.properties?.name || '', zh: f.properties?.name || '' };
+  return { d: path(f), n, nm };
+}).filter((s: any) => s.d);
+
+const rows = Object.entries(counts).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 30);
+const fmt = (n: number) => n.toLocaleString('en-US');
+---
+<Base title={ui.visitors}>
+  <Hero slot="hero" title={ui.visitors} />
+  {total === 0 ? (
+    <p class="vm-empty"><T {...ui.visitorsEmpty} /></p>
+  ) : (
+    <>
+      <p class="vm-meta">
+        <T en={`${fmt(total)} visits from ${Object.keys(counts).length} countries/regions`} zh={`来自 ${Object.keys(counts).length} 个国家/地区的 ${fmt(total)} 次访问`} />
+        {data.updated && <> · <T en={`updated ${data.updated.slice(0, 10)}`} zh={`更新于 ${data.updated.slice(0, 10)}`} /></>}
+      </p>
+      <div class="vm-map">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Visitor map">
+          {shapes.map((s: any) => (
+            <path d={s.d} style={`fill:${fill(s.n)}`} class={s.n > 0 ? 'on' : undefined}>
+              <title>{s.n > 0 ? `${s.nm.en} / ${s.nm.zh}: ${fmt(s.n)}` : `${s.nm.en} / ${s.nm.zh}`}</title>
+            </path>
+          ))}
+        </svg>
+        <div class="vm-legend" aria-hidden="true">
+          <span>1</span>
+          <i style={`background:linear-gradient(to right, ${fill(1)}, ${fill(max)})`}></i>
+          <span>{fmt(max)}</span>
+        </div>
+      </div>
+      <ol class="vm-list">
+        {rows.map(([c, n]) => (
+          <li>
+            <span class="vm-name"><T {...name(c)} /></span>
+            <span class="vm-bar"><i style={`width:${Math.max(1.5, (n / rows[0][1]) * 100)}%`}></i></span>
+            <span class="vm-num">{fmt(n)}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="vm-note"><T {...ui.visitorsNote} /></p>
+    </>
+  )}
+</Base>
+<style>
+  .vm-meta, .vm-note, .vm-empty { color: var(--muted); font-size: 14px; }
+  .vm-note { margin-top: 22px; color: var(--hint); font-size: 13px; }
+  .vm-map { margin: 16px 0 26px; padding: 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); }
+  .vm-map svg { display: block; width: 100%; height: auto; }
+  .vm-map path { stroke: var(--card); stroke-width: .5; vector-effect: non-scaling-stroke; }
+  .vm-map path.on:hover { stroke: var(--text); stroke-width: 1; }
+  .vm-legend { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--hint); }
+  .vm-legend i { width: 140px; height: 8px; border-radius: 99px; }
+  .vm-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px 40px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+  .vm-list li { display: grid; grid-template-columns: 11em 1fr auto; align-items: center; gap: 12px; font-size: 14px; }
+  .vm-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vm-bar { height: 8px; border-radius: 99px; background: var(--chip); overflow: hidden; }
+  .vm-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+  .vm-num { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 3.5em; text-align: right; }
+</style>
