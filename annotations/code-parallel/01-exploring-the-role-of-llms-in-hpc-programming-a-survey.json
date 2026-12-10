@@ -60,6 +60,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-10T11:04:43.509Z"
+  },
+  {
+   "id": "mxhg9x6w3wyv",
+   "exact": "串行代码改并行（AutoParLLM、P4OMP、ChatMPI、ParEval-Repo）",
+   "prefix": "种输入都有。自然语言描述生成并行核函数（ParEval的主体），",
+   "suffix": "，一种并行写法转另一种（ChatPORT的CUDA转SYCL、U",
+   "pos": 3850,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-10T11:04:48.968Z"
   }
  ]
 }
