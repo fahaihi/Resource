@@ -33,6 +33,7 @@ try {
   fs.mkdirSync('src/data', { recursive: true });
   fs.writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), countries, unknown }, null, 1));
   console.log(`visitors: ${Object.keys(countries).length} countries/regions`);
+  if (!Object.keys(countries).length) console.log('visitors: rows =', rows.length, 'sample =', JSON.stringify(rows.slice(0, 3)));
 } catch (e) {
   console.warn('visitors: fetch failed —', e.message);
 }
