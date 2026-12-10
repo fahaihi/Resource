@@ -100,6 +100,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-10T11:05:16.749Z"
+  },
+  {
+   "id": "mxhgdf4uye42",
+   "exact": "OpenMP 与串行代码结构相似，MPI 的代码结构不同、复杂度更高",
+   "prefix": "penMP最好，MPI和MPI加OpenMP最差。综述给的解释是",
+   "suffix": "。（PDFp.5、p.10）综述自己补了一句有分量的保留意见：P",
+   "pos": 4964,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-10T11:07:32.190Z"
   }
  ]
 }
