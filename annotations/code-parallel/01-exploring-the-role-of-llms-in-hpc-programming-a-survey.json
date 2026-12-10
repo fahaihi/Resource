@@ -70,6 +70,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-10T11:04:48.968Z"
+  },
+  {
+   "id": "mxhga1i8gcm5",
+   "exact": "一种并行写法转另一种（ChatPORT 的 CUDA 转 SYCL、UniPar）",
+   "prefix": "LLM、P4OMP、ChatMPI、ParEval-Repo），",
+   "suffix": "。目标以OpenMP最多，其次CUDA，MPI少，SYCL、HI",
+   "pos": 3897,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-10T11:04:54.560Z"
   }
  ]
 }
