@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const token = process.env.GOATCOUNTER_TOKEN;
 const code = /goatcounter:\s*\{[^}]*?code:\s*'([^']*)'/s.exec(fs.readFileSync('src/site.config.ts', 'utf8'))?.[1];
 const out = 'src/data/visitors.json';
-if (!token || !code) { console.log('visitors: no GOATCOUNTER_TOKEN, skipped'); process.exit(0); }
+if (!token || !code) { console.log('::notice::visitors: no GOATCOUNTER_TOKEN, skipped'); process.exit(0); }
 
 const base = `https://${code}.goatcounter.com/api/v0/stats/locations`;
 const start = '2020-01-01T00:00:00Z';
@@ -32,8 +32,8 @@ try {
   }
   fs.mkdirSync('src/data', { recursive: true });
   fs.writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), countries, unknown }, null, 1));
-  console.log(`visitors: ${Object.keys(countries).length} countries/regions`);
-  if (!Object.keys(countries).length) console.log('visitors: rows =', rows.length, 'sample =', JSON.stringify(rows.slice(0, 3)));
+  console.log(`::notice::visitors: ${Object.keys(countries).length} countries/regions`);
+  if (!Object.keys(countries).length) console.log('::notice::visitors: rows = ' + rows.length + ' sample = ' + JSON.stringify(rows.slice(0, 3)));
 } catch (e) {
-  console.warn('visitors: fetch failed —', e.message);
+  console.log('::warning::visitors: fetch failed — ' + String(e.message).replace(/\s+/g, ' '));
 }
