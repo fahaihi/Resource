@@ -5,16 +5,24 @@ import ViewCount from './ViewCount.astro';
 import { site } from '../site.config';
 import { ui } from '../i18n/ui';
 import { url } from '../lib/url';
+import { total, counts } from '../lib/visitors';
 const year = new Date().getFullYear();
+// 小地图的悬停提示：访问来自多少个国家/地区（GoatCounter 只统计到国家/地区，不保存 IP）
+const places = Object.keys(counts).length;
+const tip = { en: `Visitors from ${places} countries/regions`, zh: `访客来自 ${places} 个国家/地区` };
 ---
 <footer class="site">
   <div class="wrap">
     <span>© {year} <T {...site.author} /> <ViewCount path="TOTAL" label={ui.totalViews} lead=" · " /></span>
     <span class="links">
       <a href={site.homepage}><T {...ui.homepage} /></a>
-      <a href={url('visitors/')}><T {...ui.visitors} /></a>
       <a href={url('rss.xml')}>RSS</a>
       <a href={site.repo} target="_blank" rel="noopener"><T {...ui.source} /></a>
+      {total > 0 && (
+        <span class="vm-mini" title={`${tip.en} / ${tip.zh}`}>
+          <img src={url('visitors-map.svg')} width="132" height="66" alt={tip.en} loading="lazy" />
+        </span>
+      )}
     </span>
     {site.credits.en && (
       <p class="credits">

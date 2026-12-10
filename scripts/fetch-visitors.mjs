@@ -1,6 +1,6 @@
-// 从 GoatCounter 拉各国家/地区的访问量，写到 src/data/visitors.json，供 /visitors/ 页面画地图。
+// 从 GoatCounter 拉各国家/地区的访问量，写到 src/data/visitors.json，供页脚的小访客地图使用。
 // 需要环境变量 GOATCOUNTER_TOKEN（GoatCounter 后台 → API 生成，只勾 Read statistics）。
-// 没有 token 或请求失败都不报错退出，只是地图页显示“暂无数据”，不影响发布。
+// 没有 token 或请求失败都不报错退出，只是页脚不显示地图，不影响发布。
 import fs from 'node:fs';
 
 const token = process.env.GOATCOUNTER_TOKEN;
