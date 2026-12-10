@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 90" fill="none">
+  <!-- 学生（方）自己走出一条轨迹，教师（圆）在它走到的每个位置上给信号 -->
+  <g stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 66H84" stroke="#3b82f6"/>
+    <path d="M76 58L84 66L76 74" stroke="#3b82f6"/>
+    <path d="M52 30L44 52M56 28L68 52" stroke="#1e3a8a" stroke-width="5" stroke-dasharray="1 9"/>
+  </g>
+  <circle cx="56" cy="20" r="10" fill="#1e3a8a"/>
+  <rect x="11" y="57" width="18" height="18" rx="3" fill="#3b82f6"/>
+  <circle cx="43" cy="66" r="5" fill="#1e3a8a"/>
+  <circle cx="66" cy="66" r="5" fill="#1e3a8a"/>
+  <text x="106" y="64" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="54" letter-spacing="1" fill="#1e3a8a">OPD</text>
+</svg>
