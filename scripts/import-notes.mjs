@@ -128,6 +128,22 @@ const COLLECTIONS = [
     pdfs: { '02': 'https://proceedings.mlr.press/v162/wen22b/wen22b.pdf' },
   },
   {
+    topic: 'opd',
+    folder: 'OPD专题',
+    type: 'paper',
+    overviews: { '00': 'On-Policy Distillation: Evolution and Timeline' },
+    overviewSummaries: { '00': 'OPD 专题 44 篇的总览：按七类分组，逐篇记录核心贡献与继承关系的时间线，以及「学生在谁的状态上学、信号从哪来、要教师的什么、对照是否公平」四个固定问题的跨篇总结。' },
+    replacements: [
+      ['逐篇进度见 进度清单。', ''],
+      // 3.6「读完之后还想做的事」不公开，后一节顺延
+      ['单独写在 §3.7，§3.1 到 §3.6 保持', '单独写在 §3.6，§3.1 到 §3.5 保持'],
+      ['### 3.7 补读五篇之后的修正', '### 3.6 补读五篇之后的修正'],
+      ['修正见 3.7。', '修正见 3.6。'],
+      ['结论见 3.7。', '结论见 3.6。'],
+    ],
+    pdfs: { '37': 'https://microsoft.ai/pdf/mai-thinking-1.pdf' },
+  },
+  {
     // 没有合集文件夹的专题：把 paper-reading 根目录下的单篇笔记按编号收进来。
     // standalone 的键是系列编号，值是笔记文件名（不带日期和 .md）；图片在同名的 -assets 文件夹里。
     topic: 'minimax',
@@ -145,7 +161,7 @@ const COLLECTIONS = [
 const SUMMARIES_EN = JSON.parse(fs.readFileSync(new URL('./summaries-en.json', import.meta.url), 'utf8'));
 
 /** 不公开的章节（按二级标题里的文字匹配）。想公开就从这里删掉。 */
-const DROP_SECTIONS = ['与我的研究的连接', '对我的研究最有用', '后续行动'];
+const DROP_SECTIONS = ['与我的研究的连接', '对我的研究最有用', '后续行动', '读完之后还想做的事'];
 
 /** 不导入的文件 */
 const SKIP_FILES = ['进度清单.md'];

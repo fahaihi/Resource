@@ -970,5 +970,185 @@
  "minimax/01": {
   "zh": "M4 的看点是三处可以直接借鉴的训练做法：对回合数加惩罚来压输出长度、MOPD 里把动量调低、蒸馏先在截短的轨迹上做；模型水平是开源里领先、离闭源头部在编码上还差一大截…",
   "en": "M4's value lies in three directly reusable training practices: penalizing turn count to curb output length, lowering momentum in MOPD, and distilling on truncated trajectories first; the model leads open-weight peers but still trails the closed frontier on coding by a wide margin…"
+ },
+ "opd/00": {
+  "zh": "OPD 专题 44 篇的总览：按七类分组，逐篇记录核心贡献与继承关系的时间线，以及「学生在谁的状态上学、信号从哪来、要教师的什么、对照是否公平」四个固定问题的跨篇总结。",
+  "en": "Overview of the 44-paper OPD series: seven categories, a timeline of each paper's core contribution and lineage, and cross-paper takeaways on four fixed questions — whose states the student learns on, where the signal comes from, what is needed from the teacher, and whether the comparisons are fair."
+ },
+ "opd/01": {
+  "zh": "这篇把「在学生自己走到的状态上向专家要标签」这件事讲成了一个在线学习问题，并证明只要每轮用的是无悔（no-regret）算法，就能把模仿学习的误差从步数的平方降到步数的一次方。",
+  "en": "This paper casts asking the expert for labels on states the student itself reaches as an online learning problem, and proves that with a no-regret learner each round, imitation error drops from quadratic to linear in the horizon."
+ },
+ "opd/02": {
+  "zh": "这篇把监督学习里的知识蒸馏搬到了强化学习策略上，定下了两件后来一直沿用的事：蒸馏的目标应该是教师的动作分布而不是它的数值打分；多个单任务专家可以靠蒸馏合进一个网络…",
+  "en": "This paper brings knowledge distillation from supervised learning to RL policies and fixes two lasting conventions: the target should be the teacher's action distribution rather than its value estimates; several single-task experts can be distilled into one network…"
+ },
+ "opd/03": {
+  "zh": "这篇把前两篇合到了一起：像 DAgger 那样在学生自己的轨迹上向教师要监督，像 Policy Distillation 那样拟合教师的动作分布…",
+  "en": "This paper merges the previous two: like DAgger it asks the teacher for supervision on the student's own trajectories, and like Policy Distillation it fits the teacher's action distribution…"
+ },
+ "opd/04": {
+  "zh": "这篇给「自蒸馏」定了形：教师和学生是同一组参数，差别只在各自看到的上下文和被要求输出的内容。",
+  "en": "This paper gives self-distillation its shape: teacher and student share the same parameters and differ only in the context they see and what they are asked to output."
+ },
+ "opd/05": {
+  "zh": "这是把「学生自己写、教师来打分」搬到大语言模型上的第一篇有完整算法的论文。",
+  "en": "The first paper with a complete algorithm for bringing student-writes, teacher-scores to large language models."
+ },
+ "opd/06": {
+  "zh": "这篇给了 OPD 今天通行的形态和名字：学生采样、不对采样求导、教师逐词元给分布、最小化一个散度。",
+  "en": "This paper gives OPD its current form and name: the student samples, no gradient flows through sampling, the teacher supplies a per-token distribution, and a divergence is minimized."
+ },
+ "opd/07": {
+  "zh": "这篇补的是 GKD 没碰的那个假设：教师在学生前文上不一定可靠。",
+  "en": "This paper addresses the assumption GKD left untouched: the teacher is not necessarily reliable on student-written prefixes."
+ },
+ "opd/08": {
+  "zh": "这篇给了一个能测「学生是否在学教师的缺陷」的实验台，并测到：问题出在同一批教师样本被反复使用，而不出在数据由谁采样。",
+  "en": "This paper builds a testbed that can measure whether the student is learning the teacher's flaws, and finds the problem comes from reusing the same teacher samples, not from who samples the data."
+ },
+ "opd/09": {
+  "zh": "这是把「学生自己采样、教师逐词元打分」和「按答案对错做强化学习」写进同一个损失的一份实验报告，对象是长推理模型。",
+  "en": "An experimental report on putting student sampling with per-token teacher scoring and RL on answer correctness into one loss, for long-reasoning models."
+ },
+ "opd/10": {
+  "zh": "这篇把对抗式模仿学习搬到了大语言模型的黑盒蒸馏上：教师只出一次文本，之后的反馈全由一个随学生更新的判别器给出。",
+  "en": "This paper brings adversarial imitation learning to black-box LLM distillation: the teacher produces text once, and all later feedback comes from a discriminator updated alongside the student."
+ },
+ "opd/11": {
+  "zh": "这是专题里第一份把在线策略蒸馏写进量产模型流程的技术报告。",
+  "en": "The first technical report in the series to write on-policy distillation into a production model pipeline."
+ },
+ "opd/12": {
+  "zh": "这篇把「教师」从另一个更大的模型换成了「同一个模型加一份参考解答」，是专题里自蒸馏这条线的起点。",
+  "en": "This paper replaces the teacher — another, larger model — with the same model plus a reference solution, and starts the self-distillation line of the series."
+ },
+ "opd/13": {
+  "zh": "与 P12 同期、同一个骨架：带示范的自己教不带示范的自己。",
+  "en": "Concurrent with P12 and built on the same skeleton: the self with demonstrations teaches the self without them."
+ },
+ "opd/14": {
+  "zh": "自蒸馏这条线的第三篇，也是与代码训练最贴近的一篇：特权信息从「参考解答」换成了「执行反馈」，不再需要题库自带答案。",
+  "en": "The third paper in the self-distillation line and the closest to code training: the privileged information changes from reference solutions to execution feedback, so the problem set no longer needs answers."
+ },
+ "opd/15": {
+  "zh": "这篇给了专题一条干净的等式：在线策略蒸馏等于奖励与约束一比一的强化学习，奖励是教师相对参考模型的对数概率比。",
+  "en": "This paper gives the series a clean identity: on-policy distillation equals RL with reward and constraint weighted one to one, where the reward is the teacher's log-probability ratio over a reference model."
+ },
+ "opd/16": {
+  "zh": "这篇把自蒸馏里的「特权信息」从每道题各自的答案或反馈，换成了对所有题通用的一段上下文，教师因此没有答案可抄。",
+  "en": "This paper changes the privileged information in self-distillation from per-problem answers or feedback to one context shared by all problems, so the teacher has no answer to copy."
+ },
+ "opd/17": {
+  "zh": "这篇是 P16 的续篇，方法没有变，新增的是「攒经验、蒸进去、再攒」可以转起来这件事，并且这次不挑检查点、测试重复十次，比上一篇规矩。",
+  "en": "A sequel to P16 with the same method; what is new is that accumulate experience, distill it in, accumulate again can be made to cycle — and this time without checkpoint picking and with ten test repetitions."
+ },
+ "opd/18": {
+  "zh": "这是一份完整的后训练技术报告，在线策略蒸馏只占两页。",
+  "en": "A complete post-training technical report in which on-policy distillation takes up only two pages."
+ },
+ "opd/19": {
+  "zh": "这篇是专题里第一份专门唱反调的实证：带答案的教师给出的逐词元信号，会把学生原本用来回头检查的那部分推理一并压掉。",
+  "en": "The first empirical study in the series written as a dissent: per-token signals from an answer-aware teacher also suppress the part of the student's reasoning used for checking back."
+ },
+ "opd/20": {
+  "zh": "这篇严格说不是在线策略蒸馏：样本来自冻结的初始模型，没有教师在学生的文本上打分，就是在自己调过温度的输出上做一轮监督微调。",
+  "en": "Strictly speaking this is not on-policy distillation: samples come from the frozen initial model, no teacher scores the student's text, and it is one round of supervised fine-tuning on the model's own temperature-adjusted outputs."
+ },
+ "opd/21": {
+  "zh": "这篇做的事可以说成「只做 DAgger 的第一轮」：让初始学生写一遍，教师标一遍，然后在这份固定数据上训两遍左右。",
+  "en": "What this paper does can be described as running only the first round of DAgger: the initial student writes once, the teacher labels once, and training runs about two passes over that fixed data."
+ },
+ "opd/22": {
+  "zh": "这篇最有分量的是几个现象：同一家族里大一号的教师教不动小学生，强化学习训过的教师才教得动；让训过的模型去学它训练前的版本，200 步内就把强化学习的增益洗掉…",
+  "en": "The weightiest part is a set of phenomena: a larger teacher from the same family fails to teach a smaller student while an RL-trained teacher succeeds; making a trained model learn from its pre-training version erases the RL gains within 200 steps…"
+ },
+ "opd/23": {
+  "zh": "多轮任务里让学生一上来就走满三十轮，小模型会陷进教师也没见过的局面里出不来，把轨迹长度从短放到长是一个改动很小、对小模型确实管用的办法。",
+  "en": "In multi-turn tasks, letting the student run all thirty turns from the start traps small models in situations even the teacher has not seen; growing trajectory length from short to long is a tiny change that does help small models."
+ },
+ "opd/24": {
+  "zh": "这篇是专题里第一篇在真实代码仓库任务上把监督微调、强化学习、在线策略蒸馏和 DAgger 放在一张表里比的论文，结论是最老的办法最好用：让教师大半时间带着走，学生偶尔插一两步…",
+  "en": "The first paper in the series to compare supervised fine-tuning, RL, on-policy distillation and DAgger in one table on real code-repository tasks; the oldest method works best: let the teacher lead most of the time while the student occasionally takes a step or two…"
+ },
+ "opd/25": {
+  "zh": "这篇给自蒸馏挑了一个此前没人量过的毛病：教师照着一份示范打分，像示范的回答得到的肯定更多，常见解法越来越常见，冷门解法被挤掉。",
+  "en": "This paper identifies a flaw in self-distillation nobody had measured: a teacher scoring against one demonstration rewards answers that resemble it, so common solutions become more common and rare ones are squeezed out."
+ },
+ "opd/26": {
+  "zh": "这篇把 P11 技术报告里一笔带过的多教师蒸馏写成了独立论文，补上了与四类合并办法的同起点对照。",
+  "en": "This paper turns the multi-teacher distillation mentioned in passing in the P11 report into a standalone paper, adding same-start comparisons against four kinds of merging methods."
+ },
+ "opd/27": {
+  "zh": "这篇最站得住的结果是工程上的：多轮工具任务上，学生不进环境、只在教师走过的历史上逐轮练习，成绩不比进环境的在线蒸馏差，训练快几倍。",
+  "en": "Its most solid result is an engineering one: on multi-turn tool tasks, a student that never enters the environment and only practices turn by turn on the teacher's histories does no worse than in-environment on-policy distillation, and trains several times faster."
+ },
+ "opd/28": {
+  "zh": "这篇给出了一条有用的经验：学生起点很低、教师自己也不太强的任务上，先蒸馏几十步再换成强化学习，比任何一种把两者搅在一起的做法都好，而且学生能明显超过教师。",
+  "en": "A useful rule of thumb: on tasks where the student starts very low and the teacher is not strong either, distilling for a few dozen steps and then switching to RL beats any way of mixing the two, and the student can clearly surpass the teacher."
+ },
+ "opd/29": {
+  "zh": "这篇把评价蒸馏的标准从「蒸馏完多少分」挪到了「接着做强化学习后多少分」，并给出两个反直觉的事实：蒸馏几乎不涨分也能让后面的强化学习多涨七分；蒸馏完分数更高的反向 KL…",
+  "en": "This paper moves the yardstick for distillation from the score after distillation to the score after subsequent RL, with two counter-intuitive facts: distillation that barely raises the score can still add seven points to later RL; reverse KL, which scores higher after distillation…"
+ },
+ "opd/30": {
+  "zh": "这篇是专题里把「阶段之间互相影响」做得最系统的一篇，三条经验都有用：强化学习练过的学生不要再拿去向差不多水平的教师蒸馏；想让蒸馏多涨分，先把教师用强化学习练强…",
+  "en": "The most systematic study in the series of how stages affect each other, with three useful lessons: do not distill an RL-trained student from a teacher of similar level; to get more out of distillation, first strengthen the teacher with RL…"
+ },
+ "opd/31": {
+  "zh": "这篇不提新方法，是给多教师蒸馏的几个实现细节做体检。",
+  "en": "This paper proposes no new method; it is a check-up of several implementation details of multi-teacher distillation."
+ },
+ "opd/32": {
+  "zh": "这篇把「先蒸馏、后强化学习」搬到了没有标准答案、靠评分模型打分的任务上，并让教师多看一份学生看不到的评分细则。",
+  "en": "This paper takes distill-first-then-RL to tasks with no ground-truth answer that are scored by a judge model, and lets the teacher see a rubric the student cannot."
+ },
+ "opd/33": {
+  "zh": "这是专题里第一篇认真给监督微调「调好参再比」的论文。",
+  "en": "The first paper in the series to seriously tune supervised fine-tuning before comparing against it."
+ },
+ "opd/34": {
+  "zh": "这是目前收得最全的一份在线蒸馏地图，价值在框架和索引：它把「状态从哪来」和「监督从哪来」分成两件事，把几十种估计器放回同一个公式里…",
+  "en": "The most complete map of on-policy distillation so far; its value is the framework and the index: it separates where states come from and where supervision comes from, and puts dozens of estimators back into one formula…"
+ },
+ "opd/35": {
+  "zh": "这是专题里第一份把多教师在线蒸馏用到代码智能体上的工业记录，做法和小米的 MiMo-V2-Flash（P11）是同一个式子：环境奖励加上专家在采样词元上的对数概率。",
+  "en": "The first industrial record in the series of multi-teacher on-policy distillation applied to coding agents, using the same formula as Xiaomi's MiMo-V2-Flash (P11): environment reward plus the expert's log-probability on sampled tokens."
+ },
+ "opd/36": {
+  "zh": "这篇把一个工程上早就存在的问题第一次摆到了在线蒸馏的桌面上：异步流水线里样本会变旧，长轨迹任务上旧到能把训练带崩。",
+  "en": "This paper brings a long-standing engineering problem to the on-policy distillation table for the first time: samples go stale in asynchronous pipelines, stale enough on long-trajectory tasks to crash training."
+ },
+ "opd/37": {
+  "zh": "放进这个专题，这份报告是一个反方向的样本：小米、NVIDIA、快手合并专家时用在线蒸馏，微软在一个三十多 B 激活参数的模型上用的是「专家轨迹上做监督微调，再补一小段强化学习」…",
+  "en": "Within this series the report is a sample pointing the other way: Xiaomi, NVIDIA and Kuaishou merge experts with on-policy distillation, while Microsoft, on a model with thirty-odd billion active parameters, uses supervised fine-tuning on expert trajectories followed by a short stretch of RL…"
+ },
+ "opd/38": {
+  "zh": "和四个月前的上一版（P35）相比，这份报告在蒸馏上有三处实质变化：从「采样词元的对数概率」换成整个词表上的反向 KL；承认纯在线蒸馏在长轨迹上不稳…",
+  "en": "Compared with the previous version four months earlier (P35), this report makes three substantive changes to distillation: from the log-probability of sampled tokens to reverse KL over the whole vocabulary; admitting that pure on-policy distillation is unstable on long trajectories…"
+ },
+ "opd/39": {
+  "zh": "这篇给专题里「涨的分是不是教师给的」这个悬案提供了第一组直接的对照：在一个关掉思考的 1.7B 学生上，把教师换成「压低自己没把握的词」这条不含任何外部信息的规则，分数不降反升。",
+  "en": "This paper offers the first direct control for the series' open question of whether the gains come from the teacher: on a 1.7B student with thinking off, replacing the teacher with a rule that carries no external information — push down the tokens you are unsure of — raises the score instead of lowering it."
+ },
+ "opd/40": {
+  "zh": "这篇最有用的是它的问题清单：师生哪怕同出一个底座，特殊词元的切法也可能对不上，一个结束符上的罚分抵得上几百个普通词；教师会在学生的复读上继续给高分。",
+  "en": "The most useful part is its list of problems: even when teacher and student share a base model, special tokens may be tokenized differently, and the penalty on one end token can outweigh hundreds of ordinary tokens; the teacher keeps giving high scores to the student's repetition."
+ },
+ "opd/41": {
+  "zh": "这篇值得记的是设定和两条经验。设定是：手里只有强模型的动作、没有它的思考时，把动作当提示塞给学生自己，让它带着提示先做成，再把做成的本事转给不带提示的自己。",
+  "en": "Worth remembering for its setting and two lessons. The setting: when you only have a strong model's actions and not its reasoning, feed the actions to the student itself as hints, let it succeed with hints first, then transfer that ability to the self without hints."
+ },
+ "opd/42": {
+  "zh": "这篇有用的是一个设计思路：教师的词元级概率不拿来当模仿目标，只拿来给环境奖励做词元级的分账，方向永远由对错决定。",
+  "en": "What is useful here is a design idea: the teacher's token-level probabilities are not an imitation target but only a way to split the environment reward across tokens, so the direction is always set by correctness."
+ },
+ "opd/43": {
+  "zh": "这篇值得记住的是现象和监控办法：反向 KL 的在线蒸馏在数学推理上会在三十步之内从正常训练跳到全员复读，截断率和压缩比两个指标能提前看见。",
+  "en": "Worth remembering for the phenomenon and the monitoring method: reverse-KL on-policy distillation on math reasoning can jump from normal training to all-repetition within thirty steps, and truncation rate and compression ratio give early warning."
+ },
+ "opd/44": {
+  "zh": "在师生同源的数学推理蒸馏里，教师要教的东西从回答开头一千多个词元里就能学到，后面的部分不但贵，单独拿来训还有害。",
+  "en": "In same-family distillation for math reasoning, what the teacher has to teach can be learned from the first thousand-odd tokens of the response; the rest is not only expensive but harmful when trained on alone."
  }
 }
