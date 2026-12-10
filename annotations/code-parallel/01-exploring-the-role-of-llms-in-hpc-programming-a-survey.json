@@ -80,6 +80,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-10T11:04:54.560Z"
+  },
+  {
+   "id": "mxhga4jesbkn",
+   "exact": "目标以 OpenMP 最多，其次 CUDA，MPI 少，SYCL、HIP、Kokkos 更少",
+   "prefix": "转另一种（ChatPORT的CUDA转SYCL、UniPar）。",
+   "suffix": "。正确性怎么判：从松到严有四档。和参考代码比文本相似度（Code",
+   "pos": 3935,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-10T11:04:58.490Z"
   }
  ]
 }
