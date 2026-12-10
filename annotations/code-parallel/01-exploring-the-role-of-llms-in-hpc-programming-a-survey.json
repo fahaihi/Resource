@@ -50,6 +50,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-10T11:02:16.030Z"
+  },
+  {
+   "id": "mxhg9sz9dpyg",
+   "exact": "自然语言描述生成并行核函数（ParEval 的主体）",
+   "prefix": "这里按它对整个领域的描述来答。输入与目标并行模型：三种输入都有。",
+   "suffix": "，串行代码改并行（AutoParLLM、P4OMP、ChatMP",
+   "pos": 3824,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-10T11:04:43.509Z"
   }
  ]
 }
