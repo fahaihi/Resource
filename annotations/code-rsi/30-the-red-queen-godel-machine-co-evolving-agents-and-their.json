@@ -41,6 +41,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-10T09:26:05.422Z"
+  },
+  {
+   "id": "mxhe1t7kvkhc",
+   "exact": "评测者由固定的人工标注锚点打分",
+   "prefix": "重不动谁判定改得好不好两层。做题人由基准测试和在任的评测者打分；",
+   "suffix": "循环几圈之后还涨不涨DeepSWE上基线在4.3亿token后不",
+   "pos": 2166,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-10T10:02:31.328Z"
   }
  ]
 }
