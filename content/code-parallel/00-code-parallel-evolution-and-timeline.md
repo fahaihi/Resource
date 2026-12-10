@@ -1,17 +1,17 @@
 ---
-title: "Serial-to-Parallel Code with LLMs: Evolution and Timeline"
+title: "Code Parallel: Evolution and Timeline"
 titleZh: 串行转并行专题：演进与时间线报告
 type: survey
 order: -1
-summary: "Overview of the serial-to-parallel series (in progress): surveys, benchmarks and methods for LLMs rewriting serial code into OpenMP, MPI, CUDA, SIMD and other parallel code, grouped into eight categories with a timeline of each paper's core contribution."
-summaryZh: 串行转并行专题的总览（进行中）：大模型把串行代码改写成 OpenMP、MPI、CUDA、SIMD 等并行代码的综述、基准和方法，按八类分组并按时间线逐篇记录核心贡献。
+summary: "Overview of the Code Parallel series (in progress): surveys, benchmarks and methods for LLMs rewriting serial code into OpenMP, MPI, CUDA, SIMD and other parallel code, grouped into eight categories with a timeline of each paper's core contribution."
+summaryZh: Code Parallel 专题的总览（进行中）：大模型把串行代码改写成 OpenMP、MPI、CUDA、SIMD 等并行代码的综述、基准和方法，按八类分组并按时间线逐篇记录核心贡献。
 date: 2026-12-10
 lang: zh
 tags: []
 ---
 
 > [!info] 版本说明
-> **进行中（2026-12-10，7 / 31）**。清单是我按「大模型把串行代码改写成并行代码」检索后筛的，共 31 篇，覆盖综述、基准和方法。§2 的「核心贡献」一栏读完一篇填一行，§3 的跨篇总结等全部读完再写。
+> **进行中（2026-12-10，9 / 31）**。清单是我按「大模型把串行代码改写成并行代码」检索后筛的，共 31 篇，覆盖综述、基准和方法。§2 的「核心贡献」一栏读完一篇填一行，§3 的跨篇总结等全部读完再写。
 
 > [!summary] 读前框架
 > 任务是给模型一段串行代码，让它改写成能在多核、多机或显卡上跑的并行代码，而且要对、要快。
@@ -50,8 +50,8 @@ tags: []
 | P05 | 2023-10 | [AutoParLLM](../05-autoparllm-gnn-guided-context-generation-for-zero-shot/)（爱荷华州立大学、Intel Labs、DataStax、Cisco AI Research） | 三个图网络分类器依次判断循环能否并行、要不要私有化、要不要归约，把结论写成提示，大模型只负责写出 OpenMP 指示；判为不可并行就原样输出。NAS 的 90 个测试循环上 GPT-4 的 CodeBERTScore 76.5 到 96.4，4 线程整程序提速 1.73 倍到 1.91 倍；Rodinia 的 21 个循环上 92.1 到 98.6，2.39 倍到 2.55 倍。「零样本」只指大模型，分类器在同一批 NAS 程序八成的循环上微调过，没见过的 Rodinia 上增量只有 6 分且没有不可并行的循环；三个指标都是和开发者指示比文本，没有逐循环运行正确率；「快 17%」是百分点之差，实际约 10%；自家方法的 6 个错误循环计时前手工换回串行，对照组处理不明；没有人写 OpenMP 版做参照；8 线程以上多个程序比串行慢且图中有公式算不出的数值；没有拆开图网络与大模型各自的贡献。 | PerfoGraph、BabelTower 的 ParaBLEU |
 | P06 | 2023-12 | [MonoCoder](../06-monocoder-domain-specific-code-language-model-for-hpc/)（本古里安大学、Intel Labs、以色列理工、Stanford 等） | 反过来走的一条路：不微调通用模型，把 PolyCoder 砍到 8 层 9 亿参数，只在 72 GB 的 C、C++ 代码上从头预训练，训练数据去掉注释；另提出把变量名、数字换成随机代号的预处理。续写的 CodeBLEU 在普通程序上比 PolyCoder 高 0.07 到 0.17，在带 OpenMP 的程序上只高 0 到 0.03。语料侧给了一个有用的数：用并行接口的仓库里 OpenMP 占 45%、MPI 占 27%。没有任何并行化任务，不编译不运行；「按规模归一的困惑度」就是困惑度乘参数量；各模型困惑度不在同一测试集上测；训练损失 0.5 与测试困惑度 3.5 对不上；正文、图注、引言对同一张图的说法互相矛盾；没有和 HPC-Coder 比，「从头训练还是微调」没有实验回答。 | PolyCoder、HPCorpus |
 | P07 | 2024-01 | [ParEval](../07-can-large-language-models-write-parallel-code/)（马里兰大学，HPDC 2024） | 第一个真正编译、运行并计时的并行代码生成基准。手写 60 道小题（12 类问题各 5 道），每道出串行加六种并行写法共 7 个版本，420 个提示；另有串行到 OpenMP、串行到 MPI、CUDA 到 Kokkos 三个方向的翻译实验；提出 speedup@k 和 efficiency@k。七个模型的一次通过率串行 48 到 76，并行 10 到 40；GPT-4 按写法依次约为 OpenMP 60、Kokkos 52、CUDA 37、MPI 23。给了正确的串行代码再改写，GPT-4 的 OpenMP 到约 69、MPI 到约 50，小模型的 OpenMP 从两三成到五成。小众的 Kokkos 在强模型上比 MPI 好一倍，难度不只由语料量决定。「用了并行」靠字符串匹配；判对用几组输入、几个线程、有没有查数据竞争没有写；效率 0.13 是各写法取最大 n（32 线程、512 进程、显卡线程数）混合平均，只在通过的样本上算，没有人写并行版参照；max 版指标在 k 为 1 时按公式是平均值；每格只有 5 道题且输出几乎确定，GPT-3.5 比 GPT-4 高 1.8 分在误差内；没有错误分类；没有测自家的 HPC-Coder。 | HumanEval 的 pass@k、HPC-Coder |
-| P08 | 2024-01 | OMPGPT | 待读 | |
-| P09 | 2024-02 | MPIrigen | 待读 | |
+| P08 | 2024-01 | [OMPGPT](../08-ompgpt-a-generative-pre-trained-transformer-model-for/)（爱荷华州立大学、Intel、以色列理工） | 沿用 MonoCoder 的语料和 8 层结构训练一个 7.6 亿参数的模型，唯一的关键改动是训练前把每条 OpenMP 指示从循环前面挪到循环后面，推理时在代码后接 `#pragma omp` 让模型续写，不需要自然语言提示。另提出分步提示 Chain-of-OMP：每轮只保留模型写出的第一个成分，接回输入再生成。15 种常见指示上与原文一字不差的比例是 1% 到 14%，按种类占比加权约 9.5%；对 private、reduction、simd 三种子句分别微调后，「要不要加」的 F1 为 0.85 到 0.92，连变量一起写对的准确率 0.42 到 0.57。给了一组真实代码里指示种类的分布：最基本的三种写法占 56%，reduction 只占 2.2%。只比文本，不编译不运行不测速；测试集大小、训练步数、解码方式都没写；MonoCoder 的数字抄自其原论文；分步提示按论文公式与一次生成等价，提升来源没有交代，三门问题的类比不成立；Figure 5 与 Table 2 对 collapse、teams 的基线差 25 倍和 55 倍；Table 3 的准确率被七到九成负样本垫高，Table 4 的指标定义与它对不上；没有「不挪位置」的对照和平凡基线；没有 MPI。 | MonoCoder、HPCorpus、GPT-Neo |
+| P09 | 2024-02 | [MPIrigen](../09-mpirigen-mpi-code-generation-through-domain-specific/)（本古里安大学、Intel Labs、以色列理工） | 在 MonoCoder 上微调 3 轮，任务是把 MPI 程序里被删掉的函数调用补回去：训练数据把调用从程序里删掉，再把「行号加调用」写到程序末尾，模型读完全文后续写。语料 HPCorpusMPI 约 1.3 万个程序。打分分三层：位置（允许差 0 到 2 行）、位置对了看函数名、函数对了看参数。允许差两行时三项约 0.71、0.67、0.93，零样本一句提示的 GPT-3.5 是 0.54、0.56、0.80。输入不是串行程序而是抽掉调用的多进程程序；三层是条件准确率，连乘后完全正确的调用约四成四；被测调用近八成是初始化、结束等样板，样板位置准确率约 0.80，发送、接收等通信调用约 0.57、广播 0.38，且这个差别与语料里的出现次数对不上；测试程序很可能在 MonoCoder 的预训练语料里；不编译不运行；GPT-3.5 被要求返回完整代码，行号会偏移；没有微调后的通用模型、规则基线和「调用留在原位」的对照；训练测试划分没写。 | MonoCoder、HPCorpus、MPI-RICAL |
 | P10 | 2024-06 | LLM-Vectorizer | 待读 | |
 | P11 | 2024-07 | LASSI | 待读 | |
 | P12 | 2024-09 | OMPar | 待读 | |

@@ -115,11 +115,11 @@ const COLLECTIONS = [
     ],
   },
   {
-    topic: 'parallel',
+    topic: 'code-parallel',
     folder: '串行转并行专题',
     type: 'paper',
-    overviews: { '00': 'Serial-to-Parallel Code with LLMs: Evolution and Timeline' },
-    overviewSummaries: { '00': '串行转并行专题的总览（进行中）：大模型把串行代码改写成 OpenMP、MPI、CUDA、SIMD 等并行代码的综述、基准和方法，按八类分组并按时间线逐篇记录核心贡献。' },
+    overviews: { '00': 'Code Parallel: Evolution and Timeline' },
+    overviewSummaries: { '00': 'Code Parallel 专题的总览（进行中）：大模型把串行代码改写成 OpenMP、MPI、CUDA、SIMD 等并行代码的综述、基准和方法，按八类分组并按时间线逐篇记录核心贡献。' },
     replacements: [
       ['逐篇进度见 进度清单。', ''],
       ['## 5. 备选\n\n见 进度清单 末尾的备选表。', ''],
@@ -319,8 +319,8 @@ const extractSummary = (body) => {
     return (t.match(/^[^。！？]+[。！？][^。！？]+[。！？]/) ?? [one])[0];
   };
   const problem = (callout('快速导读').match(/\*\*问题\*\*[：:]\s*([^\n]+)/) ?? [])[1] ?? '';
-  // 开头只交代作者单位的一句（"这篇来自 A、B 和 C。"）不当摘要，从下一句取
-  let text = callout('一句话结论').replace(/\s*\n\s*/g, '').replace(/^这篇(?:来自|出自)[^，。]*。/, '');
+  // 开头只交代作者单位、发表地的一句（"这篇来自 A、B 和 C。"）不当摘要，从下一句取
+  let text = callout('一句话结论').replace(/\s*\n\s*/g, '').replace(/^这篇(?:来自|出自)(?:(?!是)[^。])*。/, '');
   // 第一句里带公式的不适合当摘要，改用「问题」那一段
   if (!text || /[$\\]/.test(firstSentence(text))) text = problem || text;
   text = text
