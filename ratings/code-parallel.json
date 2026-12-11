@@ -2,7 +2,8 @@
  "version": 1,
  "ratings": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": 1,
-  "02-babeltower-learning-to-auto-parallelized-program": 3
+  "02-babeltower-learning-to-auto-parallelized-program": 3,
+  "03-evaluation-of-openai-codex-for-hpc-parallel-programming": 1.5
  },
  "tags": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": [
