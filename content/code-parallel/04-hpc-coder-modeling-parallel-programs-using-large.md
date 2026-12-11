@@ -2,8 +2,8 @@
 title: "HPC-Coder: Modeling Parallel Programs using Large Language Models"
 type: paper
 order: 4
-summary: "From the University of Maryland and Lawrence Livermore National Laboratory: the first generative model fine-tuned specifically on parallel code."
-summaryZh: 这篇来自马里兰大学和劳伦斯利弗莫尔国家实验室，是第一个专门拿并行代码微调出来的生成式模型。
+summary: "Only one directional conclusion can be trusted: general code models in 2023 basically could not write MPI and OpenMP, and after being fed 1.6 GB of in-domain code they clearly could."
+summaryZh: 可以相信的结论只有一条方向性的：通用代码模型在 2023 年基本不会写 MPI 和 OpenMP，喂 1.6 GB 对口的代码后明显会了。
 date: 2026-12-10
 lang: zh
 tags:

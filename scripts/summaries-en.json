@@ -932,8 +932,8 @@
   "en": "Recording frontier models doing post-training, filtering the recordings, and teaching them to a 35B open model lets it match the authors' own GPT-5.5 runs in the authors' evaluation environment; the recursive self-improvement in the title did not happen…"
  },
  "code-parallel/00": {
-  "zh": "Code Parallel 专题的总览（进行中）：大模型把串行代码改写成 OpenMP、MPI、CUDA、SIMD 等并行代码的综述、基准和方法，按八类分组并按时间线逐篇记录核心贡献。",
-  "en": "Overview of the Code Parallel series (in progress): surveys, benchmarks and methods for LLMs rewriting serial code into OpenMP, MPI, CUDA, SIMD and other parallel code, grouped into eight categories with a timeline of each paper's core contribution."
+  "zh": "Code Parallel 专题 31 篇的总览：大模型把串行代码改写成 OpenMP、MPI、CUDA、SIMD 等并行代码的综述、基准和方法，按八类分组，逐篇记录核心贡献的时间线，以及跨篇总结。",
+  "en": "Overview of the 31-paper Code Parallel series: surveys, benchmarks and methods for LLMs rewriting serial code into OpenMP, MPI, CUDA, SIMD and other parallel code, grouped into eight categories, with a timeline of each paper's core contribution and cross-paper takeaways."
  },
  "code-parallel/01": {
   "zh": "这篇综述把 2023 到 2025 年「大模型写并行代码」的工作按用途理了一遍，给出的三条主线可以带着往下读：OpenMP 容易、MPI 难；专用数据比数据量重要…",
@@ -948,8 +948,8 @@
   "en": "The earliest evaluation to ask systematically whether LLMs can write parallel code, from Oak Ridge National Laboratory."
  },
  "code-parallel/04": {
-  "zh": "这篇来自马里兰大学和劳伦斯利弗莫尔国家实验室，是第一个专门拿并行代码微调出来的生成式模型。",
-  "en": "From the University of Maryland and Lawrence Livermore National Laboratory: the first generative model fine-tuned specifically on parallel code."
+  "zh": "可以相信的结论只有一条方向性的：通用代码模型在 2023 年基本不会写 MPI 和 OpenMP，喂 1.6 GB 对口的代码后明显会了。",
+  "en": "Only one directional conclusion can be trusted: general code models in 2023 basically could not write MPI and OpenMP, and after being fed 1.6 GB of in-domain code they clearly could."
  },
  "code-parallel/05": {
   "zh": "它说明了一件朴素的事：一个专门训练的小分类器先把「能不能并行、属于哪一类」告诉大模型，大模型写出的 OpenMP 指示就更接近人写的。",
@@ -1158,5 +1158,89 @@
  "code-parallel/10": {
   "zh": "它是专题里第一篇把「测试通过」和「证明正确」分开量的工作，最有价值的数字不是加速比，而是那三成「测试过了却被证伪」的候选。",
   "en": "The first work in the series to measure passing tests and being proven correct separately; its most valuable number is not the speedup but the roughly thirty percent of candidates that passed tests yet were refuted."
+ },
+ "code-parallel/11": {
+  "zh": "它能说明的只有一件事：把编译和运行的报错回给模型，能把「跑得起来且输出看着对」的比例从五成上下提到八成多。",
+  "en": "It shows only one thing: feeding compile and runtime errors back to the model raises the share of programs that run and whose output looks right from around half to over eighty percent."
+ },
+ "code-parallel/12": {
+  "zh": "它是这个组第一次把生成的指示真的拿去编译运行，这一步是进步。",
+  "en": "This is the first time the group actually compiled and ran the directives it generated, and that step is progress."
+ },
+ "code-parallel/13": {
+  "zh": "它是专题里第一篇输入确实是串行代码、输出是显卡代码的训练类工作。",
+  "en": "The first training-based work in the series whose input really is serial code and whose output is GPU code."
+ },
+ "code-parallel/14": {
+  "zh": "能相信的是两条反面结果：在 6.7B 的模型上，MPI 的合成数据从 0 条加到 1.2 万条，MPI 题的通过率纹丝不动；微调已经做过指令微调的版本不如微调基础版。",
+  "en": "Two negative results can be trusted: on a 6.7B model, growing MPI synthetic data from 0 to 12,000 samples leaves the MPI pass rate unmoved; and fine-tuning an already instruction-tuned version does worse than fine-tuning the base version."
+ },
+ "code-parallel/15": {
+  "zh": "能相信的是三件事：一次生成时模型写的核函数大多不如 PyTorch 自带的快；把报错回给模型能把「跑不起来」基本修掉，「算得不对」修不掉；单个算子上想赢过专家库很难…",
+  "en": "Three things can be trusted: in one-shot generation most model-written kernels are slower than PyTorch's built-ins; feeding errors back largely fixes kernels that fail to run but not ones that compute the wrong result; beating expert libraries on a single operator is hard…"
+ },
+ "code-parallel/16": {
+  "zh": "它和 P10 做同一件事，走的是另一条路：模型不碰向量指令，只负责把循环改成编译器看得懂的样子。",
+  "en": "It does the same job as P10 by another route: the model never touches vector instructions and only rewrites the loop into a form the compiler can understand."
+ },
+ "code-parallel/17": {
+  "zh": "能相信的是一个很硬的负面结果：2025 年中的几个小号模型，不带编译反馈，连 780 行的程序都翻不出一份能通过测试的；而且构建文件比代码本身更容易出错。",
+  "en": "A hard negative result can be trusted: several small models from mid-2025, without compiler feedback, could not translate even a 780-line program into a version that passes tests; and build files go wrong more easily than the code itself."
+ },
+ "code-parallel/18": {
+  "zh": "能相信的是一个量出来的落差：2025 年中的模型写标量代码已经很稳，一要求用向量指令，大多数模型的通过率就掉到三成以下，而且掉多少和这套指令的资料新旧高度相关。",
+  "en": "What can be trusted is a measured gap: by mid-2025 models write scalar code reliably, but once asked to use vector instructions most drop below a thirty-percent pass rate, and the size of the drop tracks closely how recent the instruction set's documentation is."
+ },
+ "code-parallel/19": {
+  "zh": "它有用的地方是把微调和回路放在同一批题上比了一次：898 对样本的微调和一个三轮的修错回路，各自把正确率从一成多抬到三成多，两个一起用只到四成。",
+  "en": "Its use is comparing fine-tuning and a feedback loop on the same problems: fine-tuning on 898 pairs and a three-round repair loop each lift accuracy from just over ten percent to just over thirty, and combining them reaches only forty."
+ },
+ "code-parallel/20": {
+  "zh": "它能站住的结论是：两百多行以内的 Fortran 核心程序，带上编译、运行、对答案三层修错，2026 年的强模型几乎都能翻成能在显卡上跑对的 Kokkos 程序…",
+  "en": "The conclusion that stands: for Fortran kernels under two hundred-odd lines, with three layers of repair — compile, run, compare answers — nearly all strong models of 2026 can produce Kokkos programs that run correctly on GPUs…"
+ },
+ "code-parallel/21": {
+  "zh": "它能站住的结论有两条：到 2025 年底，最强的一批模型写 RVV 指令时仍然大量编造函数名，单次输出的通过率只有三成；迁对的代码拿人写的版本一比，一半以上更慢。",
+  "en": "Two conclusions stand: by the end of 2025 the strongest models still invent large numbers of function names when writing RVV instructions, with a one-shot pass rate of only thirty percent; and of the correctly migrated code, more than half is slower than the human-written version."
+ },
+ "code-parallel/22": {
+  "zh": "它能站住的结论是：2026 年初的编程智能体，哪怕只给五行提示词，也能把单文件的串行核心程序改成通过输出比对的 OpenMP 显卡版本，多数情况下显卡时间不输给基准自带的人写版本…",
+  "en": "The conclusion that stands: coding agents in early 2026, given even a five-line prompt, can turn single-file serial kernels into OpenMP GPU versions that pass output comparison, and in most cases GPU time is no worse than the benchmark's own human-written version…"
+ },
+ "code-parallel/23": {
+  "zh": "它能站住的结论很窄：一个 7B 的代码模型，补上几十条专家写的样例之后，能在同一族的小核心程序上复现专家的写法。",
+  "en": "The conclusion that stands is narrow: a 7B code model, given a few dozen expert-written examples, can reproduce the experts' style on small kernels of the same family."
+ },
+ "code-parallel/24": {
+  "zh": "它能站住的是工程上的一件事：把生成、编译、真机测速、参数更新接成一个闭环是做得通的，一百多万份代码可以这样跑完。",
+  "en": "What stands is an engineering fact: closing the loop of generation, compilation, on-machine timing and parameter updates is feasible, and more than a million programs can be run through it."
+ },
+ "code-parallel/25": {
+  "zh": "它能站住的结论是：在同一套工具环境里，一个原本只有 27% 的题能赢过 torch.compile 的模型，经过 150 步、约 15 万条轨迹的强化学习之后…",
+  "en": "The conclusion that stands: in the same tool environment, a model that originally beat torch.compile on only 27% of problems, after 150 steps and about 150,000 trajectories of reinforcement learning…"
+ },
+ "code-parallel/26": {
+  "zh": "上海交通大学的这份基准把「写显卡核函数」从翻译题改成了看文字出代码的题，并给出一个不依赖参照实现的速度尺子；功能正确率和三档提示之间的落差是可信的…",
+  "en": "This Shanghai Jiao Tong University benchmark turns writing GPU kernels from a translation task into a text-to-code task and offers a speed yardstick that needs no reference implementation; the functional-correctness rates and the gap across three prompt levels are credible…"
+ },
+ "code-parallel/27": {
+  "zh": "明尼苏达大学和东北大学的这份基准第一次把参照换成专家手写的实现，结果是模型写的显卡代码做对的那部分平均也只有专家一半左右的速度，新架构上差一个数量级；这个量级可信…",
+  "en": "This benchmark from the University of Minnesota and Northeastern University is the first to use expert hand-written implementations as the reference; the correct portion of model-written GPU code runs at only about half the experts' speed on average, and an order of magnitude slower on new architectures; that magnitude is credible…"
+ },
+ "code-parallel/28": {
+  "zh": "中山大学、无锡和深圳两家国家超算中心合作的这份基准第一次把鲲鹏和神威放进了评测，国产模型在这两个平台上通过率很低这一点可信；但速度方面只给了一个定义含糊的比例…",
+  "en": "This benchmark from Sun Yat-sen University and the national supercomputing centers in Wuxi and Shenzhen is the first to include Kunpeng and Sunway; the very low pass rates of Chinese models on these two platforms are credible, but for speed it gives only a vaguely defined ratio…"
+ },
+ "code-parallel/29": {
+  "zh": "爱荷华州立大学和 Cisco AI Research 的这篇工作把「代码结构打分」并进了强化学习的奖励，想法值得记下；但它的结果表里基线和自家模型很可能不在同一个协议下…",
+  "en": "This work from Iowa State University and Cisco AI Research folds code-structure scoring into the RL reward, an idea worth noting; but in its results table the baselines and its own model are very likely not under the same protocol…"
+ },
+ "code-parallel/30": {
+  "zh": "以色列理工、斯坦福、阿贡实验室和 Code Metal 等合作的这份基准，把「并行接口互译」从仓库级的构建麻烦里单独拎了出来，协议和自我限定都写得很规矩…",
+  "en": "This benchmark from Technion, Stanford, Argonne, Code Metal and others isolates translation between parallel APIs from repository-level build trouble, with a careful protocol and self-imposed limits…"
+ },
+ "code-parallel/31": {
+  "zh": "乔治梅森大学和橡树岭国家实验室合作的这份基准，把「在真实程序里改热点核函数」做成了一套自动流程，指标设计得干净；它最有价值的发现藏在附录里：让模型给串行核函数加 OpenMP…",
+  "en": "This benchmark from George Mason University and Oak Ridge National Laboratory turns editing hot kernels inside real programs into an automated pipeline with cleanly designed metrics; its most valuable finding is buried in the appendix: asking models to add OpenMP to serial kernels…"
  }
 }
