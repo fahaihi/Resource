@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mxidt21z4h5w",
+   "exact": "测三件事：按注释和函数头写并行函数、给一个循环补 OpenMP 编译指示、判断一次代码改动是变快还是变慢",
+   "prefix": "，最好的那个（基于PolyCoder）叫HPC-Coder。然后",
+   "suffix": "。结论：25道生成题里，带并行要求的那部分，HPC-Coder采",
+   "pos": 171,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-11T02:43:29.063Z"
+  }
+ ]
+}
