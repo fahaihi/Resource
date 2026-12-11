@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mxid6mqlc5ot",
+   "exact": "主指标是文本相似度，而且打分模型的训练目标和评测指标是同一个 ParaBLEU",
+   "prefix": "。两个案例里，生成的代码比串行C快37倍和347倍。可信度提醒：",
+   "suffix": "。真正运行验证的只有抽样100个函数，BabelTower73%",
+   "pos": 316,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-11T02:26:02.781Z"
+  }
+ ]
+}
