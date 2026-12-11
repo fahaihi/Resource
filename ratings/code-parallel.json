@@ -22,6 +22,9 @@
    "简单但是最早做",
    "纯预训练",
    "测试范围比较小"
+  ],
+  "05-autoparllm-gnn-guided-context-generation-for-zero-shot": [
+   "核心在于训练分类器但是这类想在的llm及本都很强了"
   ]
  }
 }
