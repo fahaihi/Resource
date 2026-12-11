@@ -3,7 +3,8 @@
  "ratings": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": 1,
   "02-babeltower-learning-to-auto-parallelized-program": 3,
-  "03-evaluation-of-openai-codex-for-hpc-parallel-programming": 1.5
+  "03-evaluation-of-openai-codex-for-hpc-parallel-programming": 1.5,
+  "04-hpc-coder-modeling-parallel-programs-using-large": 2.5
  },
  "tags": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": [
