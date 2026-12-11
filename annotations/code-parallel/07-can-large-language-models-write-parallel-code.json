@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mxiep320ymon",
+   "exact": "七个模型写串行代码的一次通过率在 48 到 76 之间",
+   "prefix": "验：把正确的串行代码给模型，让它改成OpenMP或MPI。结论：",
+   "suffix": "，写并行代码只有10到40。OpenMP最容易，MPI最难。给了",
+   "pos": 318,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-11T03:08:23.352Z"
+  }
+ ]
+}
