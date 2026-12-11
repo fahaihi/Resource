@@ -1,7 +1,8 @@
 {
  "version": 1,
  "ratings": {
-  "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": 1
+  "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": 1,
+  "02-babeltower-learning-to-auto-parallelized-program": 3
  },
  "tags": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": [
