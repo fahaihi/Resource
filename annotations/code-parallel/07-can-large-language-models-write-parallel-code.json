@@ -110,6 +110,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-11T03:48:33.553Z"
+  },
+  {
+   "id": "mxig6rl2ai5g",
+   "exact": "把上面的加速倍数除以 n。1.0 表示线程数翻倍速度也翻倍",
+   "prefix": "加速倍数的期望，再对所有题取平均。efficiency_n@k：",
+   "suffix": "。还有一对带max下标的变体，说是「在所有n里取最好」。它的实际",
+   "pos": 2138,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-11T03:50:07.910Z"
   }
  ]
 }
