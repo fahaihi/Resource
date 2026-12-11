@@ -361,3 +361,10 @@ mark.anno:hover, mark.anno.flash { background: rgba(var(--c), .6); }
 /* 问 AI 顶栏的联网开关：关的时候发灰，开的时候有底色 */
 .ai-web { filter: grayscale(1); opacity: .5; border-radius: 6px; }
 .ai-web[aria-pressed='true'] { filter: none; opacity: 1; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+
+/* AI 问答框可以拖着标题栏移动；拖动时不选中文字，也不让 PDF 的 iframe 抢走鼠标 */
+.ai-panel .anno-head { cursor: move; touch-action: none; user-select: none; }
+.ai-panel .anno-head button, .ai-panel .anno-head select { cursor: pointer; }
+html.ai-dragging { user-select: none; }
+html.ai-dragging iframe { pointer-events: none; }
+@media (max-width: 520px) { .ai-panel .anno-head { cursor: default; } }
