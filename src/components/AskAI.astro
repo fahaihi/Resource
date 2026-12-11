@@ -36,6 +36,8 @@ const { title } = Astro.props;
     ];
 
     var zh = function () { return document.documentElement.dataset.lang === 'zh'; };
+    /** 当前用的是不是本机转发（asposweet）：只有它支持联网搜索开关 */
+    var isRelay = function () { return !!cfg && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(cfg.base); };
     var t = function (en, cn) { return zh() ? cn : en; };
     var el = function (tag, cls, text) {
       var e = document.createElement(tag);
@@ -119,7 +121,8 @@ const { title } = Astro.props;
       fetch(url(cfg.base, '/chat/completions'), {
         method: 'POST', signal: busy.signal,
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.key },
-        body: JSON.stringify({ model: cfg.model, messages: messages, stream: true }),
+        // web_search 只发给本机转发（它负责打开模型那一侧的联网搜索）；别的服务商不认识这个字段
+        body: JSON.stringify(isRelay() && cfg.web ? { model: cfg.model, messages: messages, stream: true, web_search: true } : { model: cfg.model, messages: messages, stream: true }),
       }).then(function (r) {
         if (!r.ok) return r.text().then(function (b) { throw new Error(errorText(r.status, b)); });
         var reader = r.body.getReader(), dec = new TextDecoder(), buf = '';
@@ -182,6 +185,16 @@ const { title } = Astro.props;
           try { localStorage.setItem(AI_KEY, JSON.stringify(cfg)); } catch (e) {}
         });
         tools.appendChild(sel);
+        if (isRelay()) {
+          var w = btn('anno-x ai-web', '🌐', function () {
+            cfg.web = !cfg.web;
+            try { localStorage.setItem(AI_KEY, JSON.stringify(cfg)); } catch (e) {}
+            render();
+          });
+          w.setAttribute('aria-pressed', String(!!cfg.web));
+          w.title = cfg.web ? t('Web search: on', '联网搜索：开') : t('Web search: off', '联网搜索：关');
+          tools.appendChild(w);
+        }
         var n = btn('anno-x', '↺', function () { if (busy) busy.abort(); thread = []; quote = null; render(); });
         n.title = t('New chat', '新对话'); tools.appendChild(n);
         var s = btn('anno-x', '⚙', function () { view = 'settings'; render(); });
@@ -344,6 +357,7 @@ const { title } = Astro.props;
       }
       var save = btn('anno-btn primary', t('Save', '保存'), function () {
         var next = { base: base.value.trim().replace(/\/+$/, ''), key: key.value.trim(), model: model.value, models: models };
+        if (cfg && cfg.web) next.web = true;
         if (!next.base || !next.key) return toast(t('Fill in the endpoint and the key.', '请填接口地址和密钥。'), true);
         if (!next.model) return toast(t('Load the model list and pick a model.', '请先获取模型列表并选一个模型。'), true);
         try { localStorage.setItem(AI_KEY, JSON.stringify(next)); } catch (e) {}

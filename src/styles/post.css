@@ -357,3 +357,7 @@ mark.anno:hover, mark.anno.flash { background: rgba(var(--c), .6); }
 
 /* 点开高亮后的批注小框：淡黄色便签底，跟随当前背景色和深色模式 */
 .anno-pop { background: color-mix(in srgb, #facc15 16%, var(--card)); border-color: color-mix(in srgb, #facc15 45%, var(--rule)); }
+
+/* 问 AI 顶栏的联网开关：关的时候发灰，开的时候有底色 */
+.ai-web { filter: grayscale(1); opacity: .5; border-radius: 6px; }
+.ai-web[aria-pressed='true'] { filter: none; opacity: 1; background: color-mix(in srgb, var(--accent) 18%, transparent); }
