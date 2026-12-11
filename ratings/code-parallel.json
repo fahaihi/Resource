@@ -27,6 +27,9 @@
   ],
   "05-autoparllm-gnn-guided-context-generation-for-zero-shot": [
    "核心在于训练分类器但是这类想在的llm及本都很强了"
+  ],
+  "09-mpirigen-mpi-code-generation-through-domain-specific": [
+   "AI4Sys 2024 研讨会"
   ]
  }
 }
