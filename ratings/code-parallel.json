@@ -7,7 +7,8 @@
   "04-hpc-coder-modeling-parallel-programs-using-large": 2.5,
   "05-autoparllm-gnn-guided-context-generation-for-zero-shot": 2,
   "06-monocoder-domain-specific-code-language-model-for-hpc": 0.5,
-  "08-ompgpt-a-generative-pre-trained-transformer-model-for": 1.5
+  "08-ompgpt-a-generative-pre-trained-transformer-model-for": 1.5,
+  "09-mpirigen-mpi-code-generation-through-domain-specific": 2
  },
  "tags": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": [
