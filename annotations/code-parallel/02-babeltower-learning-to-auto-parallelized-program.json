@@ -30,6 +30,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-11T02:30:48.475Z"
+  },
+  {
+   "id": "mxidefdouvix",
+   "exact": "每个候选和最初那段真 CUDA 比，用 ParaBLEU 算出一个分数，图里是 40、70、90，这是训练目标",
+   "prefix": "被翻译模型翻成C（蓝色），再翻回CUDA，得到三个候选（灰色）。",
+   "suffix": "。打分模型看着中间的C代码和候选，给出自己的打分，图里是61、6",
+   "pos": 1979,
+   "color": "yellow",
+   "note": "interesting",
+   "created": "2026-12-11T02:32:06.492Z"
   }
  ]
 }
