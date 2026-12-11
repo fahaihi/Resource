@@ -30,6 +30,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-11T03:09:51.829Z"
+  },
+  {
+   "id": "mxieurolpd9o",
+   "exact": "短函数，只判对错，不看快慢",
+   "prefix": "manEval、MBPP、DS-1000）几乎都是Python的",
+   "suffix": "。并行代码有两点不同：它要调用特定的库和编译指示；写对了还不够，",
+   "pos": 851,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-11T03:12:48.549Z"
   }
  ]
 }
