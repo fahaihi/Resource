@@ -10,6 +10,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-11T07:30:33.403Z"
+  },
+  {
+   "id": "mxioe54wwo21",
+   "exact": "P06 用过的 HPCorpus 的 C 和 C++ 部分，共 72.39 GB",
+   "prefix": "裁切，含caption。3.2数据处理：把指示挪到循环后面语料是",
+   "suffix": "，留10%做测试。预处理三条。（PDFp.4–5）去掉注释等自然",
+   "pos": 1649,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-11T07:39:48.991Z"
   }
  ]
 }
