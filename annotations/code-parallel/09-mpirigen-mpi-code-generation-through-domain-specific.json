@@ -30,6 +30,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-11T09:05:59.436Z"
+  },
+  {
+   "id": "mxirkec4apqe",
+   "exact": "HPCorpusMPI",
+   "prefix": "以我推断输入里没有泄露位置。这是我的推断。3.2语料与模型语料叫",
+   "suffix": "，从同组之前的两个语料里筛出「做区域分解的MPI程序」，去重后1",
+   "pos": 1918,
+   "color": "blue",
+   "note": "AI answer（claude-fable-5-2）\nQ: 这个语料库开源了吗\n\n> 🔎 搜索：MPIrigen HPCorpusMPI dataset GitHub\n\n\n\n> 🔎 搜索：Scientific-Computing-Lab-NRCN MPI-rigen repository\n\n文章没有回答这个问题，只在核验记录里提到\"没有查看作者公开的代码和数据\"。以下是我查到的，不是文章里的内容。\n\n**基本算开源了，但数据是否完整我没能确认。**\n\n- 论文摘要附了一个 GitHub 仓库（MPI-rigen）链接，作为这项工作的公开来源。\n- 仓库 README 的使用步骤第一条就是克隆仓库，并称代码和数据集都在里面。\n- 这个仓库目前是公开的，最近一次更新是 2024 年 11 月。\n- 它的两个上游语料里，MPICodeCorpus 在前作 MPI-RICAL 中被作者定位为第一个公开可得的 MPI 程序语料。\n\n没确认的有两点：\n\n- 我只看到搜索结果里的 README 摘要，没看到仓库的文件列表。里面放的是 16,384 个程序的完整语料、过滤后的 13,322 条训练数据，还是只有一部分样例，我不能确定。\n- 许可证，以及训练集和测试集的划分文件是否一并给出，我也没查到。\n\n要复现或核对文章里提到的\"测试集与预训练语料是否重叠\"，需要直接去仓库看数据目录：https://github.com/Scientific-Computing-Lab/MPI-rigen\n\n**来源**\n\n1. [2402.09126 MPIrigen: MPI Code Generation through Domain-Specific Language Models](https://arxiv.org/abs/2402.09126)\n2. [GitHub - Scientific-Computing-Lab/MPI-rigen: MPI Code Generation through Domain-Specific Language Models · GitHub](https://github.com/Scientific-Computing-Lab/MPI-rigen)\n3. [Scientific-Computing-Lab repositories · GitHub](https://github.com/orgs/Scientific-Computing-Lab/repositories)\n4. [Nadav Schneider on alphaXiv](https://www.alphaxiv.org/@nadav-schneider)",
+   "created": "2026-12-11T09:08:39.700Z"
   }
  ]
 }
