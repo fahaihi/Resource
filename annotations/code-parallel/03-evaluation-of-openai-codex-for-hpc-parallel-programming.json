@@ -20,6 +20,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-11T02:40:43.103Z"
+  },
+  {
+   "id": "mxidpppt2km5",
+   "exact": "二是公开代码少，Fortran、Julia 这样的语言在 GitHub 上的份额很小",
+   "prefix": "enMP，显卡用CUDA，想跨厂商就用Kokkos或SYCL）；",
+   "suffix": "。作者想知道，Copilot的文档里说「建议的质量取决于该语言训",
+   "pos": 697,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-11T02:40:53.105Z"
   }
  ]
 }
