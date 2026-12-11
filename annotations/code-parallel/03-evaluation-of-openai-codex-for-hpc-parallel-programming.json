@@ -10,6 +10,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-11T02:35:06.729Z"
+  },
+  {
+   "id": "mxidphzzc88v",
+   "exact": "一是同一个算法要用很多种并行写法各写一遍",
+   "prefix": "性能计算这个圈子还没有人系统地试过它。这个圈子的代码有两个特点：",
+   "suffix": "（多核用OpenMP，显卡用CUDA，想跨厂商就用Kokkos或",
+   "pos": 639,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-11T02:40:43.103Z"
   }
  ]
 }
