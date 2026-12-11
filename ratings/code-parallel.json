@@ -7,6 +7,9 @@
  "tags": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": [
    "分类比较粗"
+  ],
+  "02-babeltower-learning-to-auto-parallelized-program": [
+   "古早工作重点在构建监督信号"
   ]
  }
 }
