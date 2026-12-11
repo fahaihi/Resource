@@ -16,6 +16,11 @@
   "03-evaluation-of-openai-codex-for-hpc-parallel-programming": [
    "古早的开山之作",
    "手搓打分"
+  ],
+  "04-hpc-coder-modeling-parallel-programs-using-large": [
+   "简单但是最早做",
+   "纯预训练",
+   "测试范围比较小"
   ]
  }
 }
