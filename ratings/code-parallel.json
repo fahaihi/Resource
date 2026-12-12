@@ -10,7 +10,8 @@
   "08-ompgpt-a-generative-pre-trained-transformer-model-for": 1.5,
   "09-mpirigen-mpi-code-generation-through-domain-specific": 2,
   "10-llm-vectorizer-llm-based-verified-loop-vectorizer": 2,
-  "12-ompar-automatic-parallelization-with-ai-driven-source-to": 1.5
+  "12-ompar-automatic-parallelization-with-ai-driven-source-to": 1.5,
+  "13-coderosetta-pushing-the-boundaries-of-unsupervised-code": 3
  },
  "tags": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": [
