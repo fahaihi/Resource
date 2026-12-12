@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mxk3tn730zqy",
+   "exact": "它是专题里第一篇输入确实是串行代码、输出是显卡代码的训练类工作",
+   "prefix": "gleDeepMind和Cisco，发在NeurIPS2024。",
+   "suffix": "。能相信的是：几种便宜的自监督目标叠起来，一个不大的模型能学会写",
+   "pos": 560,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-12T07:39:32.655Z"
+  }
+ ]
+}
