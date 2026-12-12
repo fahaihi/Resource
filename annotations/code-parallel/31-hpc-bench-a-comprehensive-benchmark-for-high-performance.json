@@ -30,6 +30,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-12T09:27:17.836Z"
+  },
+  {
+   "id": "mxk7ouvx0inf",
+   "exact": "KernelBench 考的是机器学习算子的显卡核函数",
+   "prefix": "做了区分。P07的ParEval是从文字描述生成新代码；P15的",
+   "suffix": "；P22的ParaCodex这类系统带编译、测试和性能分析的反馈",
+   "pos": 1071,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-12T09:27:47.805Z"
   }
  ]
 }
