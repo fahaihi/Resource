@@ -40,6 +40,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-12T09:27:47.805Z"
+  },
+  {
+   "id": "mxk7oxzbdjc7",
+   "exact": "ParaCodex 这类系统带编译、测试和性能分析的反馈回路",
+   "prefix": "的KernelBench考的是机器学习算子的显卡核函数；P22的",
+   "suffix": "。这篇特意不带回路，只看单个模型在固定采样次数下的表现，作者说这",
+   "pos": 1102,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-12T09:27:51.815Z"
   }
  ]
 }
