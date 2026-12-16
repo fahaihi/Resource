@@ -20,6 +20,16 @@
    "color": "blue",
    "note": "",
    "created": "2026-12-16T09:50:58.911Z"
+  },
+  {
+   "id": "mxpycscvuewd",
+   "exact": "只留核心计算集中在一个源文件里的程序。得到 406 份 CUDA、276 份 OpenMP",
+   "prefix": "处理分五步（PDFp.3）：只留OpenMP和CUDA两种写法。",
+   "suffix": "。删掉所有注释。造串行版：拿OpenMP版，把里面的OpenMP",
+   "pos": 2106,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-16T09:53:05.167Z"
   }
  ]
 }
