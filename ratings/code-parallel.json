@@ -14,7 +14,8 @@
   "13-coderosetta-pushing-the-boundaries-of-unsupervised-code": 3.5,
   "14-hpc-coder-v2-studying-code-llms-across-low-resource": 2,
   "15-kernelbench-can-llms-write-efficient-gpu-kernels": 4,
-  "16-vectrans-enhancing-compiler-auto-vectorization-through": 2
+  "16-vectrans-enhancing-compiler-auto-vectorization-through": 2,
+  "17-pareval-repo-a-benchmark-suite-for-evaluating-llms-with": 2.5
  },
  "tags": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": [
