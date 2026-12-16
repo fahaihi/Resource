@@ -10,6 +10,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-16T09:49:59.991Z"
+  },
+  {
+   "id": "mxpya2xrog0y",
+   "exact": "HeCBench。这是一个公开的异构计算测试集",
+   "prefix": "文原图裁切，含caption。3.2数据集是怎么来的数据全部来自",
+   "suffix": "，499个程序，每个程序有CUDA、HIP、SYCL、OpenM",
+   "pos": 1996,
+   "color": "blue",
+   "note": "",
+   "created": "2026-12-16T09:50:58.911Z"
   }
  ]
 }
