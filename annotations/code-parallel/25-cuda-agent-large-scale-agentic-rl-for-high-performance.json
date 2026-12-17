@@ -50,6 +50,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-17T02:56:04.751Z"
+  },
+  {
+   "id": "mxqyxjg1yd3r",
+   "exact": "不许用第三方库，两个例外：矩阵乘可以调 cuBLAS，卷积必须调 cuDNN",
+   "prefix": "++代码和model_new.py里不许调PyTorch的算子。",
+   "suffix": "。正确性的容差是绝对误差和相对误差各1e-2。优化手段的清单里列",
+   "pos": 2703,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-17T02:56:59.569Z"
   }
  ]
 }
