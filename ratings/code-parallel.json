@@ -25,7 +25,8 @@
   "25-cuda-agent-large-scale-agentic-rl-for-high-performance": 3.5,
   "26-cudabench-benchmarking-llms-for-text-to-cuda-generation": 3.5,
   "27-cudahercules-benchmarking-hardware-aware-expert-level": 3,
-  "29-cudaperf-multi-turn-rl-with-structural-and-performance": 2.5
+  "29-cudaperf-multi-turn-rl-with-structural-and-performance": 2.5,
+  "30-parbench-a-benchmark-for-reliable-evaluation-of-llm": 5
  },
  "tags": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": [
