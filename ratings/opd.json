@@ -1,7 +1,8 @@
 {
  "version": 1,
  "ratings": {
-  "02-policy-distillation": 3.5
+  "02-policy-distillation": 3.5,
+  "03-kickstarting-deep-reinforcement-learning": 3.5
  },
  "tags": {}
 }
