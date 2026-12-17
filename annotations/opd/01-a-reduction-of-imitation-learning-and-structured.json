@@ -10,6 +10,16 @@
    "color": "green",
    "note": "",
    "created": "2026-12-17T06:47:30.509Z"
+  },
+  {
+   "id": "mxr769y9c8i7",
+   "exact": "DAgger（Dataset Aggregation，数据聚合）",
+   "prefix": "家动作」并进数据集，在全部数据上重新训练。重复若干轮。这个算法叫",
+   "suffix": "。结论：理论上，这样训出来的一串策略里一定有一个，在它自己会走到",
+   "pos": 203,
+   "color": "green",
+   "note": "",
+   "created": "2026-12-17T06:47:44.097Z"
   }
  ]
 }
