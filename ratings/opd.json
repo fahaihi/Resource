@@ -3,7 +3,8 @@
  "ratings": {
   "02-policy-distillation": 3.5,
   "03-kickstarting-deep-reinforcement-learning": 3.5,
-  "04-learning-by-distilling-context": 4
+  "04-learning-by-distilling-context": 4,
+  "05-minillm-on-policy-distillation-of-large-language-models": 4
  },
  "tags": {
   "04-learning-by-distilling-context": [
