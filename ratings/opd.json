@@ -9,6 +9,9 @@
  "tags": {
   "04-learning-by-distilling-context": [
    "将推理信息隐式的压缩到参数里面"
+  ],
+  "05-minillm-on-policy-distillation-of-large-language-models": [
+   "前向和反向KL的讲解"
   ]
  }
 }
