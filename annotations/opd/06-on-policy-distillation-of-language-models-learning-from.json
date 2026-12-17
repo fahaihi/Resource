@@ -40,6 +40,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-17T10:44:06.182Z"
+  },
+  {
+   "id": "mxrfmezmbs8a",
+   "exact": "前向 KL 要求教师有概率的地方学生都有概率，学生表达能力不够时，会把概率摊到教师几乎不会写的内容上",
+   "prefix": "ell2010和DAgger（专题P01）。第二个是散度的选择。",
+   "suffix": "。（PDFp.1–2）对第一个问题，已有的ImitKD（Lin等",
+   "pos": 1005,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-17T10:44:14.050Z"
   }
  ]
 }
