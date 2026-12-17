@@ -5,5 +5,9 @@
   "03-kickstarting-deep-reinforcement-learning": 3.5,
   "04-learning-by-distilling-context": 4
  },
- "tags": {}
+ "tags": {
+  "04-learning-by-distilling-context": [
+   "将推理信息隐式的压缩到参数里面"
+  ]
+ }
 }
