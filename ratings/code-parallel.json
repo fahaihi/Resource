@@ -21,7 +21,8 @@
   "21-vecintrinbench-benchmarking-cross-architecture-intrinsic": 2,
   "22-paracodex-a-profiling-guided-autonomous-coding-agent-for": 2.5,
   "23-chatmpi-llm-driven-mpi-code-generation-for-hpc-workloads": 2,
-  "24-improving-hpc-code-generation-capability-of-llms-via": 2
+  "24-improving-hpc-code-generation-capability-of-llms-via": 2,
+  "25-cuda-agent-large-scale-agentic-rl-for-high-performance": 3.5
  },
  "tags": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": [
