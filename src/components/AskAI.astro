@@ -107,8 +107,11 @@ const { title } = Astro.props;
       if (busy || !cfg) return;
       var q = quote; quote = null;
       var question = text || t('Explain this passage.', '解释这段话。');
-      thread.push({ role: 'user', content: (q ? '选中的片段：\n「' + q.exact + '」\n\n' : '') + question, quote: q, question: question });
-      var reply = { role: 'assistant', content: '', quote: q, question: question, model: cfg.model };
+      // 追问时没有重新选文字：沿用这段对话里最近一次选中的片段，这样后面几轮的回答也能存到同一处
+      var anchor = q;
+      for (var k = thread.length - 1; k >= 0 && !anchor; k--) anchor = thread[k].anchor || null;
+      thread.push({ role: 'user', content: (q ? '选中的片段：\n「' + q.exact + '」\n\n' : '') + question, quote: q, anchor: anchor, question: question });
+      var reply = { role: 'assistant', content: '', quote: q, anchor: anchor, question: question, model: cfg.model };
       thread.push(reply);
       busy = new AbortController();
       render();
@@ -228,11 +231,15 @@ const { title } = Astro.props;
             row.appendChild(btn('anno-link', t('Copy', '复制'), function () {
               navigator.clipboard.writeText(m.content).then(function () { toast(t('Copied', '已复制')); });
             }));
-            if (m.quote && m.quote.prefix != null && anno() && anno().signedIn()) {
+            if (m.anchor && m.anchor.prefix != null && anno() && anno().signedIn()) {
+              // 同一处的几轮回答存进同一条批注：第一次存是新建，之后存的接在它后面
               var sv = btn('anno-link', m.saved ? t('Saved', '已存为批注') : t('Save as annotation', '存为批注'), function () {
                 if (m.saved) return;
                 var note = t('AI answer', 'AI 回答') + '（' + m.model + '）\n' + t('Q: ', '问：') + m.question + '\n\n' + m.content.trim();
-                if (anno().addNote(m.quote, note)) { m.saved = true; render(); }
+                var a = m.anchor;
+                if (a.savedId && anno().appendNote(a.savedId, note)) { m.saved = true; render(); return; }
+                var id = anno().addNote(a, note);
+                if (id) { a.savedId = id; m.saved = true; render(); }
               });
               sv.title = t('Visible to all readers once saved', '存了之后所有读者可见');
               row.appendChild(sv);

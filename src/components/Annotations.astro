@@ -659,8 +659,18 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
       addNote: function (anchor, note) {
         if (!token || !anchor || anchor.prefix == null) return false;
         if (anchor.exact.length > MAX_LEN) { toast(t('Selection is too long to annotate.', '选中的文字太长，请分段批注。'), true); return false; }
-        items.push({ id: newId(), exact: anchor.exact, prefix: anchor.prefix, suffix: anchor.suffix, pos: anchor.pos, color: 'blue', note: note, created: new Date().toISOString() });
+        var id = newId();
+        items.push({ id: id, exact: anchor.exact, prefix: anchor.prefix, suffix: anchor.suffix, pos: anchor.pos, color: 'blue', note: note, created: new Date().toISOString() });
         paint(); refreshChrome(); save(t('Saved as annotation', '已存为批注'));
+        return id;
+      },
+      /** 往已有的批注后面接一段（同一处追问的后几轮）。批注已经不在了就返回 false。 */
+      appendNote: function (id, more) {
+        var it = items.filter(function (x) { return x.id === id; })[0];
+        if (!token || !it) return false;
+        it.note = (it.note ? it.note + '\n\n---\n\n' : '') + more;
+        it.updated = new Date().toISOString();
+        paint(); refreshChrome(); save(t('Added to the annotation', '已接到这条批注后面'));
         return true;
       },
     };
