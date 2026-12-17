@@ -19,7 +19,8 @@
   "18-simdbench-benchmarking-large-language-models-for-simd": 1.5,
   "20-from-legacy-fortran-to-portable-kokkos-an-autonomous": 2,
   "21-vecintrinbench-benchmarking-cross-architecture-intrinsic": 2,
-  "22-paracodex-a-profiling-guided-autonomous-coding-agent-for": 2.5
+  "22-paracodex-a-profiling-guided-autonomous-coding-agent-for": 2.5,
+  "23-chatmpi-llm-driven-mpi-code-generation-for-hpc-workloads": 3
  },
  "tags": {
   "01-exploring-the-role-of-llms-in-hpc-programming-a-survey": [
