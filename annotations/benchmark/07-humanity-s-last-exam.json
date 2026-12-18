@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mxss1sa7yfij",
+   "exact": "第一关是模型",
+   "prefix": "右读。图源：论文Figure4，PDFp.8；裁剪保留图与图注。",
+   "suffix": "。出题人在提交页面上把题交给几个头部模型作答。纯文字题用六个模型",
+   "pos": 1580,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-18T09:19:52.687Z"
+  }
+ ]
+}
