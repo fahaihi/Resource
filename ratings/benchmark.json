@@ -5,7 +5,8 @@
   "02-beyond-benchmarks-matharena-as-an-evaluation-platform": 3.5,
   "03-towards-robust-mathematical-reasoning": 4,
   "04-gpqa-a-graduate-level-google-proof-q-a-benchmark": 4,
-  "05-mmlu-pro-a-more-robust-and-challenging-multi-task": 3
+  "05-mmlu-pro-a-more-robust-and-challenging-multi-task": 3,
+  "06-are-we-done-with-mmlu": 3.5
  },
  "tags": {}
 }
