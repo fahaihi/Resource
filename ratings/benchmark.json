@@ -6,7 +6,8 @@
   "03-towards-robust-mathematical-reasoning": 4,
   "04-gpqa-a-graduate-level-google-proof-q-a-benchmark": 4,
   "05-mmlu-pro-a-more-robust-and-challenging-multi-task": 3,
-  "06-are-we-done-with-mmlu": 3.5
+  "06-are-we-done-with-mmlu": 3.5,
+  "07-humanity-s-last-exam": 2
  },
  "tags": {}
 }
