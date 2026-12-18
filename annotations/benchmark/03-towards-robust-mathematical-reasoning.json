@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mxsp4sc9i0fc",
+   "exact": "：常用的数学基准要么已经被刷满，要么只核对最后的短答案，模型猜对答案和真的会推理分不开",
+   "prefix": "Bench-400、IMO-ProofBench两列快速导读问题",
+   "suffix": "。做法：GoogleDeepMind请一组国际数学奥林匹克奖牌得",
+   "pos": 61,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-18T07:58:13.881Z"
+  }
+ ]
+}
