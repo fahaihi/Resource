@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mxu3o7nu9t2z",
+   "exact": "在提示里写一句「用少于 N 个 token」能不能把它压下来，N 又该怎么定？",
+   "prefix": "快速导读问题：CoT让模型把每一步都写出来，token成倍增加。",
+   "suffix": "做法：先观察到一个现象，作者叫它「token弹性」：预算给得合适",
+   "pos": 115,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-19T07:33:01.002Z"
+  }
+ ]
+}
