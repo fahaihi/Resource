@@ -1242,5 +1242,165 @@
  "code-parallel/31": {
   "zh": "乔治梅森大学和橡树岭国家实验室合作的这份基准，把「在真实程序里改热点核函数」做成了一套自动流程，指标设计得干净；它最有价值的发现藏在附录里：让模型给串行核函数加 OpenMP…",
   "en": "This benchmark from George Mason University and Oak Ridge National Laboratory turns editing hot kernels inside real programs into an automated pipeline with cleanly designed metrics; its most valuable finding is buried in the appendix: asking models to add OpenMP to serial kernels…"
+ },
+ "token-efficiency/00": {
+  "zh": "Token 效率专题 39 篇的总览：推理模型怎么在准确率不降的前提下把思考和答案写短，按七类分组，逐篇记录核心贡献的时间线，以及跨篇总结。",
+  "en": "Overview of the 39-paper Token Efficiency series: how reasoning models can think and answer in fewer tokens without losing accuracy, grouped into seven categories, with a timeline of each paper's core contribution and cross-paper takeaways."
+ },
+ "token-efficiency/01": {
+  "zh": "Meta FAIR 这篇是「隐式推理」的起点：它证明了在小模型、短推理链的任务上，可以用几个不解码的隐藏状态替代几十个文字 token；但离「在大模型的长推理上保持准确率」还很远…",
+  "en": "This Meta FAIR paper is the starting point of latent reasoning: it shows that on small models and short reasoning chains, a few undecoded hidden states can replace dozens of text tokens; but it is still far from keeping accuracy on long reasoning in large models…"
+ },
+ "token-efficiency/02": {
+  "zh": "TALE 是「在提示里给预算」这条路的早期代表，贡献主要在现象：模型对长度指令的服从有个下限，压过了反而更长。",
+  "en": "TALE is an early representative of putting a budget in the prompt, and its contribution is mainly a phenomenon: model compliance with length instructions has a floor, and pushing below it makes outputs longer."
+ },
+ "token-efficiency/03": {
+  "zh": "腾讯 AI Lab 这篇给「过度思考」起了名字、定了量法，是这个专题的起点。",
+  "en": "This Tencent AI Lab paper named overthinking and defined how to measure it, and is the starting point of this series."
+ },
+ "token-efficiency/04": {
+  "zh": "s1 是一篇讲「多想」的论文，放进本专题是因为它从反面把「少想」的几条路试了一遍：硬截断能精确控长但小预算下准确率崩掉；提示控长基本失败；同一模型的短回答比长回答更常答对。",
+  "en": "s1 is a paper about thinking more, included here because it tries the routes to thinking less from the other side: hard truncation controls length exactly but accuracy collapses at small budgets; prompt-based length control mostly fails; the same model's shorter answers are right more often than its longer ones."
+ },
+ "token-efficiency/05": {
+  "zh": "这篇给出了 RL 长度惩罚的标准写法：只罚正确回答、按每道题自己的长度分布归一，因此简单题被砍得狠、难题砍得少。",
+  "en": "This paper gives the standard form of the RL length penalty: penalize only correct answers and normalize by each problem's own length distribution, so easy problems are cut hard and hard ones little."
+ },
+ "token-efficiency/06": {
+  "zh": "这篇把「CoT 太长会坏事」讲清楚了：每多一步就多一次出错机会，每步太大又容易算错，两者相乘得到一个倒 U 形，最优步数随题目变难而增加、随模型变强而减少。",
+  "en": "This paper explains clearly why overly long CoT hurts: each extra step is another chance to err, while steps that are too large are easy to miscalculate; their product is an inverted U, with the optimal step count rising with difficulty and falling with model strength."
+ },
+ "token-efficiency/07": {
+  "zh": "TokenSkip 证明了一件小而确定的事：把推理文本里的连接词、套话删掉，模型照样能学会写这种电报体并且基本答对，压缩比例也能用一个数控制住。",
+  "en": "TokenSkip proves one small, certain thing: with connectives and boilerplate deleted from reasoning text, a model can still learn to write this telegraphic style and mostly answer correctly, and the compression ratio can be controlled with one number."
+ },
+ "token-efficiency/08": {
+  "zh": "Chain of Draft 说明了一件实用的事：给大模型看几条电报体的示例，它就会照着写，token 能省掉七八成，在简单任务上不掉分。",
+  "en": "Chain of Draft shows something practical: show a large model a few telegraphic examples and it follows suit, saving seventy to eighty percent of tokens with no loss on simple tasks."
+ },
+ "token-efficiency/09": {
+  "zh": "这篇给出了一个便宜、稳健的配方：用少样本示例把采样分布往短处推，再从答对的里面挑最短的，自训练一遍，普通指令模型的推理就能短三成左右，平均准确率不明显下降。",
+  "en": "This paper offers a cheap, robust recipe: use few-shot examples to push the sampling distribution shorter, pick the shortest among correct samples, and self-train once; an ordinary instruction model's reasoning gets about thirty percent shorter with no clear drop in average accuracy."
+ },
+ "token-efficiency/10": {
+  "zh": "L1 证明了一件有用的事：用很简单的长度奖励加 GRPO，可以把「想多久」变成一个能在提示里指定的旋钮，而且在同样的实际 token 数下比推理时截断好得多。",
+  "en": "L1 proves something useful: a very simple length reward plus GRPO turns how long to think into a knob that can be set in the prompt, and at the same actual token count it is far better than inference-time truncation."
+ },
+ "token-efficiency/11": {
+  "zh": "这篇综述最有用的是图 3 的分类树和它背后持续更新的论文列表，能帮人快速找到某个方向有哪些工作。",
+  "en": "The most useful parts of this survey are the taxonomy tree in Figure 3 and the continuously updated paper list behind it, which help quickly find the work in a given direction."
+ },
+ "token-efficiency/12": {
+  "zh": "这篇说明了一个便宜的事实：把长推理模型往它的短答底座方向「拉回」一点，输出就能短很多，在中等难度的数学题上掉分不多。",
+  "en": "This paper shows a cheap fact: pulling a long-reasoning model a little back toward its short-answer base makes outputs much shorter, with little loss on medium-difficulty math."
+ },
+ "token-efficiency/13": {
+  "zh": "这篇说明，什么长度惩罚都不加，只在 RL 训练时把超长输出记零分，就能把长推理模型的输出压掉一半左右，中等难度题基本不掉分。",
+  "en": "This paper shows that with no length penalty at all, just scoring over-long outputs as zero during RL training cuts a long-reasoning model's output by about half, with almost no loss on medium-difficulty problems."
+ },
+ "token-efficiency/14": {
+  "zh": "这篇说明，推理模型跳过思考后写出的解答，正确率低得多，但答案更分散，抽很多次总能撞对。",
+  "en": "This paper shows that solutions written by reasoning models after skipping thinking are much less accurate but more spread out, so sampling many times will eventually hit the right one."
+ },
+ "token-efficiency/15": {
+  "zh": "这篇说明，推理模型自己对试答案的把握，可以拿来当「想够了没有」的信号：简单题上它很快就很有把握，可以早停；难题上把握低，会继续想。",
+  "en": "This paper shows that a reasoning model's own confidence in a trial answer can serve as a have-I-thought-enough signal: on easy problems it becomes confident quickly and can stop early; on hard ones confidence is low and it keeps thinking."
+ },
+ "token-efficiency/16": {
+  "zh": "这篇最有用的发现是：训练时让模型习惯「思考被砍断后照样把答案写出来」，代价很低，几十到两百步就够。",
+  "en": "The most useful finding: training the model to still write out an answer after its thinking is cut off is cheap, taking only tens to two hundred steps."
+ },
+ "token-efficiency/17": {
+  "zh": "这是一篇工业界的「思考开关」工作，做法朴素可用：打标模型给出初始边界，RL 里用两个扣分项把边界往「多想」或「少想」推。",
+  "en": "An industrial thinking-switch work with a plain, usable approach: a labeling model gives the initial boundary, and two penalty terms in RL push the boundary toward thinking more or thinking less."
+ },
+ "token-efficiency/18": {
+  "zh": "这篇最有价值的是指出了一个具体的训练陷阱并给出简单的修法：普通 GRPO 把控制 token 的损失和整段回答一起按长度平均，长回答里的控制 token 几乎拿不到梯度…",
+  "en": "The most valuable part is pinpointing a specific training trap with a simple fix: plain GRPO averages the control token's loss with the whole response by length, so control tokens in long responses get almost no gradient…"
+ },
+ "token-efficiency/19": {
+  "zh": "方法很干净：不需要 SFT，不需要打标，一个 δ 就能连续调「愿意为跳过思考少答对多少题」。",
+  "en": "The method is clean: no SFT, no labeling, and a single δ continuously tunes how many correct answers one is willing to give up for skipping thinking."
+ },
+ "token-efficiency/20": {
+  "zh": "这篇换了一个问法：不追求「写得短」，而是要求「随时打断都能给出好答案」。",
+  "en": "This paper asks a different question: not writing shorter, but being able to give a good answer whenever interrupted."
+ },
+ "token-efficiency/21": {
+  "zh": "这篇的主要价值是工程配方：混合格式的 SFT 加两种模式对打的 RL，能稳定得到一个按题选模式的模型，而且在数学、代码、通用对话上都比起点强。",
+  "en": "The main value is an engineering recipe: mixed-format SFT plus RL in which the two modes compete reliably yields a model that picks a mode per problem and beats its starting point on math, code and general chat."
+ },
+ "token-efficiency/22": {
+  "zh": "这篇最有价值的是两样东西：一张把截断、组内排名、预算偏差放进同一个公式的表，以及一组同代码、同数据、扫过超参的对照。",
+  "en": "The most valuable parts are two things: a table that puts truncation, in-group ranking and budget deviation into one formula, and a set of controlled comparisons with the same code, same data and swept hyperparameters."
+ },
+ "token-efficiency/23": {
+  "zh": "这篇的核心是一个可靠的观察：同一道题的多次采样里，思考越短越可能是对的。",
+  "en": "The core is a reliable observation: among multiple samples for the same problem, the shorter the thinking, the more likely it is correct."
+ },
+ "token-efficiency/24": {
+  "zh": "ARM 最值得记住的是一个机制观察：Ada-GRPO 的奖励里没有任何长度项，它奖励的是格式多样性。",
+  "en": "What is most worth remembering about ARM is a mechanism observation: Ada-GRPO's reward has no length term at all; what it rewards is format diversity."
+ },
+ "token-efficiency/25": {
+  "zh": "这篇最可靠的结论是一个存在性结论：确实存在一类题（简单题加无关干扰、伪装成名题的简单题、回归题里有诱人的伪特征），强制模型多想会让它更差，Claude 系列在干扰计数题上最明显…",
+  "en": "The most reliable conclusion is an existence claim: there really is a class of problems (easy problems with irrelevant distractors, easy problems disguised as famous ones, regression with tempting spurious features) where forcing the model to think more makes it worse, most clearly for the Claude family on distractor counting…"
+ },
+ "token-efficiency/26": {
+  "zh": "GFPO 的核心观察很实在：GRPO 的长度膨胀来自「长而对的回答也拿正优势」，把这些回答从优势计算里拿掉，模型就不再被推向更长。",
+  "en": "GFPO's core observation is down-to-earth: GRPO's length inflation comes from long correct responses also receiving positive advantage; remove those from the advantage computation and the model is no longer pushed longer."
+ },
+ "token-efficiency/27": {
+  "zh": "SEER 是一个朴素、便宜、在代码任务上证据还算扎实的离线做法：自己生成、挑最短的正确样本、用稳健统计量切掉长尾、再微调自己。",
+  "en": "SEER is a plain, cheap offline method with fairly solid evidence on code tasks: generate yourself, pick the shortest correct samples, cut the long tail with robust statistics, then fine-tune yourself."
+ },
+ "token-efficiency/28": {
+  "zh": "DLER 最有价值的论点是：截断这种最粗的长度惩罚本身够用，压长度时掉分主要来自 GRPO 在稀疏、高方差奖励下的优化毛病。",
+  "en": "DLER's most valuable argument: truncation, the crudest length penalty, is enough by itself; the accuracy loss when compressing length mainly comes from GRPO's optimization problems under sparse, high-variance rewards."
+ },
+ "token-efficiency/29": {
+  "zh": "这篇给「每多一个 token 罚一点」这类做法提供了一个干净的理论说法：罚得足够轻时，最优解是在准确率最高的那些策略里挑最短的，不存在准确率和长度的取舍…",
+  "en": "This paper gives penalize-each-extra-token methods a clean theoretical account: when the penalty is light enough, the optimum picks the shortest among the most accurate policies, with no accuracy–length tradeoff…"
+ },
+ "token-efficiency/30": {
+  "zh": "OckBench 有用的地方是把 token 数和准确率并排报出来，并且给了一张覆盖 37 个前沿设置的表，附带成本列，可以直接拿来查「同样准确率下谁更省」。",
+  "en": "OckBench is useful for reporting token counts and accuracy side by side, with a table covering 37 frontier settings and a cost column, so one can look up directly who is cheaper at the same accuracy."
+ },
+ "token-efficiency/31": {
+  "zh": "这篇换了一个角度看「过度思考」：不数写了多少 token，而是看每个 token 在模型里要走多深才定下来。",
+  "en": "This paper looks at overthinking from another angle: not counting tokens written, but how deep in the model each token has to go before it is settled."
+ },
+ "token-efficiency/32": {
+  "zh": "这篇最有价值的是一组可以照抄的配方和几条负面结果：长度惩罚训练要用模型大多能做对的题，每题多采几条，错误样本一律保留并给 0 分，采样上限直接设成目标长度，不要离策略。",
+  "en": "The most valuable parts are a copyable recipe and several negative results: train length penalties on problems the model mostly gets right, sample more per problem, keep all wrong samples with a score of 0, set the sampling cap to the target length, and do not go off-policy."
+ },
+ "token-efficiency/33": {
+  "zh": "SWAP 的贡献是一个可以落地的步骤级长度惩罚：不需要额外的奖励模型，用策略模型自己给标准答案的概率变化判断哪一步有用，把超长的罚分多分给没用的步骤。",
+  "en": "SWAP's contribution is a deployable step-level length penalty: with no extra reward model, it uses the policy model's own change in probability of the reference answer to judge which steps help, and assigns more of the over-length penalty to useless steps."
+ },
+ "token-efficiency/34": {
+  "zh": "这篇是字节 Seed 在竞赛编程上「怎么多花 token 又花得值」的经验报告。",
+  "en": "An experience report from ByteDance Seed on how to spend more tokens, and spend them well, on competitive programming."
+ },
+ "token-efficiency/35": {
+  "zh": "RPO 的价值在工程上：把自适应思考的强化学习压到只训一个 token，显存降到原来的三分之一左右、训练不到 60 步，是专题里最便宜的「学会想不想」的方法…",
+  "en": "RPO's value is in engineering: it squeezes adaptive-thinking RL down to training a single token, cutting memory to about a third with under 60 training steps — the cheapest learn-whether-to-think method in the series…"
+ },
+ "token-efficiency/36": {
+  "zh": "BINGO 在同一个 PPO 框架下比普通 PPO 和五种复现的长度奖励更短也更准，这个对比在 32K 采样评测下还站得住，是可以相信的部分。",
+  "en": "Under the same PPO framework BINGO is shorter and more accurate than plain PPO and five reproduced length rewards; this comparison still holds under 32K-sample evaluation and is the part that can be trusted."
+ },
+ "token-efficiency/37": {
+  "zh": "「罚第一次答对之后的部分」是一个干净、好实现的奖励，比按总长度罚更贴近「去掉多余验算」的目标，在七个基准上把 Qwen3-8B 的长度降了两成多、平均准确率只掉 1 分左右。",
+  "en": "Penalizing what comes after the first correct answer is a clean, easy-to-implement reward that fits removing redundant verification better than penalizing total length; across seven benchmarks it cuts Qwen3-8B's length by over twenty percent with only about a 1-point drop in average accuracy."
+ },
+ "token-efficiency/38": {
+  "zh": "CRT 把「准确率不降」从奖励权重变成了一个开关，思路干净，在 R1-Distill-1.5B 的数学题上确实做到了长度降两到三成、准确率持平或略升…",
+  "en": "CRT turns no-accuracy-loss from a reward weight into a switch; the idea is clean, and on math with R1-Distill-1.5B it does cut length by twenty to thirty percent with accuracy flat or slightly up…"
+ },
+ "token-efficiency/39": {
+  "zh": "这篇最有用的是一个观察：o1 类模型答错时长，主要长在频繁换思路，答对的回答短而专一。",
+  "en": "The most useful part is an observation: when o1-like models answer wrongly at length, the length mostly comes from frequent switching of approach; correct answers are short and focused."
  }
 }

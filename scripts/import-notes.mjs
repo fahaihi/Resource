@@ -144,6 +144,20 @@ const COLLECTIONS = [
     pdfs: { '37': 'https://microsoft.ai/pdf/mai-thinking-1.pdf' },
   },
   {
+    topic: 'token-efficiency',
+    folder: 'Token效率专题',
+    type: 'paper',
+    overviews: { '00': 'Token Efficiency: Evolution and Timeline' },
+    overviewSummaries: { '00': 'Token 效率专题 39 篇的总览：推理模型怎么在准确率不降的前提下把思考和答案写短，按七类分组，逐篇记录核心贡献的时间线，以及跨篇总结。' },
+    replacements: [
+      ['逐篇进度见 进度清单。', ''],
+      ['## 5. 备选\n\n见 进度清单 末尾。', ''],
+      // 3.8「读完之后还想做的事」不公开，后一节顺延
+      ['修正写在 §3.9。', '修正写在 §3.8。'],
+      ['### 3.9 补读四篇之后的修正', '### 3.8 补读四篇之后的修正'],
+    ],
+  },
+  {
     // 没有合集文件夹的专题：把 paper-reading 根目录下的单篇笔记按编号收进来。
     // standalone 的键是系列编号，值是笔记文件名（不带日期和 .md）；图片在同名的 -assets 文件夹里。
     topic: 'minimax',
