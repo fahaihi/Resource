@@ -10,6 +10,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-21T02:40:31.887Z"
+  },
+  {
+   "id": "mxwo4dyit2mf",
+   "exact": "把最短的或截断过的回答当正例、最长的当负例，用 SimPO 训练",
+   "prefix": "K上让QwQ-32B-Preview每题采10个回答，留下对的，",
+   "suffix": "。结论：分析部分，答对的回答里92%左右第一段解答就对了，后面几",
+   "pos": 295,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-21T02:41:00.330Z"
   }
  ]
 }
