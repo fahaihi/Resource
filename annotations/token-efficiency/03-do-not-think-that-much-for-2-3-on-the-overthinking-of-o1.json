@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mxwo3s0fhzn8",
+   "exact": "结果效率看写到第一个正确答案时用了多少 token，过程效率看有多少 token 花在了新的解题思路上。",
+   "prefix": "若干「解答」，每段解答给出一次明确答案。在此基础上定义两个效率：",
+   "suffix": "然后在PRM12K上让QwQ-32B-Preview每题采10个",
+   "pos": 206,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-21T02:40:31.887Z"
+  }
+ ]
+}
