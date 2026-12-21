@@ -9,5 +9,9 @@
   "06-when-more-is-less-understanding-chain-of-thought-length": 2.5,
   "07-tokenskip-controllable-chain-of-thought-compression-in": 4
  },
- "tags": {}
+ "tags": {
+  "07-tokenskip-controllable-chain-of-thought-compression-in": [
+   "想法很直接压缩token"
+  ]
+ }
 }
