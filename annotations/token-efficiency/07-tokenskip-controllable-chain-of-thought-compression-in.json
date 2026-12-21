@@ -40,6 +40,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-21T08:19:05.804Z"
+  },
+  {
+   "id": "mxx0d4cqdskr",
+   "exact": "不删步骤，删步骤里的词。动机来自提示压缩领域，那里已经有成熟的工具给文本里每个词打重要性分，删掉不重要的词以节省输入 token",
+   "prefix": "相冲突，跳掉步骤会伤推理（PDFp.1–2）。他们换了一个粒度：",
+   "suffix": "。作者的想法是把同样的工具用在模型自己生成的推理过程上（PDFp",
+   "pos": 788,
+   "color": "blue",
+   "note": "AI 回答（claude-opus-5-5）\n问：这个工具现在已经有了吗？\n\n有，而且在 TokenSkip 之前就已经有了。这句话里说的「成熟的工具」，在文章里就是 TokenSkip 拿来用的压缩器 **LLMLingua-2**。\n\n**文章里写到的：**\n- LLMLingua-2 是一个 BERT 大小的双向模型，原本用来压缩提示词。它的训练数据由 GPT-4 标注，输出是每个词「该保留」的概率。\n- TokenSkip 直接拿来用，既没有重新训练，也没有在数学数据上调过（PDF p. 3、9）。作者在局限里承认，它对数字和算式的处理可能不好。\n- 文章还对比了另外两种打分方式：\n  - **Selective Context**：用语言模型的困惑度打分，效果很差，因为句子末尾的词本来就容易预测，会被误删。\n  - **GPT-4o**：直接让它按比例删词，效果最好，但成本高。\n\n**以下不是文章内容，是补充背景：**\n- LLMLingua 系列是微软做的，大致有三代：\n  - LLMLingua（2023）：用小语言模型的困惑度来删 token。\n  - LongLLMLingua（2023）：针对长上下文和 RAG 场景。\n  - LLMLingua-2（2024）：改成 token 分类，也就是 TokenSkip 用的这一版。\n- 这几个都开源了，可以用 `pip install llmlingua` 安装，也已经接入 LangChain、LlamaIndex 等框架。\n- Selective Context 是 2023 年的另一个开源方法。\n\n所以 TokenSkip 并没有发明这个打分工具。它新在用途上：原来这些工具用来压缩输入给模型的提示，TokenSkip 拿它压缩模型自己生成的推理过程，再用压缩后的文本微调，让模型直接写出简短的推理。",
+   "created": "2026-12-21T08:23:43.178Z"
   }
  ]
 }
