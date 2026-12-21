@@ -20,6 +20,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-21T02:32:10.014Z"
+  },
+  {
+   "id": "mxwnt56u9slk",
+   "exact": "TALE-PT 用逐次减半的搜索给每道训练题找一个「答对且最短」的预算，拿这个预算下模型自己写的答案去微调",
+   "prefix": "个版本。TALE-EP先让模型自己估一个预算，再把预算写进提示；",
+   "suffix": "。结论：GPT-4o-mini上六个数学集平均，输出token从",
+   "pos": 251,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-21T02:32:15.750Z"
   }
  ]
 }
