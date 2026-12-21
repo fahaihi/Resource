@@ -140,6 +140,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-21T03:43:44.283Z"
+  },
+  {
+   "id": "mxwqhdjlq6ov",
+   "exact": "第一个正确解答（FCS）：截到第一段答对的解答为止",
+   "prefix": "对比更明显（PDFp.8）。接着作者想让正例更短，提出三种截断：",
+   "suffix": "。加一轮反思（FCS+Reflection）：截到第二段答对的解",
+   "pos": 3418,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-21T03:47:05.553Z"
   }
  ]
 }
