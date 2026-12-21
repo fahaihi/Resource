@@ -4,7 +4,8 @@
   "00-token-efficiency-evolution-and-timeline": 4,
   "01-training-large-language-models-to-reason-in-a-continuous": 3,
   "02-token-budget-aware-llm-reasoning": 2.5,
-  "03-do-not-think-that-much-for-2-3-on-the-overthinking-of-o1": 4
+  "03-do-not-think-that-much-for-2-3-on-the-overthinking-of-o1": 4,
+  "04-s1-simple-test-time-scaling": 2
  },
  "tags": {}
 }
