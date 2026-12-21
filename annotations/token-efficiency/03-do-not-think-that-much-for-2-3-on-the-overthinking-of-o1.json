@@ -120,6 +120,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-21T03:41:40.303Z"
+  },
+  {
+   "id": "mxwqcrf8fo7w",
+   "exact": "QwQ 对每题采 10 个回答，温度 1.0，丢掉答错的",
+   "prefix": "回表核对。训练方法：自采样、截断、偏好优化训练集是PRM12K。",
+   "suffix": "（PDFp.8）。先看这批数据本身：回答类型轮次token结果效",
+   "pos": 3092,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-21T03:43:30.260Z"
   }
  ]
 }
