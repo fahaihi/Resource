@@ -169,6 +169,30 @@ const { title } = Astro.props;
         busy = null; render();
       });
     };
+    var canSave = function (m) { return m.role === 'assistant' && m.content && !m.error && !m.saved && m.anchor && m.anchor.prefix != null; };
+    /**
+     * 把选中片段 a 上还没存过的回答（到 upto 这一轮为止；不给 upto 就是全部）一起存进同一条批注，
+     * 所以不管点哪一轮、哪个按钮，前面几轮都不会丢。
+     */
+    var saveRounds = function (a, upto) {
+      var rounds = [];
+      for (var j = 0; j < thread.length; j++) {
+        var r = thread[j];
+        if (canSave(r) && r.anchor === a && !(busy && j === thread.length - 1)) rounds.push(r);
+        if (r === upto) break;
+      }
+      if (!rounds.length) return;
+      var note = rounds.map(function (r) {
+        return t('AI answer', 'AI 回答') + '（' + r.model + '）\n' + t('Q: ', '问：') + r.question + '\n\n' + r.content.trim();
+      }).join('\n\n---\n\n');
+      var done = function () { rounds.forEach(function (r) { r.saved = true; }); render(); };
+      // 这一处以前（比如关掉面板之前）存过 AI 回答的话，也接在那条批注后面
+      if (!a.savedId && anno().findAiNote) a.savedId = anno().findAiNote(a) || null;
+      if (a.savedId && anno().appendNote(a.savedId, note)) { done(); return; }
+      var id = anno().addNote(a, note);
+      if (id) { a.savedId = id; done(); }
+    };
+
     /** 流式输出时只更新最后一条回答，不重画整个面板。 */
     var paintReply = function (reply) {
       var box = panel.querySelector('.ai-msg.assistant:last-of-type .ai-text');
@@ -239,25 +263,8 @@ const { title } = Astro.props;
             }));
             if (m.anchor && m.anchor.prefix != null && anno() && anno().signedIn()) {
               // 同一处的几轮回答存进同一条批注：第一次存是新建，之后存的接在它后面
-              var sv = btn('anno-link', m.saved ? t('Saved', '已存为批注') : t('Save as annotation', '存为批注'), function () {
-                if (m.saved) return;
-                var a = m.anchor;
-                // 点哪一轮的「存为批注」，都把这一处到这一轮为止还没存过的回答一起存进去，前面几轮不会丢
-                var rounds = [];
-                for (var j = 0; j < thread.length; j++) {
-                  var r = thread[j];
-                  if (r.role === 'assistant' && r.anchor === a && r.content && !r.error && !r.saved) rounds.push(r);
-                  if (r === m) break;
-                }
-                var note = rounds.map(function (r) {
-                  return t('AI answer', 'AI 回答') + '（' + r.model + '）\n' + t('Q: ', '问：') + r.question + '\n\n' + r.content.trim();
-                }).join('\n\n---\n\n');
-                var done = function () { rounds.forEach(function (r) { r.saved = true; }); render(); };
-                // 这一处以前（比如关掉面板之前）存过 AI 回答的话，也接在那条批注后面
-                if (!a.savedId && anno().findAiNote) a.savedId = anno().findAiNote(a) || null;
-                if (a.savedId && anno().appendNote(a.savedId, note)) { done(); return; }
-                var id = anno().addNote(a, note);
-                if (id) { a.savedId = id; done(); }
+              var sv = btn('anno-link ai-save' + (m.saved ? ' done' : ''), m.saved ? t('Saved', '已存为批注') : t('Save as annotation', '存为批注'), function () {
+                if (!m.saved) saveRounds(m.anchor, m);
               });
               sv.title = t('Visible to all readers once saved', '存了之后所有读者可见');
               row.appendChild(sv);
@@ -270,6 +277,26 @@ const { title } = Astro.props;
       panel.appendChild(list);
 
       var foot = el('div', 'ai-foot');
+      // 输入框上方固定一行：还有没存的回答时，一个按钮全部存下；存不了的时候说明原因
+      var answered = thread.filter(function (m, k) { return m.role === 'assistant' && m.content && !m.error && !(busy && k === thread.length - 1); });
+      if (answered.length) {
+        var bar = el('div', 'ai-savebar');
+        var todo = answered.filter(canSave);
+        if (!anno() || !anno().signedIn()) {
+          bar.appendChild(el('span', null, t('Sign in with your notes token to save answers as annotations.', '填了批注令牌之后，才能把回答存为批注。')));
+        } else if (todo.length) {
+          bar.appendChild(btn('anno-btn', t('Save ' + todo.length + ' unsaved answer(s) as annotation', '把没存的 ' + todo.length + ' 轮回答存为批注'), function () {
+            var seen = [];
+            todo.forEach(function (m) { if (seen.indexOf(m.anchor) < 0) seen.push(m.anchor); });
+            seen.forEach(function (a) { saveRounds(a); });
+          }));
+        } else if (answered.some(function (m) { return !m.saved; })) {
+          bar.appendChild(el('span', null, t('These answers are not tied to a selected passage, so they cannot be saved as an annotation. Select text and click "Ask AI" to save.', '这几轮没有对应正文里选中的片段，所以存不成批注。先在正文选中文字再点「问 AI」，回答就能存。')));
+        } else {
+          bar.appendChild(el('span', null, t('All answers saved.', '回答都已存为批注。')));
+        }
+        foot.appendChild(bar);
+      }
       if (quote) {
         var chip = el('div', 'ai-quote pending', quote.exact);
         var rm = btn('anno-x', '✕', function () { quote = null; render(); });
