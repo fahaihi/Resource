@@ -120,6 +120,16 @@
    "color": "green",
    "note": "",
    "created": "2026-12-21T07:01:23.824Z"
+  },
+  {
+   "id": "mxwxgfi05s2d",
+   "exact": "最短的正确回答被强化得最多",
+   "prefix": "0.9，1000个token的得0.7。然后用策略梯度更新模型，",
+   "suffix": "。图源：论文Figure2，PDFp.4；论文原图裁切，含图例与",
+   "pos": 1527,
+   "color": "green",
+   "note": "",
+   "created": "2026-12-21T07:02:18.744Z"
   }
  ]
 }
