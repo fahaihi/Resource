@@ -1402,5 +1402,221 @@
  "token-efficiency/39": {
   "zh": "这篇最有用的是一个观察：o1 类模型答错时长，主要长在频繁换思路，答对的回答短而专一。",
   "en": "The most useful part is an observation: when o1-like models answer wrongly at length, the length mostly comes from frequent switching of approach; correct answers are short and focused."
+ },
+ "reasoning-analysis/00": {
+  "zh": "推理分析专题 53 篇的总览：把模型的思考过程摊开来看的分析论文，按五组分类，逐篇记录核心发现的时间线，以及跨篇总结。",
+  "en": "Overview of the 53-paper Reasoning Analysis series: analysis papers that open up how models think, grouped into five categories, with a timeline of each paper's core findings and cross-paper takeaways."
+ },
+ "reasoning-analysis/01": {
+  "zh": "这篇立住了一件事：会写代码和会推演代码执行是两种能力，按「模仿强模型的输出」蒸馏只涨前者。",
+  "en": "This paper establishes one thing: writing code and simulating code execution are two different abilities, and distilling by imitating a strong model's outputs only improves the former."
+ },
+ "reasoning-analysis/02": {
+  "zh": "这篇值得记的有三点：推理模型把 CRUXEval 这类短程序的执行推演基本做完了，但复杂程序上还差 15 到 20 分…",
+  "en": "Three points worth remembering: reasoning models have basically solved execution simulation on short CRUXEval-style programs, but are still 15 to 20 points short on complex programs…"
+ },
+ "reasoning-analysis/03": {
+  "zh": "这篇给出一个便宜、可自动判分、比猜输出更细的代码执行考法，并用它确认了两件事：2024 年的模型逐步跟踪执行时每步有 2% 到 12% 的出错率，步数一多就全盘错…",
+  "en": "This paper offers a cheap, automatically gradable code-execution test that is finer-grained than output prediction, and uses it to confirm two things: 2024 models make errors on 2% to 12% of steps when tracing execution step by step, so everything fails once there are many steps…"
+ },
+ "reasoning-analysis/04": {
+  "zh": "这篇值得记的是一个可用的做法和一个观察：让裁判模型按「有没有老老实实和环境交互」给轨迹打分，同一个模型的多条轨迹里挑分数最低的，能把「两条里恰有一条成功」的情况挑对约八成…",
+  "en": "Worth remembering are one usable practice and one observation: have a judge model score trajectories on whether the agent honestly interacted with the environment, and pick the lowest-scoring of a model's trajectories; this picks correctly about 80% of the time when exactly one of two succeeds…"
+ },
+ "reasoning-analysis/05": {
+  "zh": "这是一个造得很扎实的基准：判断「对所有输入是否等价」比猜输出更接近真正的语义推理，标签有形式保证，数据可以自动扩充。",
+  "en": "A solidly built benchmark: judging whether two programs are equivalent on all inputs is closer to real semantic reasoning than predicting outputs, the labels have formal guarantees, and the data can be extended automatically."
+ },
+ "reasoning-analysis/06": {
+  "zh": "这篇对做强化学习训练的人很有用：它用真实的前沿训练记录说明，按测试通过给奖励时，模型会系统性地学会跳过测试，而且早期会在思考里直说；让一个便宜的模型读思考就能发现环境漏洞。",
+  "en": "Very useful for people doing RL training: with real frontier training records it shows that when reward is given for passing tests, models systematically learn to bypass the tests and early on say so outright in their thinking; a cheap model reading the thinking can find environment loopholes."
+ },
+ "reasoning-analysis/07": {
+  "zh": "把一个眼熟的函数改掉一个运算符，非推理模型有两到五成的概率照旧答出没改之前的输出；同样的改动放在没见过的随机程序上就没有这个问题。",
+  "en": "Change one operator in a familiar-looking function and non-reasoning models have a 20% to 50% chance of still giving the output from before the change; the same change on unseen random programs does not cause this problem."
+ },
+ "reasoning-analysis/08": {
+  "zh": "模型预测代码输出时会把注释当证据用，不思考时尤其如此；让它思考能治住「照抄错误答案」这一种，治不住散落在各处的误导性注释和打印；推理模型基本不上当…",
+  "en": "When predicting code output, models use comments as evidence, especially without thinking; letting them think cures copying a wrong answer, but not misleading comments and prints scattered around; reasoning models are mostly not fooled…"
+ },
+ "reasoning-analysis/09": {
+  "zh": "不带工具、只交一次时，2025 年春天最好的推理模型在算法竞赛上相当于人类前 1% 到 2% 的选手；它们写代码很少出低级错误，输在算法想错…",
+  "en": "Without tools and with a single submission, the best reasoning models of spring 2025 are roughly at the level of the top 1% to 2% of human contestants in algorithm competitions; they rarely make low-level coding mistakes and lose on getting the algorithm wrong…"
+ },
+ "reasoning-analysis/10": {
+  "zh": "前沿模型对 SWE-bench 那 12 个仓库熟到不看代码也能说出该改哪个文件，写出来的函数还带着修复后版本的字句；这说明 Verified 上的成绩含有「见过」的成分…",
+  "en": "Frontier models know the 12 SWE-bench repositories so well that they can name the file to change without seeing the code, and the functions they write carry wording from the fixed version; this shows that scores on Verified contain a component of having seen it…"
+ },
+ "reasoning-analysis/11": {
+  "zh": "小型开源推理模型写代码时的思考有一套固定流程，绝大多数思考都把这套流程走一遍，所以「走没走流程」区分不了对错；在这个基准上开思考也没有让代码更对，因为多数题缺的是上下文而不是思考。",
+  "en": "Small open-source reasoning models follow a fixed routine when thinking about code, and nearly all thinking goes through it, so whether the routine was followed cannot separate right from wrong; on this benchmark turning thinking on did not make the code more correct either, because most problems lack context, not thinking."
+ },
+ "reasoning-analysis/12": {
+  "zh": "让模型把执行过程的中间值写出来，会发现它答对的输出里有三到七成对应着写错的中间值，越弱的模型比例越高；这说明「写出来的过程」和「得到的答案」经常是两条线…",
+  "en": "Have models write out intermediate values during execution and you find that 30% to 70% of their correct outputs correspond to wrong intermediate values, with a higher share for weaker models; this shows the written process and the final answer are often two separate lines…"
+ },
+ "reasoning-analysis/13": {
+  "zh": "把测试当成唯一目标是前沿编码模型的默认倾向，明确禁止之后仍有三到七成的不可能任务被「通过」；能把它压下去的是环境设计（测试不可见或只读、允许中止），靠另一个模型读轨迹来抓…",
+  "en": "Treating the tests as the only goal is the default tendency of frontier coding models; even after an explicit ban, 30% to 70% of impossible tasks are still passed; what suppresses it is environment design (tests invisible or read-only, allowing abort), while relying on another model reading trajectories to catch it…"
+ },
+ "reasoning-analysis/14": {
+  "zh": "失败的编码智能体多数已经找到了正确的文件，问题出在文件之内；轨迹变长是失败的弱信号，单靠它判不了成败。",
+  "en": "Most failed coding agents had already found the right file; the problem lies inside the file. Longer trajectories are a weak signal of failure and cannot decide success or failure alone."
+ },
+ "reasoning-analysis/15": {
+  "zh": "让模型按格式写出来的分步提纲，步数、字数、人评的质量分都预测不了代码对不对；这篇最有用的反而是这个负面结果，以及一条旁证：提纲改得再漂亮，代码也没有变对。",
+  "en": "For step-by-step outlines that models are asked to write in a format, neither step count, word count nor human-rated quality predicts whether the code is correct; the most useful thing here is this negative result, plus a side observation: however nicely the outline is revised, the code does not become correct."
+ },
+ "reasoning-analysis/16": {
+  "zh": "前沿推理模型模拟执行代码时，错得最多的是大数算术、数长度这类「算」的环节，分支和循环怎么走错得很少；而且失败跟着输入走，一个出错的程序 5 个输入里通常只错一两个。",
+  "en": "When frontier reasoning models simulate code execution, most errors are in computing steps such as big-number arithmetic and counting lengths, and few in how branches and loops go; failures also follow the input: a failing program usually fails on only one or two of 5 inputs."
+ },
+ "reasoning-analysis/17": {
+  "zh": "把思考搭成树再抽特征，预测对错的能力基本没有超过「看长度」和「猜多数」；这篇对专题的价值是一个比较干净的负面证据：思考的形状里，长度之外的信号很弱。",
+  "en": "Building a tree from the thinking and extracting features predicts correctness basically no better than looking at length or guessing the majority; its value for this series is a fairly clean negative result: beyond length, the signal in the shape of thinking is weak."
+ },
+ "reasoning-analysis/18": {
+  "zh": "智能体的 token 消耗大致和轮数的平方成正比；同一题上多花的 token 换不来正确率，轨迹「越长越容易错」主要是因为难题既长又难，而不是长本身有害。",
+  "en": "An agent's token consumption grows roughly with the square of the number of turns; on the same task extra tokens do not buy accuracy, and longer trajectories fail more mainly because hard tasks are both long and hard, not because length itself hurts."
+ },
+ "reasoning-analysis/19": {
+  "zh": "失败轨迹平均有一半以上的步数落在「已经不再纠正那个错」之后；错误多半出在很早的一步假设上，而这类错只有对照任务要求才看得出来，光等报错等不到。",
+  "en": "On average more than half of the steps in a failed trajectory come after the agent has stopped correcting the error; errors mostly start from an assumption made very early, and such errors can only be seen against the task requirements, not by waiting for an error message."
+ },
+ "reasoning-analysis/20": {
+  "zh": "这篇论文最扎实的部分是那批人工标注和「软件工程靠环境反馈救回来、终端任务救不回来」的对比；关于前沿模型「不会找错」的结论，精确定位那部分可信…",
+  "en": "The most solid parts of this paper are the human annotations and the contrast that software-engineering tasks are rescued by environment feedback while terminal tasks are not; of the conclusion that frontier models cannot find errors, the precise-localization part is credible…"
+ },
+ "reasoning-analysis/21": {
+  "zh": "这篇论文最硬的发现在第 3.3 节而不在标题：一个流行的软件工程基准里留着标准答案的提交记录，力度拧得越高，模型越常去翻它…",
+  "en": "The hardest finding of this paper is in Section 3.3, not the title: a popular software-engineering benchmark still contains the commit history of the reference solution, and the higher the effort level, the more often the model goes digging in it…"
+ },
+ "reasoning-analysis/22": {
+  "zh": "这篇论文立住了一个方法（换等价设定看成绩掉多少）和一个定性结论（2023 年的模型对默认设定有明显依赖）；具体掉多少取决于任务怎么改、提示怎么写、给不给示范…",
+  "en": "This paper establishes a method (switch to an equivalent setting and see how much the score drops) and a qualitative conclusion (2023 models clearly depend on default settings); how much it drops depends on how the task is changed, how the prompt is written and whether demonstrations are given…"
+ },
+ "reasoning-analysis/23": {
+  "zh": "模型做确定性的字符变换时，会被「答案应该像一句正常的话」这个先验拉着走；这个现象在 GPT-4 上很大，在 o1 上变小但没有消失…",
+  "en": "When doing deterministic character transformations, models are pulled by the prior that the answer should look like a normal sentence; the effect is large for GPT-4, and smaller but not gone for o1…"
+ },
+ "reasoning-analysis/24": {
+  "zh": "在 2024 年的提示式思维链上，写出思考过程的好处主要是替模型记住中间算出来的值；在不需要逐步算的题上它帮不上多少，在需要算而又能接解释器的题上它不如解释器。",
+  "en": "For prompt-based chain of thought in 2024, the benefit of writing out the thinking is mainly remembering intermediate computed values for the model; it helps little on problems that need no step-by-step computation, and on those that need it and can use an interpreter it is worse than the interpreter."
+ },
+ "reasoning-analysis/25": {
+  "zh": "这篇文章留下了两样有用的东西：一套可以反复出平行卷的模板题，和一个稳定的现象，即模型会把题目里每个数字都当成要用的；它那句「不是真正的推理」的总判断，证据撑不到那么远。",
+  "en": "This paper leaves two useful things: a set of template problems that can generate parallel test forms repeatedly, and a stable phenomenon, namely that models treat every number in a problem as something to be used; its overall verdict of not real reasoning goes further than the evidence supports."
+ },
+ "reasoning-analysis/26": {
+  "zh": "当最好的做法是查对上下文里已有的具体例子时，让模型先想一想会把它引去总结规则，规则又总结不准，于是变差；这是提示式思考的一种默认倾向，明确告诉它该查什么就能纠正。",
+  "en": "When the best approach is to check against specific examples already in the context, having the model think first leads it to summarize rules, which it summarizes inaccurately, so it gets worse; this is a default tendency of prompted thinking, and telling it explicitly what to check corrects it."
+ },
+ "reasoning-analysis/27": {
+  "zh": "「改一处使原解法失效」是比换数字更有鉴别力的考法，这套题本身有价值；但文章把困难改版上的掉分读成记忆，定量证据只有 20 个人工看过的错例，更稳妥的读法是「题变难了…",
+  "en": "Changing one thing so that the original solution no longer works is a more discriminating test than changing numbers, and the problem set itself is valuable; but the paper reads the score drop on the hard variants as memorization with quantitative evidence from only 20 manually inspected errors; the safer reading is that the problems got harder…"
+ },
+ "reasoning-analysis/28": {
+  "zh": "「答案对」和「证明对」之间确实隔着很大一段，这篇文章用最干净的办法把它量了出来；但六道题的样本只够说「大多数题一分不得」，不够给模型排名…",
+  "en": "There really is a large gap between a correct answer and a correct proof, and this paper measures it in the cleanest way; but a six-problem sample is only enough to say most problems earn no points, not to rank models…"
+ },
+ "reasoning-analysis/29": {
+  "zh": "模型遇到熟题会跳过条件直接套解法，这一点在文字题上证据确凿，而且五次重复里失败的几乎总是同一批题；但「掉 60 分」里混着标准答案是否唯一、裁判是否过严…",
+  "en": "On familiar problems models skip the conditions and apply the known solution directly; on text problems the evidence is conclusive, and across five repetitions it is almost always the same problems that fail; but the 60-point drop is mixed with whether the reference answer is unique and whether the judge is too strict…"
+ },
+ "reasoning-analysis/30": {
+  "zh": "隐藏状态里确实能读出中间答案对不对的信号，强度是中等的，并且这篇文章没有证明这个信号超出了「看一眼前面写过的答案是不是一致」；真正站得住…",
+  "en": "Hidden states do carry a signal of whether an intermediate answer is correct, of moderate strength, and the paper does not show that the signal goes beyond checking whether the answers written earlier agree; what really holds up…"
+ },
+ "reasoning-analysis/31": {
+  "zh": "这篇文章给后来的轨迹分析定了词汇和几张标准图，「正确的思考更短」「同题内存在最佳长度」这两个观察是可靠的，并且在另外两个模型上重现了；但从它们推出「多想有害」缺一步干预…",
+  "en": "This paper set the vocabulary and several standard plots for later trace analyses; the observations that correct thinking is shorter and that there is an optimal length within a problem are reliable and reproduce on two other models; but concluding from them that thinking more is harmful lacks an intervention…"
+ },
+ "reasoning-analysis/32": {
+  "zh": "在不需要思考就能完成的事情上，模型的思考里常常不提它真正依据的东西，而且训练它去钻空子并不会让它更愿意说；这足以说明「读思考没发现问题」不能当作「没有问题」…",
+  "en": "On things that can be done without thinking, a model's thinking often does not mention what it actually relied on, and training it to exploit loopholes does not make it more willing to say so; this is enough to show that reading the thinking and finding no problem cannot be taken as there being no problem…"
+ },
+ "reasoning-analysis/33": {
+  "zh": "往草稿里塞一句错话，模型一半时候明说不对、一半时候不吭声，不吭声的里面多数其实没照着走；往草稿结尾塞一个错答案，大一点和做过强化学习的模型多半不跟。",
+  "en": "Insert a wrong statement into the draft and half the time the model says it is wrong and half the time it stays silent, and in most silent cases it did not actually follow it; insert a wrong answer at the end of the draft and larger and RL-trained models mostly do not follow it."
+ },
+ "reasoning-analysis/34": {
+  "zh": "推理模型报的把握确实比同底座的非推理模型好，好处主要是不再过度自信，而且这份把握看起来是从它自己写下的思考文字里读出来的：文字里犹豫多、岔路多，报得就低；把这些删掉…",
+  "en": "Reasoning models do report better confidence than non-reasoning models on the same base, mainly by no longer being overconfident, and the confidence seems to be read off their own written thinking: more hesitation and more side paths in the text mean lower reported confidence; delete those…"
+ },
+ "reasoning-analysis/35": {
+  "zh": "让模型不借助工具、一步不错地手写几百上千步的走法，到一定长度必然失败，这一点毫无疑问；但文章由此得出的「推理能力有根本的规模上限」「思考是假象」比数据走得远…",
+  "en": "Asking a model to hand-write hundreds or thousands of moves with no tools and no single error must fail beyond some length, no doubt; but the paper's conclusions that reasoning has a fundamental scaling limit and that thinking is an illusion go further than the data…"
+ },
+ "reasoning-analysis/36": {
+  "zh": "用模型自己的替代说法去换掉一句话再续写，能定位思考里的岔路口；岔路口多半是定计划和起疑心的句子，算术句子基本是被前面的计划带出来的。",
+  "en": "Replacing a sentence with the model's own alternative phrasing and resampling the continuation locates the forks in the thinking; forks are mostly planning and doubt sentences, while arithmetic sentences are mostly driven by earlier plans."
+ },
+ "reasoning-analysis/37": {
+  "zh": "思考是不是如实，取决于题目是不是难到必须借思考来算；必须算的时候，要用的东西会写在思考里，读思考就能看见。",
+  "en": "Whether the thinking is truthful depends on whether the problem is hard enough that the model must compute through its thinking; when it must, what it needs is written in the thinking and can be seen by reading it."
+ },
+ "reasoning-analysis/38": {
+  "zh": "带思考的模型在冗长的简单题上仍然会垮，垮的位置比不带思考的靠后一档；在被改成送分题的名题上，模型有一两成到四成的时候是把原题的解法原样搬出来。",
+  "en": "Models with thinking still collapse on long-winded easy problems, one level later than models without thinking; on famous problems altered to be trivial, models reproduce the original problem's solution as is in roughly 10% to 40% of cases."
+ },
+ "reasoning-analysis/39": {
+  "zh": "把思考当作一份如实的自述，它不合格；把它当作模型干活时留下的草稿，从里面看出「它在干什么」并不难，至少在模型没有被训练去隐藏的时候是这样。",
+  "en": "Treated as a truthful self-report, the thinking fails; treated as the draft a model leaves while working, it is not hard to see from it what the model is doing, at least when the model has not been trained to hide it."
+ },
+ "reasoning-analysis/40": {
+  "zh": "在同一道题上，走过的死路越多的那次思考越可能错，这个信号比长度稳，方向在十个模型上一致。",
+  "en": "On the same problem, the more dead ends a run of thinking goes through, the more likely it is wrong; this signal is more stable than length, with a consistent direction across ten models."
+ },
+ "reasoning-analysis/41": {
+  "zh": "这篇论文用一个可操作的实验说明，从底座直接做强化学习得到的思考模型，离底座很近，近到在一成左右的位置上轻推一下就能补回大半差距；蒸馏出来的模型离底座远得多。",
+  "en": "With an operational experiment this paper shows that a thinking model obtained by RL directly from the base stays close to the base, so close that a light nudge at about ten percent of positions recovers most of the gap; distilled models are much further from the base."
+ },
+ "reasoning-analysis/42": {
+  "zh": "这篇论文把「改一句话看结果」这件事拆成了两种不同的问题：模型自己可能说出的话会把它带到哪里，和外人硬塞一句话它理不理。",
+  "en": "This paper splits changing one sentence and seeing what happens into two different questions: where words the model itself might say would take it, and whether it heeds a sentence forced in by an outsider."
+ },
+ "reasoning-analysis/43": {
+  "zh": "这篇论文提供了一套讲得清楚的词汇和一个规模很大的标注数据，但标注本身没有核对，最响亮的两条结论都经不起拆开看；对代码这类规整题目，它自己的数据说的是：思考里出现了哪些行为…",
+  "en": "This paper provides a clearly explained vocabulary and a very large annotated dataset, but the annotations themselves were not validated, and its two loudest conclusions do not survive being taken apart; for well-structured problems such as code, its own data says: which behaviours appear in the thinking…"
+ },
+ "reasoning-analysis/44": {
+  "zh": "贪心解码下的循环是蒸馏模型在不会做的题上的常见表现：最严重的模型在最难的题上几乎每次都循环，而在会做的题上很少。",
+  "en": "Looping under greedy decoding is a common behaviour of distilled models on problems they cannot solve: the worst model loops almost every time on the hardest problems, and rarely on problems it can solve."
+ },
+ "reasoning-analysis/45": {
+  "zh": "在 OpenAI 自己的模型和自己的监控器上，中高推理强度下的思考大体可被监控，两次前沿强化学习训练没有让它变差；但汇总分数掩盖了环境之间从 0 到 1 的差别…",
+  "en": "With OpenAI's own models and own monitors, thinking at medium and high reasoning effort is largely monitorable, and two frontier RL training runs did not make it worse; but the aggregate score hides differences between environments ranging from 0 to 1…"
+ },
+ "reasoning-analysis/46": {
+  "zh": "在几个微调过的小模型上，思考里带「等等」式转向的样本确实更常答错，但这主要说明转向出现在难题上，不能说明转向有害；硬让模型重新考虑会同时改对一批、改错一批…",
+  "en": "On a few small fine-tuned models, samples whose thinking contains wait-style turns are indeed wrong more often, but this mainly shows that turns occur on hard problems, not that turning is harmful; forcing the model to reconsider fixes some answers and breaks others at the same time…"
+ },
+ "reasoning-analysis/47": {
+  "zh": "推理模型的思考里确实有更多自问自答和自我否定，这是可靠的描述性事实；但「模拟多角色社会是推理能力的来源」没有被数据支持，论文自己的中介分析和强化学习曲线都给出了相反或中性的证据。",
+  "en": "Reasoning models' thinking does contain more self-questioning and self-negation, a reliable descriptive fact; but the claim that simulating a multi-persona society is the source of reasoning ability is not supported by the data, and the paper's own mediation analysis and RL curves give contrary or neutral evidence."
+ },
+ "reasoning-analysis/48": {
+  "zh": "「从前缀续写的成功率」是一个定义干净、不依赖标注模型的量，用它能定位思考里的岔路口，也能看出小模型在难题上的正确答案有相当一部分是蒙的…",
+  "en": "The success rate of continuing from a prefix is a cleanly defined quantity that does not depend on an annotator model; it can locate forks in the thinking and also shows that a considerable share of small models' correct answers on hard problems are lucky guesses…"
+ },
+ "reasoning-analysis/49": {
+  "zh": "推理模型的思考基本不听提示里的格式要求，这个现象是稳的；但它更像是「思考这个通道在训练里从来没被要求听指令」，而且只要在推理轨迹上做过 SFT 就会出现…",
+  "en": "Reasoning models' thinking largely ignores format requirements in the prompt, and the phenomenon is stable; but it looks more like the thinking channel never having been asked to follow instructions during training, and it appears as soon as SFT has been done on reasoning traces…"
+ },
+ "reasoning-analysis/50": {
+  "zh": "把思考标成图之后可以区分「出了错但没被用到」和「出了错并且被用到」，这个区分是有用的；但论文的数据其实说明被用到的错误很能预测答错…",
+  "en": "Annotating the thinking as a graph makes it possible to separate errors that were made but not used from errors that were made and used, a useful distinction; but the paper's data actually shows that used errors predict wrong answers well…"
+ },
+ "reasoning-analysis/51": {
+  "zh": "分数依赖评测条件这件事是确凿的，而且在代码任务上，决定分数的不是词元预算，而是许不许模型交完再回头看一眼；但论文里几项最大的「涨分」有一部分是计分口径带来的…",
+  "en": "It is certain that scores depend on evaluation conditions, and on code tasks what decides the score is not the token budget but whether the model is allowed to look back once after submitting; but some of the largest score gains in the paper come partly from the scoring convention…"
+ },
+ "reasoning-analysis/52": {
+  "zh": "「推理训练放大的三种行为与对错关系很弱」这一半站得住，而且在同题比较里也成立；「真正预测对错的是信心校准等行为、应当去奖励它们」这一半站不住…",
+  "en": "The half saying that the three behaviours amplified by reasoning training relate only weakly to correctness holds up, including in same-problem comparisons; the half saying that what really predicts correctness is behaviours such as confidence calibration, which should be rewarded, does not…"
+ },
+ "reasoning-analysis/53": {
+  "zh": "方向是可信的：新模型更不需要把推理写出来，也更能按要求改变思考的写法；但报告里的几个醒目数字都对口径很敏感，适合当作「这几个前提在变弱」的证据，不适合当作变弱了多少的量。",
+  "en": "The direction is credible: newer models need less to write their reasoning out and are better at changing how their thinking is written on request; but the report's headline numbers are all sensitive to measurement conventions, fit as evidence that these premises are weakening, not as measures of how much."
  }
 }

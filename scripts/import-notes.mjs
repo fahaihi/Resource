@@ -158,6 +158,21 @@ const COLLECTIONS = [
     ],
   },
   {
+    topic: 'reasoning-analysis',
+    folder: '推理分析专题',
+    type: 'paper',
+    overviews: { '00': 'Reasoning Analysis: Evolution and Timeline' },
+    overviewSummaries: { '00': '推理分析专题 53 篇的总览：把模型的思考过程摊开来看的分析论文，按五组分类，逐篇记录核心发现的时间线，以及跨篇总结。' },
+    replacements: [
+      ['逐篇进度见 进度清单。', ''],
+      ['## 5. 备选\n\n见 进度清单 末尾。', ''],
+      // Token 效率专题公开版里 3.9 顺延成了 3.8
+      ['§3.9 的「答错的回答为什么长」', '§3.8 的「答错的回答为什么长」'],
+      // 各篇核验记录里提到的进度清单本身不公开，正文里只叫「清单」
+      ['进度清单', '清单'],
+    ],
+  },
+  {
     // 没有合集文件夹的专题：把 paper-reading 根目录下的单篇笔记按编号收进来。
     // standalone 的键是系列编号，值是笔记文件名（不带日期和 .md）；图片在同名的 -assets 文件夹里。
     topic: 'minimax',
