@@ -60,6 +60,16 @@
    "color": "green",
    "note": "",
    "created": "2026-12-21T08:26:10.316Z"
+  },
+  {
+   "id": "mxx0hhzlqphs",
+   "exact": "提示方法压不到目标比例，截断方法准确率崩溃，TokenSkip 两头都好",
+   "prefix": "aMA-3.1-8B在MATH-500上降30%、掉不到4个点。",
+   "suffix": "。训练便宜：LoRA只训0.2%的参数，两张3090约2小时。第",
+   "pos": 1150,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-21T08:27:07.473Z"
   }
  ]
 }
