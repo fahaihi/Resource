@@ -8,7 +8,8 @@
   "04-s1-simple-test-time-scaling": 2,
   "06-when-more-is-less-understanding-chain-of-thought-length": 2.5,
   "07-tokenskip-controllable-chain-of-thought-compression-in": 4,
-  "08-chain-of-draft-thinking-faster-by-writing-less": 2.5
+  "08-chain-of-draft-thinking-faster-by-writing-less": 2.5,
+  "09-self-training-elicits-concise-reasoning-in-large": 3
  },
  "tags": {
   "07-tokenskip-controllable-chain-of-thought-compression-in": [
