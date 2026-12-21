@@ -6,7 +6,7 @@
   "02-token-budget-aware-llm-reasoning": 2.5,
   "03-do-not-think-that-much-for-2-3-on-the-overthinking-of-o1": 4,
   "04-s1-simple-test-time-scaling": 2,
-  "06-when-more-is-less-understanding-chain-of-thought-length": 4.5
+  "06-when-more-is-less-understanding-chain-of-thought-length": 4
  },
  "tags": {}
 }
