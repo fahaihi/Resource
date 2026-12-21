@@ -2,7 +2,8 @@
  "version": 1,
  "ratings": {
   "00-token-efficiency-evolution-and-timeline": 4,
-  "01-training-large-language-models-to-reason-in-a-continuous": 3
+  "01-training-large-language-models-to-reason-in-a-continuous": 3,
+  "02-token-budget-aware-llm-reasoning": 2.5
  },
  "tags": {}
 }
