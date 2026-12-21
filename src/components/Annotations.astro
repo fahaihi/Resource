@@ -664,6 +664,13 @@ const inline = JSON.stringify(items).replace(/</g, '\\u003c');
         paint(); refreshChrome(); save(t('Saved as annotation', '已存为批注'));
         return id;
       },
+      /** 同一段文字上已经存过 AI 回答的批注的 id，没有就返回 null。 */
+      findAiNote: function (anchor) {
+        var hit = items.filter(function (x) {
+          return x.exact === anchor.exact && x.prefix === anchor.prefix && /^AI (answer|回答)/.test(x.note || '');
+        })[0];
+        return hit ? hit.id : null;
+      },
       /** 往已有的批注后面接一段（同一处追问的后几轮）。批注已经不在了就返回 false。 */
       appendNote: function (id, more) {
         var it = items.filter(function (x) { return x.id === id; })[0];

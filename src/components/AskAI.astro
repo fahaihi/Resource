@@ -109,7 +109,13 @@ const { title } = Astro.props;
       var question = text || t('Explain this passage.', '解释这段话。');
       // 追问时没有重新选文字：沿用这段对话里最近一次选中的片段，这样后面几轮的回答也能存到同一处
       var anchor = q;
-      for (var k = thread.length - 1; k >= 0 && !anchor; k--) anchor = thread[k].anchor || null;
+      for (var k = thread.length - 1; k >= 0; k--) {
+        var pa = thread[k].anchor;
+        if (!pa) continue;
+        // 没重新选文字就沿用最近的片段；又选了同一段文字的话也算同一处，几轮回答才能存进同一条批注
+        if (!anchor || (anchor !== pa && anchor.exact === pa.exact && anchor.prefix === pa.prefix)) anchor = pa;
+        if (!q) break;
+      }
       thread.push({ role: 'user', content: (q ? '选中的片段：\n「' + q.exact + '」\n\n' : '') + question, quote: q, anchor: anchor, question: question });
       var reply = { role: 'assistant', content: '', quote: q, anchor: anchor, question: question, model: cfg.model };
       thread.push(reply);
@@ -235,11 +241,23 @@ const { title } = Astro.props;
               // 同一处的几轮回答存进同一条批注：第一次存是新建，之后存的接在它后面
               var sv = btn('anno-link', m.saved ? t('Saved', '已存为批注') : t('Save as annotation', '存为批注'), function () {
                 if (m.saved) return;
-                var note = t('AI answer', 'AI 回答') + '（' + m.model + '）\n' + t('Q: ', '问：') + m.question + '\n\n' + m.content.trim();
                 var a = m.anchor;
-                if (a.savedId && anno().appendNote(a.savedId, note)) { m.saved = true; render(); return; }
+                // 点哪一轮的「存为批注」，都把这一处到这一轮为止还没存过的回答一起存进去，前面几轮不会丢
+                var rounds = [];
+                for (var j = 0; j < thread.length; j++) {
+                  var r = thread[j];
+                  if (r.role === 'assistant' && r.anchor === a && r.content && !r.error && !r.saved) rounds.push(r);
+                  if (r === m) break;
+                }
+                var note = rounds.map(function (r) {
+                  return t('AI answer', 'AI 回答') + '（' + r.model + '）\n' + t('Q: ', '问：') + r.question + '\n\n' + r.content.trim();
+                }).join('\n\n---\n\n');
+                var done = function () { rounds.forEach(function (r) { r.saved = true; }); render(); };
+                // 这一处以前（比如关掉面板之前）存过 AI 回答的话，也接在那条批注后面
+                if (!a.savedId && anno().findAiNote) a.savedId = anno().findAiNote(a) || null;
+                if (a.savedId && anno().appendNote(a.savedId, note)) { done(); return; }
                 var id = anno().addNote(a, note);
-                if (id) { a.savedId = id; m.saved = true; render(); }
+                if (id) { a.savedId = id; done(); }
               });
               sv.title = t('Visible to all readers once saved', '存了之后所有读者可见');
               row.appendChild(sv);
