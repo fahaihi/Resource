@@ -16,7 +16,8 @@
   "13-thinkprune-pruning-long-chain-of-thought-of-llms-via": 3,
   "14-reasoning-models-can-be-effective-without-thinking": 2,
   "15-dynamic-early-exit-in-reasoning-models": 3.5,
-  "16-scalable-chain-of-thoughts-via-elastic-reasoning": 3
+  "16-scalable-chain-of-thoughts-via-elastic-reasoning": 3,
+  "17-adacot-pareto-optimal-adaptive-chain-of-thought": 2.5
  },
  "tags": {
   "07-tokenskip-controllable-chain-of-thought-compression-in": [
