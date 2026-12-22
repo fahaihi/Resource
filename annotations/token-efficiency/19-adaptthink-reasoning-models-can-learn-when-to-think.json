@@ -20,6 +20,16 @@
    "color": "green",
    "note": "",
    "created": "2026-12-22T09:39:47.662Z"
+  },
+  {
+   "id": "mxyijp9yk9oj",
+   "exact": "压长度的方法不应该都在「思考内部」做文章（长度奖励、偏好对、模型合并），而应该先问这道题要不要想",
+   "prefix": "在Level1上准确率还略高（PDFp.2–3）。作者由此认为，",
+   "suffix": "。这和P17AdaCoT、P18Thinkless是同一个方向，",
+   "pos": 1029,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-22T09:40:29.494Z"
   }
  ]
 }
