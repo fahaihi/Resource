@@ -30,6 +30,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-22T09:12:07.532Z"
+  },
+  {
+   "id": "mxyicdhfnq0t",
+   "exact": "难题上的省长度来自长推理被 RL 压短",
+   "prefix": "、准确率基本持平，但在中等难度的MATH-500上掉了4个多点，",
+   "suffix": "。1.研究背景与动机推理模型解简单题也写几千个token。已有的",
+   "pos": 746,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-22T09:34:47.619Z"
   }
  ]
 }
