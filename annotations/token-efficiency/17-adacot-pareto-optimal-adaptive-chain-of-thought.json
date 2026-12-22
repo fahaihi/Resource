@@ -60,6 +60,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-22T09:04:27.630Z"
+  },
+  {
+   "id": "mxyh9ut5jcfe",
+   "exact": "用 PPO 训练，先做数学 RL（可验证奖励），再做通用 RL（奖励模型打分）",
+   "prefix": "3）、Exp4（0.3、0.1），γ都是1.0（PDFp.5）。",
+   "suffix": "。选择性屏蔽损失（SLM）：数学RL阶段的数据几乎全是需要思考的",
+   "pos": 1751,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-22T09:04:50.489Z"
   }
  ]
 }
