@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mxyiih8fcfks",
+   "exact": "理模型做简单题也先想几千个 token。直接给一个空的思考框 <think></think> 让它跳过思考，在简单题上准确率几乎不掉。能不能让模型自己学会哪些题跳过？",
+   "prefix": "nkless靠成对蒸馏起步，这篇靠重要性采样起步快速导读问题：推",
+   "suffix": "做法：在R1-Distill-Qwen1.5B和7B上直接做强化",
+   "pos": 136,
+   "color": "green",
+   "note": "",
+   "created": "2026-12-22T09:39:32.415Z"
+  }
+ ]
+}
