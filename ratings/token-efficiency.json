@@ -18,7 +18,8 @@
   "15-dynamic-early-exit-in-reasoning-models": 3.5,
   "16-scalable-chain-of-thoughts-via-elastic-reasoning": 3,
   "17-adacot-pareto-optimal-adaptive-chain-of-thought": 2.5,
-  "18-thinkless-llm-learns-when-to-think": 3
+  "18-thinkless-llm-learns-when-to-think": 3,
+  "19-adaptthink-reasoning-models-can-learn-when-to-think": 2.5
  },
  "tags": {
   "07-tokenskip-controllable-chain-of-thought-compression-in": [
