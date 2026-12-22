@@ -20,6 +20,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-22T03:22:11.316Z"
+  },
+  {
+   "id": "mxy53ylgy71v",
+   "exact": "把「让长推理模型写短」叫 long-to-short（L2S）",
+   "prefix": "把短答模型叫「System1」，长推理模型叫「System2」，",
+   "suffix": "。已有做法分三类：SFT要收集同一题的长短答案对，RL要训练，都",
+   "pos": 762,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-22T03:24:20.068Z"
   }
  ]
 }
