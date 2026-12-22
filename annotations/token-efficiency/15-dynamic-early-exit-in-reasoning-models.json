@@ -50,6 +50,16 @@
    "color": "green",
    "note": "",
    "created": "2026-12-22T03:40:48.920Z"
+  },
+  {
+   "id": "mxy5qe5qbf5e",
+   "exact": "盯住「Wait」这类词，它们通常标志一段思路结束、下一段验证或换思路开始。附录还试了「Alternatively」和「段落首 token 的熵」两种信号，效果相近",
+   "prefix": "re3，PDFp.4；论文原图裁切，含caption。转折监测：",
+   "suffix": "（PDFp.4、31）。答案诱导：把这个「Wait」换成一句「F",
+   "pos": 1938,
+   "color": "green",
+   "note": "",
+   "created": "2026-12-22T03:41:46.670Z"
   }
  ]
 }
