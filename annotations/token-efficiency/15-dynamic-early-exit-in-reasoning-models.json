@@ -70,6 +70,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-22T03:42:42.297Z"
+  },
+  {
+   "id": "mxy5s4txissb",
+   "exact": "代价与迁移：零训练。推理时多出试答的开销，作者用共享前缀缓存的分支并行把它藏到主推理旁边",
+   "prefix": "前退出，AIME只有15%到23%。难题上退出少，长度基本保留。",
+   "suffix": "。测了HumanEval、BigCodeBench、LiveCo",
+   "pos": 3193,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-22T03:43:07.893Z"
   }
  ]
 }
