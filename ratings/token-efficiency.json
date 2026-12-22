@@ -12,7 +12,8 @@
   "09-self-training-elicits-concise-reasoning-in-large": 3,
   "10-l1-controlling-how-long-a-reasoning-model-thinks-with": 3,
   "11-stop-overthinking-a-survey-on-efficient-reasoning-for": 3.5,
-  "12-unlocking-efficient-long-to-short-llm-reasoning-with": 4
+  "12-unlocking-efficient-long-to-short-llm-reasoning-with": 4,
+  "13-thinkprune-pruning-long-chain-of-thought-of-llms-via": 3
  },
  "tags": {
   "07-tokenskip-controllable-chain-of-thought-compression-in": [
