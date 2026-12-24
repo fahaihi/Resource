@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "my1a9xcsxkif",
+   "exact": "推理模型放进编程智能体里，会不会宁可自己在脑子里推演，也不去环境里跑一下看结果，并因此把任务做坏？",
+   "prefix": "轨迹。它是专题里第一篇用模型当裁判给轨迹打分的论文快速导读问题：",
+   "suffix": "做法：在OpenHands的CodeAct脚手架里跑SWE-be",
+   "pos": 111,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-24T08:12:15.004Z"
+  }
+ ]
+}
