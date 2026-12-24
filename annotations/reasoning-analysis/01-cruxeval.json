@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "my19gmpgv8tv",
+   "exact": "给函数和输入猜输出（CRUXEval-O），给函数和输出反推一个输入（CRUXEval-I）",
+   "prefix": "得到输出，按长度、运算量过滤后随机留800道。每道题出两个任务：",
+   "suffix": "。测了20个模型，再对其中四个比较「直接答」和「先写CoT再答」",
+   "pos": 278,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-24T07:49:28.180Z"
+  }
+ ]
+}
