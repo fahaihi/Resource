@@ -10,6 +10,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-24T10:33:32.556Z"
+  },
+  {
+   "id": "my1fbt6ihrrz",
+   "exact": "代码里的注释和打印语句不影响执行结果。如果它们写的是错的，模型预测程序输出时会不会被带偏？",
+   "prefix": "ken，并分析了一条QwQ写出一万多个Hmm的轨迹快速导读问题：",
+   "suffix": "做法：取CRUXEval的800题和LiveCodeBench的",
+   "pos": 153,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-24T10:33:40.986Z"
   }
  ]
 }
