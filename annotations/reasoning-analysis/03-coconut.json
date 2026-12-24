@@ -10,6 +10,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-24T08:06:03.134Z"
+  },
+  {
+   "id": "my1a3ov117kp",
+   "exact": "用 Python 自带的跟踪器记录每个测试调用实际执行的行号序列，要求模型原样写出来",
+   "prefix": "输入下一行一行是怎么走的？做法：取HumanEval的标准答案，",
+   "suffix": "。161道题、1083条轨迹。另外从LeetCode和Roset",
+   "pos": 183,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-24T08:07:24.061Z"
   }
  ]
 }
