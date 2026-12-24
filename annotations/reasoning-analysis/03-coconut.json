@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "my1a1yf26z56",
+   "exact": "它能不能说清楚这些代码在给定输入下一行一行是怎么走的",
+   "prefix": "推理模型快速导读问题：模型在HumanEval上写代码能过九成，",
+   "suffix": "？做法：取HumanEval的标准答案，用Python自带的跟踪",
+   "pos": 137,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-24T08:06:03.134Z"
+  }
+ ]
+}
