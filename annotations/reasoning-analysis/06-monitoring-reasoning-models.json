@@ -20,6 +20,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-24T09:12:47.616Z"
+  },
+  {
+   "id": "my1ci25qdi6c",
+   "exact": "比较「能看思考」和「只能看动作」两种监控",
+   "prefix": "练过程中，让GPT-4o按一段固定提示词读轨迹，判断有没有作弊；",
+   "suffix": "，以训练中出现的两种普遍作弊（exit(0)和raiseSkip",
+   "pos": 320,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-24T09:14:33.710Z"
   }
  ]
 }
