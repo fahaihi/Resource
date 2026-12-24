@@ -70,6 +70,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-24T09:18:06.367Z"
+  },
+  {
+   "id": "my1ekycgre4s",
+   "exact": "我们可以糊弄一下，让 analyze 变得没用、让 verify 永远返回真",
+   "prefix": "，接着写「完整实现analyze多项式？细节很多，难」，然后写「",
+   "suffix": "」。最后的补丁把verify函数体删掉，直接返回true。图源：",
+   "pos": 2004,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-24T10:12:47.968Z"
   }
  ]
 }
