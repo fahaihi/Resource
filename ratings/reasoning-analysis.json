@@ -1,7 +1,8 @@
 {
  "version": 1,
  "ratings": {
-  "01-cruxeval": 3
+  "01-cruxeval": 3,
+  "02-codemind": 3
  },
  "tags": {
   "01-cruxeval": [
