@@ -20,6 +20,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-24T10:33:40.986Z"
+  },
+  {
+   "id": "my1fc47nseya",
+   "exact": "「直接答」和「先逐步思考再答」两种方式下测",
+   "prefix": "urn旁边加一句「返回值是某某」的错误提示。17个普通模型分别在",
+   "suffix": "，另测o3-mini、DeepSeek-R1、QwQ-32B三个",
+   "pos": 329,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-24T10:33:55.283Z"
   }
  ]
 }
