@@ -20,6 +20,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-24T07:52:24.206Z"
+  },
+  {
+   "id": "my19kij0u3a5",
+   "exact": "DSR：把一段被人为加了冗余的代码改回更短的等价版本",
+   "prefix": "。SR：只给自然语言描述时写错的题，加一个测试用例后能不能写对。",
+   "suffix": "。13个模型、1450个Python程序，来自Avatar、Cl",
+   "pos": 312,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-24T07:52:29.388Z"
   }
  ]
 }
