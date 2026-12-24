@@ -3,5 +3,10 @@
  "ratings": {
   "01-cruxeval": 3
  },
- "tags": {}
+ "tags": {
+  "01-cruxeval": [
+   "给定输入猜输出",
+   "给定输出猜输入"
+  ]
+ }
 }
