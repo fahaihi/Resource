@@ -9,7 +9,8 @@
   "07-generalization-code-reasoning": 4,
   "08-codecrash": 4,
   "12-coherency-consistency-code-execution": 2,
-  "13-impossiblebench": 4
+  "13-impossiblebench": 4,
+  "14-code-agent-trajectories": 3
  },
  "tags": {
   "01-cruxeval": [
