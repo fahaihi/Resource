@@ -10,6 +10,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-25T09:05:09.019Z"
+  },
+  {
+   "id": "my2rlx4vo4ai",
+   "exact": "比如十进制加法换成九进制、Python 换成下标从 1 开始，看成绩掉多少",
+   "prefix": "024年3月的第三版。办法是把熟悉的任务换一个少见但等价的设定，",
+   "suffix": "。后面的GSM-Symbolic、MATH-Perturb、Re",
+   "pos": 73,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-25T09:05:14.239Z"
   }
  ]
 }
