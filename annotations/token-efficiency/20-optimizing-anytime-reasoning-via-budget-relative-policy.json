@@ -30,6 +30,16 @@
    "color": "green",
    "note": "",
    "created": "2026-12-22T09:49:39.396Z"
+  },
+  {
+   "id": "my2fvedb5mu3",
+   "exact": "「随时算法」（anytime algorithm）概念",
+   "prefix": "从没写完的思考里总结出答案（PDFp.2–3）。作者借用了经典的",
+   "suffix": "：随时打断都能给出当前最好的解，给的资源越多解越好。和P02TA",
+   "pos": 1005,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-25T03:36:41.087Z"
   }
  ]
 }
