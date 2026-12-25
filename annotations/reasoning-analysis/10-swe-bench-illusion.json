@@ -40,6 +40,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-25T06:43:25.832Z"
+  },
+  {
+   "id": "my2mkcztkev1",
+   "exact": "模型要在仓库里改代码让测试通过",
+   "prefix": "个真实的GitHubissue，来自12个Python开源仓库，",
+   "suffix": "。2025年年中最好的系统已经超过70%。这个基准有一个天生的弱",
+   "pos": 1030,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-25T06:44:03.401Z"
   }
  ]
 }
