@@ -30,6 +30,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-25T06:43:21.353Z"
+  },
+  {
+   "id": "my2mjk08hsp4",
+   "exact": "三是只给 bug 位置之前的代码，让模型续写，看是否逐字等于补丁",
+   "prefix": "整个删掉，让模型重写，看和标准答案有多少连续5个token一样。",
+   "suffix": "。在SWE-benchVerified、完整SWE-bench、",
+   "pos": 301,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-25T06:43:25.832Z"
   }
  ]
 }
