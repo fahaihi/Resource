@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "my2miwys6fm4",
+   "exact": "不给仓库，只给 issue 文字，看模型能不能直接说出要改哪个文件、能不能把修好的函数原样写出来。只看答案，不分析思考",
+   "prefix": "出来」还是「算出来」，这篇把同一个问题搬到SWE-bench上：",
+   "suffix": "快速导读问题：模型在SWE-benchVerified上的高分，",
+   "pos": 70,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-25T06:42:55.972Z"
+  }
+ ]
+}
