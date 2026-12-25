@@ -10,16 +10,6 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-25T07:14:00.858Z"
-  },
-  {
-   "id": "my2nnewdq1dg",
-   "exact": "统一用提示词要求模型把推理写成",
-   "prefix": "，BigCodeBench抽100题（86道普通、14道难题）。",
-   "suffix": "<step1>、<step2>这样的分步格式。统计步数和每步字数",
-   "pos": 319,
-   "color": "yellow",
-   "note": "",
-   "created": "2026-12-25T07:14:25.453Z"
   }
  ]
 }
