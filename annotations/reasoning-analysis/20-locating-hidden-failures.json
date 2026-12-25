@@ -80,6 +80,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-25T07:57:08.669Z"
+  },
+  {
+   "id": "my2p7ytxtvb2",
+   "exact": "给一条轨迹，回答第一处错的步号，没有错就答 −1。由此得到两个分数，一个是失败轨迹上的定位准确率，一个是全部轨迹上「有没有错」的判断。",
+   "prefix": "过出了问题。3.3基准和Scout基准Traverse的题目是：",
+   "suffix": "Scout以Qwen3-4B-Thinking为底座，分两步训练",
+   "pos": 3239,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-25T07:58:24.021Z"
   }
  ]
 }
