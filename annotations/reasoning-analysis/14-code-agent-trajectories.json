@@ -2,16 +2,6 @@
  "version": 1,
  "items": [
   {
-   "id": "my2nfnfg6b5n",
-   "exact": "从每个智能体独自解出的题里各看一个案例；把轨迹拆成「想法、动作、结果」三种步骤",
-   "prefix": "benchLite和Verified上已有的运行记录。做三件事：",
-   "suffix": "，比较成功和失败轨迹的步数；把智能体的补丁和标准补丁比，看改的文",
-   "pos": 269,
-   "color": "yellow",
-   "note": "",
-   "created": "2026-12-25T07:08:23.260Z"
-  },
-  {
    "id": "my2ngunzgolu",
    "exact": "每个智能体独自能解的题是哪些、靠什么解的",
    "prefix": "Prometheus的作者。2.研究问题与核心主张三个研究问题：",
