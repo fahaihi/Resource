@@ -30,6 +30,16 @@
    "color": "yellow",
    "note": "",
    "created": "2026-12-25T06:51:28.685Z"
+  },
+  {
+   "id": "my2mvzl08le0",
+   "exact": "每条思考最后变成一个 15 位的有无向量。动作出现的先后顺序、出现了几次",
+   "prefix": "actionsarepresent.”（PDFp.4）也就是说，",
+   "suffix": "，都没有记录。这一点决定了后面哪些结论能下、哪些不能。（原文此处",
+   "pos": 2140,
+   "color": "yellow",
+   "note": "",
+   "created": "2026-12-25T06:53:05.892Z"
   }
  ]
 }
