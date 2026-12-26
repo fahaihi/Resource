@@ -17,7 +17,8 @@
   "21-what-effort-level": 1,
   "22-reasoning-or-reciting": 3,
   "23-embers-of-autoregression": 2.5,
-  "24-to-cot-or-not-to-cot": 2.5
+  "24-to-cot-or-not-to-cot": 2.5,
+  "25-gsm-symbolic": 2.5
  },
  "tags": {
   "01-cruxeval": [
